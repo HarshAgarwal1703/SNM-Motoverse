@@ -1,0 +1,140 @@
+/* TOP BAR */
+
+.top-bar {
+  width: 100%;
+  height: 50px;
+  background-color: #401084d8;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+/* LEFT SIDE */
+
+.left-buttons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* INSTAGRAM + WHATSAPP */
+
+.social-box {
+  height: 44px;
+  min-width: 275px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border: 2px solid #0a308eef;
+  border-radius: 18px;
+
+  color: white;
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  box-sizing: border-box;
+}
+
+.social-box i {
+  font-size: 28px;
+}
+
+/* INSTAGRAM */
+
+.instagram i {
+  color: #ff2d95;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  min-width: 200px;
+}
+
+.whatsapp i {
+  color: #00e676;
+}
+
+/* RIGHT SIDE */
+
+.right-buttons {
+  display: flex;
+  align-items: center;
+}
+
+/* PHONE */
+
+.phone-box {
+  height: 44px;
+  min-width: 255px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  border: 2px solid #0a308eef;
+  border-radius: 18px;
+
+  color: white;
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  box-sizing: border-box;
+}
+
+.phone-box i {
+  font-size: 25px;
+  color: white;
+}
+
+
+/* HOVER EFFECTS */
+
+.social-box:hover,
+.phone-box:hover {
+  transform: translateY(-2px);
+  transition: 0.2s ease;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+  .top-bar {
+    height: auto;
+    padding: 15px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .left-buttons {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .social-box {
+    min-width: 200px;
+    height: 55px;
+    font-size: 16px;
+  }
+
+  .phone-box {
+    min-width: 230px;
+    height: 55px;
+  }
+
+}

@@ -1,0 +1,95 @@
+/* ================================
+   GLOBAL RESET
+================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #ffffff;
+  color: #222222;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================================
+   ROOT REACT CONTAINER
+================================ */
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  border: none;
+  text-align: center;
+}
+
+/* ================================
+   LINKS
+================================ */
+
+a {
+  color: inherit;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+button {
+  font-family: inherit;
+}
+
+/* ================================
+   HEADINGS
+================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+/* ================================
+   PARAGRAPHS
+================================ */
+
+p {
+  margin: 0;
+}
+
+/* ================================
+   IMAGES
+================================ */
+
+img {
+  max-width: 100%;
+  display: block;
+}
