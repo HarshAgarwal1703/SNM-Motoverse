@@ -1,0 +1,900 @@
+/* =========================================================
+   PRODUCTS PAGE
+========================================================= */
+
+.products-page {
+  width: 100%;
+
+  background: #101318;
+
+  color: #ffffff;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SHOP BY CATEGORY
+========================================================= */
+
+.product-categories {
+  width: 100%;
+
+  padding: 55px 35px 65px;
+
+  box-sizing: border-box;
+
+  background: #101318;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   BACKGROUND GLOW
+========================================================= */
+
+.product-categories::before {
+  content: "";
+
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  top: -250px;
+  left: -200px;
+
+  background: rgba(255, 59, 0, 0.08);
+
+  border-radius: 50%;
+
+  filter: blur(80px);
+
+  pointer-events: none;
+}
+
+
+.product-categories::after {
+  content: "";
+
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  bottom: -300px;
+  right: -200px;
+
+  background: rgba(0, 70, 150, 0.10);
+
+  border-radius: 50%;
+
+  filter: blur(90px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.products-heading {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 25px;
+
+  margin-bottom: 40px;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   HEADING CONTENT
+========================================================= */
+
+.heading-content {
+  text-align: center;
+}
+
+
+/* =========================================================
+   HEADING LINES
+========================================================= */
+
+.heading-line {
+  width: 100px;
+
+  height: 2px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    #ff3b00
+  );
+
+  display: block;
+}
+
+
+.heading-line:last-child {
+  background: linear-gradient(
+    to left,
+    transparent,
+    #ff3b00
+  );
+}
+
+
+/* =========================================================
+   MAIN HEADING
+========================================================= */
+
+.products-heading h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 34px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  text-align: center;
+
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.products-description {
+  margin: 8px 0 0;
+
+  color: #c8cdd4;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 14px;
+
+  font-weight: 400;
+
+  text-align: center;
+
+  letter-spacing: 0.3px;
+}
+
+
+/* =========================================================
+   CATEGORY CONTAINER
+========================================================= */
+
+.product-category-container {
+  width: 100%;
+
+  max-width: 1500px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(6, 1fr);
+
+  gap: 18px;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   CATEGORY CARD
+========================================================= */
+
+.product-category {
+  min-width: 0;
+
+  min-height: 235px;
+
+  padding: 20px 12px 18px;
+
+  box-sizing: border-box;
+
+  background: #191c21;
+
+  border: 1px solid #30343b;
+
+  border-radius: 6px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  text-decoration: none;
+
+  position: relative;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+/* =========================================================
+   ORANGE TOP BORDER
+========================================================= */
+
+.product-category::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 0;
+
+  height: 3px;
+
+  background: #ff3b00;
+
+  transition: width 0.3s ease;
+}
+
+
+.product-category:hover::before {
+  width: 100%;
+}
+
+
+/* =========================================================
+   CARD HOVER
+========================================================= */
+
+.product-category:hover {
+  transform: translateY(-7px);
+
+  background: #20242a;
+
+  border-color: #ff3b00;
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(255, 59, 0, 0.12);
+}
+
+
+/* =========================================================
+   PRODUCT IMAGE
+========================================================= */
+
+.product-image {
+  width: 150px;
+
+  height: 125px;
+
+  background: #061a35;
+
+  border-radius: 4px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+  margin-bottom: 12px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.product-category:hover .product-image {
+  transform: scale(1.04);
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================================
+   PRODUCT IMAGE
+========================================================= */
+
+.product-image img {
+  width: 100%;
+
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+/* =========================================================
+   PRODUCT INFORMATION
+========================================================= */
+
+.product-info {
+  width: 100%;
+
+  text-align: center;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+}
+
+
+/* =========================================================
+   CATEGORY TITLE
+========================================================= */
+
+.product-info h3 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 16px;
+
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   CATEGORY SUBTITLE
+========================================================= */
+
+.product-info p {
+  margin: 6px 0 8px;
+
+  color: #b7bdc6;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 12px;
+
+  font-weight: 400;
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   SHOP NOW
+========================================================= */
+
+.shop-now {
+  color: #ff3b00;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  opacity: 0;
+
+  transform: translateY(5px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.product-category:hover .shop-now {
+  opacity: 1;
+
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   =========================================================
+   DAINESE + AGV BRAND SHOWCASE
+   =========================================================
+========================================================= */
+
+.brand-showcase {
+  width: 100%;
+
+  padding: 25px 35px 65px;
+
+  box-sizing: border-box;
+
+  background: #101318;
+}
+
+
+.brand-showcase-container {
+  width: 100%;
+
+  max-width: 1500px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+
+/* =========================================================
+   BRAND BANNER
+========================================================= */
+
+.brand-banner {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 7;
+
+  display: block;
+
+  overflow: hidden;
+
+  border-radius: 8px;
+
+  background: #061a35;
+
+  border: 1px solid #30343b;
+
+  text-decoration: none;
+
+  box-sizing: border-box;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.brand-banner:hover {
+  transform: translateY(-5px);
+
+  border-color: #ff3b00;
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =========================================================
+   BRAND IMAGE
+========================================================= */
+
+.brand-banner > img {
+  width: 100%;
+
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.5s ease;
+}
+
+
+.brand-banner:hover > img {
+  transform: scale(1.05);
+}
+
+
+/* =========================================================
+   BRAND OVERLAY
+========================================================= */
+
+.brand-banner-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 35px;
+
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.60) 35%,
+      rgba(0, 0, 0, 0.15) 75%,
+      rgba(0, 0, 0, 0.05) 100%
+    );
+}
+
+
+/* =========================================================
+   BRAND CONTENT
+========================================================= */
+
+.brand-content {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  max-width: 430px;
+}
+
+
+.brand-label {
+  color: #ff3b00;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 8px;
+}
+
+
+.brand-content h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 42px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+}
+
+
+.brand-content p {
+  margin: 7px 0 18px;
+
+  color: #ffffff;
+
+  font-size: 16px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   BRAND BUTTON
+========================================================= */
+
+.brand-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 10px 18px;
+
+  color: #ffffff;
+
+  background: #ff3b00;
+
+  border: 1px solid #ff3b00;
+
+  border-radius: 3px;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.brand-banner:hover .brand-button {
+  background: transparent;
+
+  color: #ffffff;
+
+  transform: translateX(5px);
+}
+
+
+/* =========================================================
+   LARGE LAPTOP
+========================================================= */
+
+@media (max-width: 1250px) {
+
+  .product-categories,
+  .brand-showcase {
+    padding-left: 25px;
+
+    padding-right: 25px;
+  }
+
+
+  .product-category-container {
+    grid-template-columns:
+      repeat(3, 1fr);
+
+    max-width: 900px;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .product-categories {
+    padding:
+      45px 20px
+      50px;
+  }
+
+
+  .products-heading {
+    gap: 15px;
+  }
+
+
+  .heading-line {
+    width: 50px;
+  }
+
+
+  .products-heading h2 {
+    font-size: 27px;
+  }
+
+
+  .products-description {
+    font-size: 13px;
+  }
+
+
+  .product-category-container {
+    grid-template-columns:
+      repeat(2, 1fr);
+
+    gap: 15px;
+  }
+
+
+  /* =========================================
+     BRAND BANNERS
+  ========================================= */
+
+  .brand-showcase {
+    padding:
+      20px 20px
+      50px;
+  }
+
+
+  .brand-showcase-container {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+
+  .brand-banner {
+    aspect-ratio: 16 / 8;
+  }
+
+
+  .brand-banner-overlay {
+    padding: 25px;
+  }
+
+
+  .brand-content h2 {
+    font-size: 32px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 500px) {
+
+  .product-categories {
+    padding:
+      40px 12px
+      45px;
+  }
+
+
+  .products-heading {
+    gap: 8px;
+  }
+
+
+  .heading-line {
+    width: 25px;
+
+    height: 1px;
+  }
+
+
+  .products-heading h2 {
+    font-size: 21px;
+
+    letter-spacing: 1px;
+  }
+
+
+  .products-description {
+    font-size: 11px;
+  }
+
+
+  .product-category-container {
+    grid-template-columns:
+      repeat(2, 1fr);
+
+    gap: 10px;
+  }
+
+
+  .product-category {
+    min-height: 190px;
+
+    padding:
+      12px 8px;
+  }
+
+
+  .product-image {
+    width: 110px;
+
+    height: 95px;
+  }
+
+
+  .product-info h3 {
+    font-size: 13px;
+  }
+
+
+  .product-info p {
+    font-size: 10px;
+  }
+
+
+  .shop-now {
+    display: none;
+  }
+
+
+  /* =========================================
+     BRAND BANNERS
+  ========================================= */
+
+  .brand-showcase {
+    padding:
+      15px 12px
+      40px;
+  }
+
+
+  .brand-showcase-container {
+    gap: 12px;
+  }
+
+
+  .brand-banner {
+    aspect-ratio: 1.45 / 1;
+  }
+
+
+  .brand-banner-overlay {
+    padding: 18px;
+  }
+
+
+  .brand-label {
+    font-size: 8px;
+
+    letter-spacing: 1.2px;
+
+    margin-bottom: 5px;
+  }
+
+
+  .brand-content h2 {
+    font-size: 26px;
+  }
+
+
+  .brand-content p {
+    font-size: 12px;
+
+    margin:
+      5px 0
+      12px;
+  }
+
+
+  .brand-button {
+    padding:
+      8px 12px;
+
+    font-size: 9px;
+  }
+
+}
+
+
+/* =========================================================
+   SMOOTH SCROLL
+========================================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+#products {
+  scroll-margin-top: 90px;
+}

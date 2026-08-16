@@ -1,0 +1,412 @@
+/* =========================================================
+   SNM TOP HEADER
+========================================================= */
+
+.top-bar {
+  width: 100%;
+  height: 67px;
+
+  background: #000000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 38px;
+
+  box-sizing: border-box;
+
+  position: relative;
+  z-index: 100000;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   LEFT BUTTONS
+========================================================= */
+
+.left-buttons {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   RIGHT BUTTON
+========================================================= */
+
+.right-buttons {
+  display: flex;
+  align-items: center;
+
+  margin-left: auto;
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   COMMON BUTTON STYLE
+========================================================= */
+
+.social-box,
+.phone-box {
+  height: 54px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  border: 2px solid #ff3b00;
+
+  border-radius: 28px;
+
+  color: white;
+
+  text-decoration: none;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  box-sizing: border-box;
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+
+/* =========================================================
+   INSTAGRAM
+========================================================= */
+
+.instagram {
+  width: 345px;
+}
+
+
+/* =========================================================
+   WHATSAPP
+========================================================= */
+
+.whatsapp {
+  width: 250px;
+}
+
+
+/* =========================================================
+   PHONE
+========================================================= */
+
+.phone-box {
+  width: 320px;
+}
+
+
+/* =========================================================
+   FONT AWESOME ICONS
+========================================================= */
+
+.social-box i {
+  font-size: 28px;
+}
+
+.phone-box i {
+  font-size: 25px;
+}
+
+
+/* =========================================================
+   INSTAGRAM COLOR
+========================================================= */
+
+.instagram i {
+  color: #ff2d95;
+}
+
+
+/* =========================================================
+   WHATSAPP COLOR
+========================================================= */
+
+.whatsapp i {
+  color: #00e676;
+}
+
+
+/* =========================================================
+   PHONE COLOR
+========================================================= */
+
+.phone-box i {
+  color: white;
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.social-box:hover,
+.phone-box:hover {
+  transform: translateY(-2px);
+
+  background: rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   1200px
+========================================================= */
+
+@media (max-width: 1200px) {
+
+  .top-bar {
+    padding: 0 25px;
+  }
+
+  .instagram {
+    width: 280px;
+  }
+
+  .whatsapp {
+    width: 210px;
+  }
+
+  .phone-box {
+    width: 270px;
+  }
+
+  .social-box,
+  .phone-box {
+    font-size: 14px;
+  }
+
+}
+
+
+/* =========================================================
+   1000px
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .top-bar {
+    padding: 0 15px;
+  }
+
+  .left-buttons {
+    gap: 5px;
+  }
+
+  .instagram {
+    width: 230px;
+  }
+
+  .whatsapp {
+    width: 175px;
+  }
+
+  .phone-box {
+    width: 225px;
+  }
+
+  .social-box,
+  .phone-box {
+    height: 48px;
+
+    font-size: 12px;
+
+    gap: 8px;
+  }
+
+  .social-box i {
+    font-size: 23px;
+  }
+
+  .phone-box i {
+    font-size: 21px;
+  }
+
+}
+
+
+/* =========================================================
+   850px
+========================================================= */
+
+@media (max-width: 850px) {
+
+  .top-bar {
+    height: 60px;
+
+    padding: 0 10px;
+  }
+
+  .instagram {
+    width: 200px;
+  }
+
+  .whatsapp {
+    width: 155px;
+  }
+
+  .phone-box {
+    width: 200px;
+  }
+
+  .social-box,
+  .phone-box {
+    height: 46px;
+
+    font-size: 11px;
+
+    border-radius: 24px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .top-bar {
+
+    height: auto;
+
+    min-height: 100px;
+
+    padding: 10px 15px;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    overflow: visible;
+  }
+
+
+  /* LEFT */
+
+  .left-buttons {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+  }
+
+
+  /* RIGHT */
+
+  .right-buttons {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    margin: 0;
+  }
+
+
+  /* BUTTONS */
+
+  .social-box,
+  .phone-box {
+
+    width: auto;
+
+    min-width: 0;
+
+    height: 44px;
+
+    padding: 0 18px;
+
+    font-size: 12px;
+
+    border-radius: 23px;
+  }
+
+
+  .social-box i {
+
+    font-size: 22px;
+
+  }
+
+
+  .phone-box i {
+
+    font-size: 21px;
+
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .top-bar {
+
+    padding: 10px;
+
+  }
+
+
+  .left-buttons {
+
+    flex-direction: column;
+
+    width: 100%;
+
+  }
+
+
+  .social-box,
+  .phone-box {
+
+    width: 100%;
+
+    max-width: 320px;
+
+    height: 43px;
+
+  }
+
+
+  .right-buttons {
+
+    width: 100%;
+
+  }
+
+}

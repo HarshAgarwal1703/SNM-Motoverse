@@ -1,34 +1,41 @@
 import "./Header.css";
 
-
 function Header() {
   return (
     <div className="top-bar">
 
+      {/* LEFT BUTTONS */}
       <div className="left-buttons">
 
+        {/* INSTAGRAM */}
         <a
-          href="https://www.instagram.com/snm_motoverse?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+          href="https://www.instagram.com/snm_motoverse/"
           className="social-box instagram"
           target="_blank"
           rel="noopener noreferrer"
         >
           <i className="fab fa-instagram"></i>
+
           <span>@snm_motoverse</span>
         </a>
 
+
+        {/* WHATSAPP */}
         <a
-          href="https://wa.me/c/917003982332"
+          href="https://wa.me/917003982332"
           className="social-box whatsapp"
           target="_blank"
           rel="noopener noreferrer"
         >
           <i className="fab fa-whatsapp"></i>
+
           <span>WhatsApp</span>
         </a>
 
       </div>
 
+
+      {/* RIGHT PHONE */}
       <div className="right-buttons">
 
         <a
@@ -36,6 +43,7 @@ function Header() {
           className="phone-box"
         >
           <i className="fas fa-phone-alt"></i>
+
           <span>+91 70039 82332</span>
         </a>
 
@@ -44,7 +52,5 @@ function Header() {
     </div>
   );
 }
-
-
 
 export default Header;
