@@ -7,13 +7,21 @@
   box-sizing: border-box;
 }
 
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
 .snm-navbar {
+
   width: 100%;
+
   min-height: 86px;
 
   background: #050607;
 
   display: flex;
+
   align-items: center;
 
   padding: 0 30px;
@@ -22,7 +30,9 @@
 
   z-index: 99999;
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.1);
+
 }
 
 
@@ -31,29 +41,34 @@
 ========================================================= */
 
 .snm-navbar-logo {
+
   width: 170px;
+
   height: 86px;
 
   flex-shrink: 0;
 
   display: flex;
+
   align-items: center;
+
   justify-content: flex-start;
 
   text-decoration: none;
 
-  position: relative;
-
-  z-index: 2;
 }
 
+
 .snm-navbar-logo img {
-  width: 135px;
-  height: 75px;
+
+  width: 250px;
+
+  height: 150px;
+
+  display: block;
 
   object-fit: contain;
 
-  display: block;
 }
 
 
@@ -62,19 +77,23 @@
 ========================================================= */
 
 .snm-nav-links {
+
   list-style: none;
 
   margin: 0 0 0 auto;
+
   padding: 0;
 
   height: 86px;
 
   display: flex;
+
   align-items: center;
 
   gap: 28px;
 
   min-width: 0;
+
 }
 
 
@@ -83,30 +102,38 @@
 ========================================================= */
 
 .snm-nav-links > li {
+
   height: 86px;
 
   display: flex;
+
   align-items: center;
 
-  position: static;
+  position: relative;
 
   flex-shrink: 0;
+
 }
 
 
 /* =========================================================
-   NORMAL LINKS
+   MAIN LINKS
 ========================================================= */
 
 .snm-nav-links > li > a,
 .snm-dropdown-trigger > a {
+
   color: #eeeeee;
 
   text-decoration: none;
 
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
 
   font-size: 13px;
+
   font-weight: 700;
 
   letter-spacing: 0.5px;
@@ -115,16 +142,24 @@
 
   cursor: pointer;
 
-  transition: color 0.2s ease;
+  transition:
+    color 0.2s ease;
+
 }
+
 
 .snm-nav-links > li > a:hover,
 .snm-dropdown-trigger > a:hover {
+
   color: #ff3b00;
+
 }
 
+
 .snm-nav-links > li > a.active {
+
   color: #ff3b00;
+
 }
 
 
@@ -133,12 +168,15 @@
 ========================================================= */
 
 .snm-dropdown-trigger {
+
   height: 100%;
 
   display: flex;
+
   align-items: center;
 
   gap: 4px;
+
 }
 
 
@@ -147,57 +185,94 @@
 ========================================================= */
 
 .snm-arrow-button {
+
   width: 18px;
+
   height: 30px;
 
   padding: 0;
+
   margin: 0;
 
   border: 0;
 
   background: transparent;
 
-  color: white;
+  color: #ffffff;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
   cursor: pointer;
+
 }
 
+
 .snm-arrow {
+
   font-size: 15px;
+
   line-height: 1;
 
   transition:
     transform 0.2s ease,
     color 0.2s ease;
+
 }
 
-.snm-nav-dropdown.menu-open .snm-arrow {
+
+.snm-nav-dropdown.menu-open
+.snm-arrow {
+
   transform: rotate(180deg);
+
   color: #ff3b00;
+
 }
 
 
 /* =========================================================
-   MEGA DROPDOWN
-   IMPORTANT:
-   It is positioned relative to the NAVBAR,
-   NOT the individual menu item.
+   DESKTOP DROPDOWN
 ========================================================= */
 
+/*
+   IMPORTANT:
+
+   The dropdown is now positioned using the actual
+   category position calculated by Navbar.jsx.
+
+   This means:
+
+   RIDING GEAR
+          ↓
+      [dropdown]
+
+   PARTS
+      ↓
+   [dropdown]
+
+   ACCESSORIES
+        ↓
+    [dropdown]
+
+   Instead of everything being centered on screen.
+*/
+
 .snm-dropdown-menu {
-  position: absolute;
 
-  top: 86px;
+  position: fixed;
 
-  left: 50%;
+  top: var(--dropdown-top, 86px);
 
-  transform: translate(-50%, 12px);
+  left: var(--dropdown-left, 15px);
 
-  width: min(1100px, calc(100vw - 30px));
+  width: var(
+    --dropdown-width,
+    min(1100px, calc(100vw - 30px))
+  );
 
   min-height: 280px;
 
@@ -205,13 +280,20 @@
 
   background: #111416;
 
-  border-top: 3px solid #ff3b00;
+  border-top:
+    3px solid #ff3b00;
 
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-left:
+    1px solid rgba(255, 255, 255, 0.12);
 
-  border-radius: 0 0 6px 6px;
+  border-right:
+    1px solid rgba(255, 255, 255, 0.12);
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius:
+    0 0 6px 6px;
 
   box-shadow:
     0 25px 60px rgba(0, 0, 0, 0.8);
@@ -229,23 +311,26 @@
 
   pointer-events: none;
 
+  transform: translateY(12px);
+
   transition:
     opacity 0.2s ease,
     transform 0.2s ease,
     visibility 0.2s ease;
 
   z-index: 999999;
+
 }
 
 
 /* =========================================================
-   OPEN DROPDOWN
+   DESKTOP OPEN STATE
 ========================================================= */
 
 @media (min-width: 769px) {
 
-  .snm-nav-dropdown:hover > .snm-dropdown-menu,
-  .snm-nav-dropdown.menu-open > .snm-dropdown-menu {
+  .snm-nav-dropdown.menu-open
+  > .snm-dropdown-menu {
 
     opacity: 1;
 
@@ -253,7 +338,8 @@
 
     pointer-events: auto;
 
-    transform: translate(-50%, 0);
+    transform: translateY(0);
+
   }
 
 }
@@ -263,25 +349,50 @@
    DROPDOWN POINTER
 ========================================================= */
 
+/*
+   This is the important part.
+
+   --pointer-left is calculated in Navbar.jsx
+   from the actual category position.
+
+   Therefore the pointer moves with:
+
+   RIDING GEAR
+   PARTS
+   ACCESSORIES
+
+   and does NOT remain in the center of the screen.
+*/
+
 .snm-dropdown-menu::before {
+
   content: "";
 
   position: absolute;
 
   top: -9px;
 
+  left: var(
+    --pointer-left,
+    50%
+  );
+
   width: 15px;
+
   height: 15px;
 
   background: #111416;
 
-  border-left: 3px solid #ff3b00;
-  border-top: 3px solid #ff3b00;
+  border-left:
+    3px solid #ff3b00;
 
-  transform: rotate(45deg);
+  border-top:
+    3px solid #ff3b00;
 
-  /* center by default */
-  left: 50%;
+  transform:
+    translateX(-50%)
+    rotate(45deg);
+
 }
 
 
@@ -290,19 +401,24 @@
 ========================================================= */
 
 .snm-dropdown-column {
+
   min-width: 0;
 
   display: flex;
+
   flex-direction: column;
+
   align-items: flex-start;
+
 }
 
 
 /* =========================================================
-   COLUMN TITLE
+   COLUMN HEADING
 ========================================================= */
 
 .snm-dropdown-column h3 {
+
   width: 100%;
 
   margin: 0 0 15px;
@@ -311,7 +427,10 @@
 
   color: #ff3b00;
 
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
 
   font-size: 14px;
 
@@ -319,9 +438,11 @@
 
   letter-spacing: 1px;
 
-  border-bottom: 1px solid rgba(255, 59, 0, 0.45);
+  border-bottom:
+    1px solid rgba(255, 59, 0, 0.45);
 
   white-space: nowrap;
+
 }
 
 
@@ -330,6 +451,7 @@
 ========================================================= */
 
 .snm-dropdown-column a {
+
   width: 100%;
 
   padding: 8px 0;
@@ -338,7 +460,10 @@
 
   text-decoration: none;
 
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
 
   font-size: 14px;
 
@@ -349,20 +474,25 @@
   transition:
     color 0.2s ease,
     padding-left 0.2s ease;
+
 }
 
+
 .snm-dropdown-column a:hover {
+
   color: #ff3b00;
 
   padding-left: 8px;
+
 }
 
 
 /* =========================================================
-   LITTLE ARROW
+   LINK ARROW
 ========================================================= */
 
 .snm-dropdown-column a::before {
+
   content: "›";
 
   color: #ff3b00;
@@ -371,11 +501,16 @@
 
   opacity: 0;
 
-  transition: opacity 0.2s ease;
+  transition:
+    opacity 0.2s ease;
+
 }
 
+
 .snm-dropdown-column a:hover::before {
+
   opacity: 1;
+
 }
 
 
@@ -386,33 +521,50 @@
 @media (max-width: 1200px) {
 
   .snm-navbar {
+
     padding: 0 20px;
+
   }
+
 
   .snm-navbar-logo {
+
     width: 135px;
+
   }
+
 
   .snm-navbar-logo img {
+
     width: 115px;
+
   }
 
+
   .snm-nav-links {
+
     gap: 20px;
+
   }
+
 
   .snm-nav-links > li > a,
   .snm-dropdown-trigger > a {
+
     font-size: 11px;
+
   }
+
 
   .snm-dropdown-menu {
-    width: calc(100vw - 30px);
 
-    padding: 28px 30px;
+    padding:
+      28px 30px;
 
     gap: 25px;
+
   }
+
 }
 
 
@@ -420,33 +572,47 @@
    TABLET
 ========================================================= */
 
-@media (max-width: 1000px) and (min-width: 769px) {
+@media (max-width: 1000px)
+and (min-width: 769px) {
 
   .snm-navbar {
+
     min-height: 100px;
 
     height: auto;
 
     flex-direction: column;
 
-    padding: 7px 15px 10px;
+    padding:
+      7px 15px 10px;
 
     gap: 4px;
+
   }
 
+
   .snm-navbar-logo {
+
     width: 110px;
+
     height: 50px;
 
     justify-content: center;
+
   }
+
 
   .snm-navbar-logo img {
+
     width: 100px;
+
     height: 50px;
+
   }
 
+
   .snm-nav-links {
+
     width: 100%;
 
     height: 40px;
@@ -456,32 +622,45 @@
     justify-content: center;
 
     gap: 17px;
+
   }
 
+
   .snm-nav-links > li {
+
     height: 40px;
+
   }
+
 
   .snm-nav-links > li > a,
   .snm-dropdown-trigger > a {
+
     font-size: 10px;
+
   }
 
-  .snm-dropdown-menu {
-    top: 100px;
 
-    width: calc(100vw - 30px);
+  .snm-dropdown-menu {
+
+    width:
+      calc(100vw - 30px);
 
     max-width: 850px;
 
     padding: 25px;
 
     gap: 22px;
+
   }
 
+
   .snm-dropdown-menu::before {
-    display: none;
+
+    display: block;
+
   }
+
 }
 
 
@@ -499,7 +678,8 @@
 
     height: auto;
 
-    padding: 7px 10px 12px;
+    padding:
+      7px 10px 12px;
 
     flex-direction: column;
 
@@ -508,6 +688,7 @@
     gap: 7px;
 
     overflow: visible;
+
   }
 
 
@@ -520,17 +701,20 @@
     height: 52px;
 
     justify-content: center;
+
   }
+
 
   .snm-navbar-logo img {
 
     width: 95px;
 
     height: 52px;
+
   }
 
 
-  /* NAV */
+  /* NAVIGATION */
 
   .snm-nav-links {
 
@@ -547,14 +731,16 @@
     flex-wrap: wrap;
 
     gap: 9px 13px;
+
   }
+
 
   .snm-nav-links > li {
 
     height: auto;
 
-    position: static;
   }
+
 
   .snm-nav-links > li > a,
   .snm-dropdown-trigger > a {
@@ -562,12 +748,13 @@
     font-size: 9px;
 
     letter-spacing: 0;
+
   }
 
 
-  /* =====================================================
-     MOBILE MEGA MENU
-  ===================================================== */
+  /* =======================================================
+     MOBILE DROPDOWN
+  ======================================================= */
 
   .snm-dropdown-menu {
 
@@ -583,13 +770,15 @@
 
     max-width: none;
 
-    max-height: calc(100vh - 120px);
+    max-height:
+      calc(100vh - 120px);
 
     overflow-y: auto;
 
     overflow-x: hidden;
 
-    padding: 20px 17px;
+    padding:
+      20px 17px;
 
     display: grid;
 
@@ -599,15 +788,19 @@
 
     border-radius: 5px;
 
-    transform: translateY(10px);
+    transform:
+      translateY(10px);
 
-    -webkit-overflow-scrolling: touch;
+    -webkit-overflow-scrolling:
+      touch;
+
   }
 
 
-  /* ONLY STATE OPENS IT ON MOBILE */
+  /* MOBILE OPEN */
 
-  .snm-nav-dropdown.menu-open > .snm-dropdown-menu {
+  .snm-nav-dropdown.menu-open
+  > .snm-dropdown-menu {
 
     opacity: 1;
 
@@ -615,12 +808,18 @@
 
     pointer-events: auto;
 
-    transform: translateY(0);
+    transform:
+      translateY(0);
+
   }
 
 
+  /* Mobile doesn't need the pointer */
+
   .snm-dropdown-menu::before {
+
     display: none;
+
   }
 
 
@@ -629,6 +828,7 @@
     font-size: 12px;
 
     margin-bottom: 8px;
+
   }
 
 
@@ -637,7 +837,9 @@
     font-size: 13px;
 
     padding: 8px 0;
+
   }
+
 }
 
 
@@ -654,41 +856,54 @@
     padding-left: 7px;
 
     padding-right: 7px;
+
   }
+
 
   .snm-navbar-logo {
 
     width: 100px;
 
     height: 50px;
+
   }
+
 
   .snm-navbar-logo img {
 
     width: 88px;
 
     height: 50px;
+
   }
+
 
   .snm-nav-links {
 
     gap: 8px 10px;
+
   }
+
 
   .snm-nav-links > li > a,
   .snm-dropdown-trigger > a {
 
     font-size: 8.5px;
+
   }
+
 
   .snm-arrow-button {
 
     width: 14px;
+
   }
+
 
   .snm-arrow {
 
     font-size: 12px;
+
   }
 
 
@@ -700,26 +915,34 @@
 
     right: 6px;
 
-    max-height: calc(100vh - 120px);
+    max-height:
+      calc(100vh - 120px);
 
-    padding: 18px 14px;
+    padding:
+      18px 14px;
 
     gap: 18px;
+
   }
+
 
   .snm-dropdown-column h3 {
 
     font-size: 11px;
 
     padding-bottom: 8px;
+
   }
+
 
   .snm-dropdown-column a {
 
     font-size: 12px;
 
     padding: 7px 0;
+
   }
+
 }
 
 
@@ -732,13 +955,17 @@
   .snm-nav-links {
 
     gap: 7px 8px;
+
   }
+
 
   .snm-nav-links > li > a,
   .snm-dropdown-trigger > a {
 
     font-size: 8px;
+
   }
+
 
   .snm-dropdown-menu {
 
@@ -746,13 +973,16 @@
 
     right: 5px;
 
-    padding: 16px 12px;
+    padding:
+      16px 12px;
+
   }
+
 }
 
 
 /* =========================================================
-   PREVENT PAGE HORIZONTAL SCROLL
+   PREVENT HORIZONTAL SCROLL
 ========================================================= */
 
 html,
@@ -768,16 +998,24 @@ body,
   padding: 0;
 
   overflow-x: hidden;
+
+}
+
+
+/* =========================================================
+   SMOOTH SCROLL
+========================================================= */
+
+html {
+
+  scroll-behavior: smooth;
+
 }
 
 
 /* =========================================================
    ANCHOR POSITION
 ========================================================= */
-
-html {
-  scroll-behavior: smooth;
-}
 
 #home,
 #about,
@@ -788,4 +1026,5 @@ html {
 #contact {
 
   scroll-margin-top: 110px;
+
 }
