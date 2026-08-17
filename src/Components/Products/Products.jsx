@@ -50,7 +50,7 @@ import StormGreen2 from "../../assets/LS2-Helmets/StormGreen2.jpg";
 import VectorWhite2 from "../../assets/LS2-Helmets/VectorWhite2.jpg";
 
 // GODZILLA
-import Godzilla2 from "../../assets/LS2-Helmets/Godzilla2.jpg";
+import Godzilla3 from "../../assets/LS2-Helmets/Godzilla3.jpg";
 
 // ADVANT X
 import AdvantX2 from "../../assets/LS2-Helmets/AdvantX2.jpg";
@@ -167,7 +167,7 @@ function Products() {
       name: "LS2 GODZILLA EVO",
       color: "RED",
       price: "₹10,500",
-      image: Godzilla2,
+      image: Godzilla3,
       available: true,
     },
 
