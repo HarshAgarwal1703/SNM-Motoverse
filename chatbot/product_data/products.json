@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ls2-stream-ii-black-yellow",
+    "name": "LS2 STREAM II",
+    "brand": "LS2",
+    "category": "helmets",
+    "color": "BLACK / YELLOW",
+    "price": 7300,
+    "currency": "INR",
+    "available": true
+  },
+  {
+    "id": "ls2-mx436-pioneer-ii-yellow",
+    "name": "LS2 MX436 PIONEER II",
+    "brand": "LS2",
+    "category": "helmets",
+    "color": "RANGHI-H V1S YELLOW",
+    "price": 9850,
+    "currency": "INR",
+    "available": true
+  },
+  {
+    "id": "ls2-ff800-storm-ii-silver",
+    "name": "LS2 FF800 STORM II",
+    "brand": "LS2",
+    "category": "helmets",
+    "color": "SPRINTER M SILVER",
+    "price": 11300,
+    "currency": "INR",
+    "available": true
+  },
+  {
+    "id": "ls2-ff800-storm-ii-gloss-black",
+    "name": "LS2 FF800 STORM II",
+    "brand": "LS2",
+    "category": "helmets",
+    "color": "SOLID GLOSS BLACK",
+    "price": 11300,
+    "currency": "INR",
+    "available": true
+  },
+  {
+    "id": "ls2-ff811-vector-ii-white-red",
+    "name": "LS2 FF811 VECTOR II",
+    "brand": "LS2",
+    "category": "helmets",
+    "color": "WHITE FLUO RED",
+    "price": 19500,
+    "currency": "INR",
+    "available": true
+  },
+  {
+    "id": "ls2-ff800-storm-ii-blue-yellow",
+    "name": "LS2 FF800 STORM II",
+    "brand": "LS2",
+    "category": "helmets",
+    "color": "BLUE HI-VIZ YELLOW",
+    "price": 19500,
+    "currency": "INR",
+    "available": false
+  },
+  {
+    "id": "ls2-godzilla-evo-red",
+    "name": "LS2 GODZILLA EVO",
+    "brand": "LS2",
+    "category": "helmets",
+    "color": "RED",
+    "price": 10500,
+    "currency": "INR",
+    "available": true
+  },
+  {
+    "id": "ls2-ff901-advant-x-carbon-black",
+    "name": "LS2 FF901 ADVANT X",
+    "brand": "LS2",
+    "category": "helmets",
+    "color": "CARBON BLACK",
+    "price": 41000,
+    "currency": "INR",
+    "available": true
+  }
+]

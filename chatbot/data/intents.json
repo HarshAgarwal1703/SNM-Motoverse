@@ -1,0 +1,184 @@
+{
+  "intents": [
+
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hello",
+        "hi",
+        "hey",
+        "hey there",
+        "good morning",
+        "good afternoon",
+        "is anyone there",
+        "hello snm"
+      ]
+    },
+
+    {
+      "tag": "product_search",
+      "patterns": [
+        "show me products",
+        "what products do you have",
+        "what do you sell",
+        "show your products",
+        "I want to see products",
+        "what can I buy",
+        "show me your collection"
+      ]
+    },
+
+    {
+      "tag": "helmet_search",
+      "patterns": [
+        "show me helmets",
+        "do you have helmets",
+        "I need a helmet",
+        "what helmets do you sell",
+        "show helmet collection",
+        "I want a motorcycle helmet",
+        "helmet options"
+      ]
+    },
+
+    {
+      "tag": "ls2_search",
+      "patterns": [
+        "show me LS2 helmets",
+        "do you have LS2",
+        "I want an LS2 helmet",
+        "LS2 helmets",
+        "what LS2 helmets do you have",
+        "show LS2 collection",
+        "tell me about LS2"
+      ]
+    },
+
+    {
+      "tag": "price_query",
+      "patterns": [
+        "how much is the helmet",
+        "what is the price",
+        "show helmets under 10000",
+        "helmets under 12000",
+        "helmet below 15000",
+        "what is the cheapest helmet",
+        "how much does it cost",
+        "show me affordable helmets"
+      ]
+    },
+
+    {
+      "tag": "product_details",
+      "patterns": [
+        "tell me about this helmet",
+        "give me product details",
+        "what are the details",
+        "tell me more about the product",
+        "I want details",
+        "show product information",
+        "what is this product"
+      ]
+    },
+
+    {
+      "tag": "availability",
+      "patterns": [
+        "is this available",
+        "is the helmet available",
+        "do you have it in stock",
+        "is it in stock",
+        "can I buy this",
+        "is this product available",
+        "do you have stock"
+      ]
+    },
+
+    {
+      "tag": "brand_query",
+      "patterns": [
+        "what brands do you have",
+        "which brands do you sell",
+        "do you sell AGV",
+        "do you sell Dainese",
+        "do you have Dainese products",
+        "do you have AGV helmets",
+        "show me brands"
+      ]
+    },
+
+    {
+      "tag": "category_query",
+      "patterns": [
+        "show me jackets",
+        "I need riding gloves",
+        "show boots",
+        "show riding pants",
+        "I need accessories",
+        "show riding gear",
+        "what riding gear do you have"
+      ]
+    },
+
+    {
+      "tag": "recommendation",
+      "patterns": [
+        "recommend a helmet",
+        "which helmet should I buy",
+        "help me choose a helmet",
+        "what helmet is good",
+        "suggest a helmet",
+        "which helmet do you recommend",
+        "I need help choosing"
+      ]
+    },
+
+    {
+      "tag": "size_query",
+      "patterns": [
+        "what sizes are available",
+        "what helmet sizes do you have",
+        "do you have XL",
+        "do you have medium",
+        "which sizes are available",
+        "I need an XL helmet"
+      ]
+    },
+
+    {
+      "tag": "color_query",
+      "patterns": [
+        "do you have black helmets",
+        "show yellow helmets",
+        "I want a red helmet",
+        "what colors are available",
+        "do you have silver",
+        "show me black products"
+      ]
+    },
+
+    {
+      "tag": "contact",
+      "patterns": [
+        "how can I contact you",
+        "contact details",
+        "phone number",
+        "where are you located",
+        "how do I contact SNM",
+        "give me contact information"
+      ]
+    },
+
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you",
+        "thanks bye",
+        "thank you"
+      ]
+    }
+
+  ]
+}
