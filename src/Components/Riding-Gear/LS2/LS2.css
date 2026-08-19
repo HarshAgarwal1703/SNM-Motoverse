@@ -1,0 +1,1024 @@
+/* =========================================================
+   LS2 PRODUCT PAGE
+   COMMON CSS FOR ALL 8 LS2 HELMETS
+========================================================= */
+
+.ls2-product-page {
+  width: 100%;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(255, 59, 0, 0.08),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(0, 80, 160, 0.08),
+      transparent 35%
+    ),
+    #090c10;
+
+  color: #ffffff;
+
+  padding: 35px 35px 80px;
+
+  box-sizing: border-box;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+
+/* =========================================================
+   PAGE CONTAINER
+========================================================= */
+
+.ls2-product-container {
+  width: 100%;
+  max-width: 1450px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   BREADCRUMB
+========================================================= */
+
+.ls2-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-bottom: 28px;
+
+  color: #9da5af;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ls2-breadcrumb a {
+  color: #ffffff;
+
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease;
+}
+
+.ls2-breadcrumb a:hover {
+  color: #ff3b00;
+}
+
+.ls2-breadcrumb-current {
+  color: #c5cad0;
+}
+
+.ls2-breadcrumb-separator {
+  color: #ff3b00;
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   MAIN PRODUCT LAYOUT
+========================================================= */
+
+.ls2-product-layout {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(420px, 0.9fr);
+
+  gap: 55px;
+
+  align-items: start;
+}
+
+
+/* =========================================================
+   IMAGE GALLERY
+========================================================= */
+
+.ls2-gallery {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    90px
+    minmax(0, 1fr);
+
+  gap: 18px;
+
+  position: sticky;
+
+  top: 25px;
+}
+
+
+/* =========================================================
+   THUMBNAILS
+========================================================= */
+
+.ls2-thumbnails {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.ls2-thumbnail {
+  width: 90px;
+  height: 90px;
+
+  padding: 4px;
+
+  background: #11161d;
+
+  border: 1px solid #303841;
+
+  border-radius: 4px;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ls2-thumbnail:hover {
+  border-color: #ff3b00;
+
+  transform: translateX(3px);
+}
+
+.ls2-thumbnail.active {
+  border-color: #ffffff;
+
+  box-shadow:
+    0 0 0 2px #ff3b00;
+}
+
+.ls2-thumbnail img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  border-radius: 2px;
+}
+
+
+/* =========================================================
+   MAIN IMAGE BOX
+========================================================= */
+
+.ls2-main-image-box {
+  width: 100%;
+
+  min-height: 620px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #17263b 0%,
+      #091523 48%,
+      #03070c 100%
+    );
+
+  border: 1px solid #303841;
+
+  border-radius: 7px;
+
+  overflow: hidden;
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  cursor: zoom-in;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================================================
+   MAIN IMAGE
+========================================================= */
+
+.ls2-main-image {
+  width: 100%;
+  height: 100%;
+
+  min-height: 620px;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.65s cubic-bezier(
+      0.2,
+      0.8,
+      0.2,
+      1
+    ),
+    filter 0.4s ease;
+}
+
+.ls2-main-image-box:hover .ls2-main-image {
+  transform: scale(1.12);
+
+  filter:
+    brightness(1.06)
+    contrast(1.04);
+}
+
+
+/* =========================================================
+   ZOOM LABEL
+========================================================= */
+
+.ls2-zoom-label {
+  position: absolute;
+
+  right: 18px;
+  bottom: 18px;
+
+  padding: 9px 13px;
+
+  color: #ffffff;
+
+  background:
+    rgba(0, 0, 0, 0.75);
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.15);
+
+  border-radius: 3px;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  pointer-events: none;
+
+  opacity: 0.85;
+
+  transition:
+    opacity 0.2s ease,
+    background 0.2s ease;
+}
+
+.ls2-main-image-box:hover .ls2-zoom-label {
+  opacity: 1;
+
+  background:
+    rgba(255, 59, 0, 0.88);
+}
+
+
+/* =========================================================
+   PRODUCT INFORMATION
+========================================================= */
+
+.ls2-product-info {
+  width: 100%;
+
+  padding-top: 5px;
+}
+
+
+/* =========================================================
+   AVAILABILITY
+========================================================= */
+
+.ls2-status {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 8px 13px;
+
+  margin-bottom: 18px;
+
+  border-radius: 20px;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.7px;
+}
+
+.ls2-status.available {
+  color: #ffffff;
+
+  background:
+    rgba(35, 150, 70, 0.18);
+
+  border: 1px solid
+    rgba(70, 190, 100, 0.35);
+}
+
+.ls2-status.sold-out {
+  color: #ffffff;
+
+  background:
+    rgba(220, 0, 0, 0.20);
+
+  border: 1px solid
+    rgba(255, 0, 0, 0.45);
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.ls2-product-brand {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #ff3b00;
+
+  font-size: 11px;
+
+  font-weight: 900;
+
+  letter-spacing: 3px;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.ls2-product-title {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(
+    30px,
+    3vw,
+    48px
+  );
+
+  line-height: 1.08;
+
+  font-weight: 900;
+
+  letter-spacing: -0.5px;
+}
+
+
+/* =========================================================
+   COLOR
+========================================================= */
+
+.ls2-product-color {
+  margin: 16px 0 0;
+
+  color: #aab2bc;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  letter-spacing: 1.2px;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   PRICE
+========================================================= */
+
+.ls2-product-price {
+  margin: 25px 0 25px;
+
+  color: #ffffff;
+
+  font-size: 30px;
+
+  font-weight: 900;
+}
+
+.ls2-product-price span {
+  color: #9ca5af;
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  margin-left: 8px;
+}
+
+
+/* =========================================================
+   ORANGE DIVIDER
+========================================================= */
+
+.ls2-info-divider {
+  width: 100%;
+
+  height: 1px;
+
+  margin: 0 0 25px;
+
+  background:
+    linear-gradient(
+      to right,
+      #ff3b00,
+      rgba(255, 59, 0, 0.15),
+      transparent
+    );
+}
+
+
+/* =========================================================
+   QUICK DETAILS
+========================================================= */
+
+.ls2-quick-details {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+
+  margin-bottom: 30px;
+}
+
+.ls2-quick-item {
+  min-height: 70px;
+
+  padding: 14px;
+
+  background: #11161c;
+
+  border: 1px solid #293039;
+
+  border-radius: 5px;
+}
+
+.ls2-quick-label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #7f8994;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.3px;
+
+  text-transform: uppercase;
+}
+
+.ls2-quick-value {
+  color: #ffffff;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  line-height: 1.35;
+}
+
+
+/* =========================================================
+   SIZE SECTION
+========================================================= */
+
+.ls2-size-section {
+  margin-bottom: 30px;
+}
+
+.ls2-section-label {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  font-weight: 800;
+}
+
+.ls2-size-buttons {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.ls2-size {
+  min-width: 50px;
+
+  padding: 10px 13px;
+
+  color: #cbd0d6;
+
+  background: #0d1217;
+
+  border: 1px solid #353d46;
+
+  border-radius: 3px;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  text-align: center;
+}
+
+.ls2-size.stocked {
+  color: #ffffff;
+
+  border-color: #ff3b00;
+
+  background:
+    rgba(255, 59, 0, 0.08);
+}
+
+.ls2-stock-size {
+  margin-top: 10px;
+
+  color: #ff3b00;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.8px;
+}
+
+
+/* =========================================================
+   INFORMATION BLOCK
+========================================================= */
+
+.ls2-information {
+  width: 100%;
+
+  margin-top: 25px;
+}
+
+.ls2-information h2 {
+  margin: 0 0 12px;
+
+  color: #ffffff;
+
+  font-size: 20px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.4px;
+}
+
+.ls2-information p {
+  margin: 0;
+
+  color: #aeb6bf;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   SPECIFICATIONS
+========================================================= */
+
+.ls2-spec-section {
+  width: 100%;
+
+  margin-top: 35px;
+
+  padding-top: 30px;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.08);
+}
+
+.ls2-spec-section h2 {
+  margin: 0 0 20px;
+
+  color: #ffffff;
+
+  font-size: 20px;
+
+  font-weight: 900;
+}
+
+.ls2-spec-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.ls2-spec-item {
+  padding: 15px;
+
+  background: #11161c;
+
+  border: 1px solid #283039;
+
+  border-radius: 4px;
+}
+
+.ls2-spec-item strong {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #ff3b00;
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.2px;
+
+  text-transform: uppercase;
+}
+
+.ls2-spec-item span {
+  color: #d8dce1;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   FEATURE SECTION
+========================================================= */
+
+.ls2-feature-section {
+  width: 100%;
+
+  margin-top: 45px;
+
+  padding-top: 35px;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.08);
+}
+
+.ls2-feature-heading {
+  margin-bottom: 20px;
+}
+
+.ls2-feature-heading span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #ff3b00;
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+}
+
+.ls2-feature-heading h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 25px;
+
+  font-weight: 900;
+}
+
+.ls2-feature-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.ls2-feature {
+  min-height: 90px;
+
+  padding: 15px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #171d24,
+      #10151b
+    );
+
+  border:
+    1px solid #2b333c;
+
+  border-radius: 5px;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.ls2-feature:hover {
+  transform: translateY(-3px);
+
+  border-color: #ff3b00;
+}
+
+.ls2-feature h3 {
+  margin: 0 0 7px;
+
+  color: #ffffff;
+
+  font-size: 12px;
+
+  font-weight: 800;
+}
+
+.ls2-feature p {
+  margin: 0;
+
+  color: #939da8;
+
+  font-size: 10px;
+
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   SAFETY NOTE
+========================================================= */
+
+.ls2-safety-note {
+  margin-top: 30px;
+
+  padding: 17px;
+
+  background:
+    rgba(255, 59, 0, 0.05);
+
+  border-left:
+    3px solid #ff3b00;
+
+  color: #aeb6bf;
+
+  font-size: 10px;
+
+  line-height: 1.65;
+}
+
+.ls2-safety-note strong {
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   BACK TO LS2
+========================================================= */
+
+.ls2-back-link {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 35px;
+
+  padding: 11px 17px;
+
+  color: #ff3b00;
+
+  border:
+    1px solid #ff3b00;
+
+  border-radius: 3px;
+
+  text-decoration: none;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  letter-spacing: 1px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.ls2-back-link:hover {
+  color: #ffffff;
+
+  background: #ff3b00;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .ls2-product-page {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .ls2-product-layout {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+  }
+
+  .ls2-gallery {
+    position: relative;
+
+    top: auto;
+
+    max-width: 850px;
+
+    margin: 0 auto;
+  }
+
+  .ls2-main-image-box,
+  .ls2-main-image {
+    min-height: 550px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+  .ls2-product-page {
+    padding:
+      22px 12px 55px;
+  }
+
+  .ls2-breadcrumb {
+    margin-bottom: 20px;
+
+    font-size: 11px;
+  }
+
+  .ls2-product-layout {
+    gap: 28px;
+  }
+
+  .ls2-gallery {
+    grid-template-columns: 60px minmax(0, 1fr);
+
+    gap: 10px;
+  }
+
+  .ls2-thumbnails {
+    gap: 8px;
+  }
+
+  .ls2-thumbnail {
+    width: 60px;
+    height: 60px;
+  }
+
+  .ls2-main-image-box {
+    min-height: 380px;
+  }
+
+  .ls2-main-image {
+    min-height: 380px;
+
+    object-fit: cover;
+  }
+
+  .ls2-main-image-box:hover .ls2-main-image {
+    transform: scale(1.06);
+  }
+
+  .ls2-zoom-label {
+    right: 10px;
+    bottom: 10px;
+
+    padding: 7px 9px;
+
+    font-size: 8px;
+  }
+
+  .ls2-product-title {
+    font-size: 29px;
+  }
+
+  .ls2-product-price {
+    font-size: 25px;
+  }
+
+  .ls2-quick-details {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ls2-spec-grid,
+  .ls2-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL PHONE
+========================================================= */
+
+@media (max-width: 420px) {
+
+  .ls2-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .ls2-thumbnails {
+    order: 2;
+
+    flex-direction: row;
+
+    overflow-x: auto;
+
+    padding-bottom: 4px;
+  }
+
+  .ls2-thumbnail {
+    flex-shrink: 0;
+  }
+
+  .ls2-main-image-box {
+    order: 1;
+
+    min-height: 330px;
+  }
+
+  .ls2-main-image {
+    min-height: 330px;
+  }
+
+  .ls2-quick-details {
+    grid-template-columns: 1fr;
+  }
+
+  .ls2-product-title {
+    font-size: 25px;
+  }
+
+  .ls2-product-color {
+    font-size: 10px;
+  }
+
+}

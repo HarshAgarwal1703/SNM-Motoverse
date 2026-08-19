@@ -1,5 +1,8 @@
 import "./Products.css";
 
+import { Link } from "react-router-dom";
+
+
 // =========================================================
 // IMPORT PRODUCT CATEGORY IMAGES
 // =========================================================
@@ -11,6 +14,7 @@ import glovesImage from "../../assets/gloves1.png";
 import bootsImage from "../../assets/boots1.png";
 import Acc from "../../assets/Accessories.png";
 
+
 // =========================================================
 // IMPORT BRAND BANNER IMAGES
 // =========================================================
@@ -18,45 +22,80 @@ import Acc from "../../assets/Accessories.png";
 import dainese2 from "../../assets/dainese2.png";
 import agv1 from "../../assets/agv1.png";
 
+
 // =========================================================
 // IMPORT LS2 HELMET SIDE-PROFILE IMAGES
 //
-// These are JPG files.
-// Based on your folder:
-// 1 = front/rear view
-// 2 = side-profile view
-// 3 = rear/front view
-// 4 = side-profile view
+// All LS2 images are JPG files.
 //
-// We are using the SIDE PROFILE images.
+// Folder:
+// src/assets/LS2-Helmets/
+//
 // =========================================================
 
-// STREAM II
+
+// ---------------------------------------------------------
+// LS2 STREAM II
+// ---------------------------------------------------------
+
 import StreamBY2 from "../../assets/LS2-Helmets/StreamBY2.jpg";
 
-// PIONEER II
+
+// ---------------------------------------------------------
+// LS2 MX436 PIONEER II
+// ---------------------------------------------------------
+
 import PioneerYellow2 from "../../assets/LS2-Helmets/PioneerYellow2.jpg";
 
-// STORM BLACK
-import StormBlack2 from "../../assets/LS2-Helmets/StormBlack2.jpg";
 
-// STORM SILVER
+// ---------------------------------------------------------
+// LS2 FF800 STORM II - SILVER
+// ---------------------------------------------------------
+
 import StormSilver2 from "../../assets/LS2-Helmets/StormSilver2.jpg";
 
-// STORM GREEN
+
+// ---------------------------------------------------------
+// LS2 FF800 STORM II - BLACK
+// ---------------------------------------------------------
+
+import StormBlack2 from "../../assets/LS2-Helmets/StormBlack2.jpg";
+
+
+// ---------------------------------------------------------
+// LS2 FF800 STORM II - GREEN
+// ---------------------------------------------------------
+
 import StormGreen2 from "../../assets/LS2-Helmets/StormGreen2.jpg";
 
-// VECTOR WHITE
+
+// ---------------------------------------------------------
+// LS2 FF811 VECTOR II
+// ---------------------------------------------------------
+
 import VectorWhite2 from "../../assets/LS2-Helmets/VectorWhite2.jpg";
 
-// GODZILLA
+
+// ---------------------------------------------------------
+// LS2 GODZILLA EVO
+// ---------------------------------------------------------
+
 import Godzilla3 from "../../assets/LS2-Helmets/Godzilla3.jpg";
 
-// ADVANT X
+
+// ---------------------------------------------------------
+// LS2 FF901 ADVANT X
+// ---------------------------------------------------------
+
 import AdvantX2 from "../../assets/LS2-Helmets/AdvantX2.jpg";
 
 
+// =========================================================
+// PRODUCTS COMPONENT
+// =========================================================
+
 function Products() {
+
 
   // =======================================================
   // SHOP BY CATEGORY
@@ -68,7 +107,7 @@ function Products() {
       name: "HELMETS",
       subtitle: "Full Face & More",
       image: helmetImage,
-      link: "#helmets",
+      link: "#ls2-helmets",
     },
 
     {
@@ -111,76 +150,203 @@ function Products() {
 
   // =======================================================
   // LS2 HELMET PRODUCTS
+  //
+  // IMPORTANT:
+  // The "link" values correspond to the React Router
+  // routes for your individual JSX pages.
   // =======================================================
 
   const ls2Products = [
 
+    // =====================================================
+    // 1. LS2 STREAM II
+    // Component: LS2BY.jsx
+    // Route: /ls2/stream-ii
+    // =====================================================
+
     {
+      id: "stream-ii",
+
       name: "LS2 STREAM II",
+
       color: "BLACK / YELLOW",
+
       price: "₹7,300",
+
       image: StreamBY2,
+
       available: true,
+
+      link: "/ls2/stream-ii",
     },
 
+
+    // =====================================================
+    // 2. LS2 MX436 PIONEER II
+    // Component: LS2PY.jsx
+    // Route: /ls2/pioneer-ii
+    // =====================================================
+
     {
+      id: "pioneer-ii",
+
       name: "LS2 MX436 PIONEER II",
+
       color: "RANGIH-V1S YELLOW",
+
       price: "₹9,850",
+
       image: PioneerYellow2,
+
       available: true,
+
+      link: "/ls2/pioneer-ii",
     },
 
+
+    // =====================================================
+    // 3. LS2 FF800 STORM II - SILVER
+    // Component: LS2SS.jsx
+    // Route: /ls2/storm-ii-silver
+    // =====================================================
+
     {
+      id: "storm-ii-silver",
+
       name: "LS2 FF800 STORM II",
+
       color: "SPRINTER M SILVER",
+
       price: "₹11,300",
+
       image: StormSilver2,
+
       available: true,
+
+      link: "/ls2/storm-ii-silver",
     },
 
+
+    // =====================================================
+    // 4. LS2 FF800 STORM II - BLACK
+    // Component: LS2SB.jsx
+    // Route: /ls2/storm-ii-black
+    // =====================================================
+
     {
+      id: "storm-ii-black",
+
       name: "LS2 FF800 STORM II",
+
       color: "SOLID GLOSS BLACK",
+
       price: "₹11,300",
+
       image: StormBlack2,
+
       available: true,
+
+      link: "/ls2/storm-ii-black",
     },
 
+
+    // =====================================================
+    // 5. LS2 FF811 VECTOR II
+    // Component: LS2VW.jsx
+    // Route: /ls2/vector-ii
+    // =====================================================
+
     {
+      id: "vector-ii",
+
       name: "LS2 FF811 VECTOR II",
+
       color: "WHITE FLUO RED",
+
       price: "₹19,500",
+
       image: VectorWhite2,
+
       available: true,
+
+      link: "/ls2/vector-ii",
     },
 
+
+    // =====================================================
+    // 6. LS2 FF800 STORM II - GREEN
+    // Component: LS2SG.jsx
+    // Route: /ls2/storm-ii-green
+    // =====================================================
+
     {
+      id: "storm-ii-green",
+
       name: "LS2 FF800 STORM II",
+
       color: "BLUE / HI-VIZ YELLOW",
+
       price: "₹19,500",
+
       image: StormGreen2,
+
       available: false,
+
+      link: "/ls2/storm-ii-green",
     },
 
+
+    // =====================================================
+    // 7. LS2 GODZILLA EVO
+    // Component: LS2Godzilla.jsx
+    // Route: /ls2/godzilla-evo
+    // =====================================================
+
     {
+      id: "godzilla-evo",
+
       name: "LS2 GODZILLA EVO",
+
       color: "RED",
+
       price: "₹10,500",
+
       image: Godzilla3,
+
       available: true,
+
+      link: "/ls2/godzilla-evo",
     },
 
+
+    // =====================================================
+    // 8. LS2 FF901 ADVANT X
+    // Component: LS2Advant.jsx
+    // Route: /ls2/advant-x
+    // =====================================================
+
     {
+      id: "advant-x",
+
       name: "LS2 FF901 ADVANT X",
+
       color: "CARBON BLACK",
+
       price: "₹41,000",
+
       image: AdvantX2,
+
       available: true,
+
+      link: "/ls2/advant-x",
     },
 
   ];
 
+
+  // =======================================================
+  // PAGE
+  // =======================================================
 
   return (
 
@@ -189,15 +355,22 @@ function Products() {
       id="products"
     >
 
+
       {/* =====================================================
           SHOP BY CATEGORY
       ===================================================== */}
 
       <section className="product-categories">
 
+
+        {/* =================================================
+            SECTION HEADING
+        ================================================= */}
+
         <div className="products-heading">
 
           <span className="heading-line"></span>
+
 
           <div className="heading-content">
 
@@ -211,6 +384,7 @@ function Products() {
 
           </div>
 
+
           <span className="heading-line"></span>
 
         </div>
@@ -222,6 +396,7 @@ function Products() {
 
         <div className="product-category-container">
 
+
           {categories.map((category) => (
 
             <a
@@ -230,15 +405,21 @@ function Products() {
               key={category.name}
             >
 
+
+              {/* PRODUCT IMAGE */}
+
               <div className="product-image">
 
                 <img
                   src={category.image}
                   alt={category.name}
+                  loading="lazy"
                 />
 
               </div>
 
+
+              {/* PRODUCT INFORMATION */}
 
               <div className="product-info">
 
@@ -256,13 +437,16 @@ function Products() {
 
               </div>
 
+
             </a>
 
           ))}
 
+
         </div>
 
       </section>
+
 
 
       {/* =====================================================
@@ -271,9 +455,13 @@ function Products() {
 
       <section className="brand-showcase">
 
+
         <div className="brand-showcase-container">
 
-          {/* DAINESE */}
+
+          {/* =================================================
+              DAINESE
+          ================================================= */}
 
           <a
             href="#dainese"
@@ -283,9 +471,12 @@ function Products() {
             <img
               src={dainese2}
               alt="Dainese Products"
+              loading="lazy"
             />
 
+
             <div className="brand-banner-overlay">
+
 
               <div className="brand-content">
 
@@ -293,13 +484,16 @@ function Products() {
                   PREMIUM RIDING GEAR
                 </span>
 
+
                 <h2>
                   DAINESE
                 </h2>
 
+
                 <p>
                   Explore Dainese Products
                 </p>
+
 
                 <span className="brand-button">
                   EXPLORE MORE →
@@ -307,12 +501,16 @@ function Products() {
 
               </div>
 
+
             </div>
 
           </a>
 
 
-          {/* AGV */}
+
+          {/* =================================================
+              AGV
+          ================================================= */}
 
           <a
             href="#agv"
@@ -322,9 +520,12 @@ function Products() {
             <img
               src={agv1}
               alt="AGV Helmets"
+              loading="lazy"
             />
 
+
             <div className="brand-banner-overlay">
+
 
               <div className="brand-content">
 
@@ -332,13 +533,16 @@ function Products() {
                   RACING & PERFORMANCE
                 </span>
 
+
                 <h2>
                   AGV
                 </h2>
 
+
                 <p>
                   Explore AGV Helmet Library
                 </p>
+
 
                 <span className="brand-button">
                   VIEW HELMETS →
@@ -346,13 +550,16 @@ function Products() {
 
               </div>
 
+
             </div>
 
           </a>
 
+
         </div>
 
       </section>
+
 
 
       {/* =====================================================
@@ -364,33 +571,43 @@ function Products() {
         id="ls2-helmets"
       >
 
+
         {/* =================================================
             LS2 HEADING
         ================================================= */}
 
         <div className="ls2-heading">
 
+
           <span className="ls2-heading-line"></span>
 
+
           <div className="ls2-heading-content">
+
 
             <span className="ls2-small-title">
               LS2 HELMETS
             </span>
 
+
             <h2>
               LS2 HELMET COLLECTION
             </h2>
+
 
             <p>
               Premium protection. Racing performance. Everyday comfort.
             </p>
 
+
           </div>
+
 
           <span className="ls2-heading-line"></span>
 
+
         </div>
+
 
 
         {/* =================================================
@@ -399,20 +616,26 @@ function Products() {
 
         <div className="ls2-product-grid">
 
-          {ls2Products.map((product, index) => (
+
+          {ls2Products.map((product) => (
+
 
             <article
               className={`ls2-product-card ${
-                !product.available ? "sold-out" : ""
+                !product.available
+                  ? "sold-out"
+                  : ""
               }`}
-              key={`${product.name}-${product.color}-${index}`}
+              key={product.id}
             >
+
 
               {/* =================================================
                   HELMET IMAGE
               ================================================= */}
 
               <div className="ls2-product-image">
+
 
                 <img
                   src={product.image}
@@ -421,7 +644,9 @@ function Products() {
                 />
 
 
-                {/* SOLD OUT */}
+                {/* =================================================
+                    SOLD OUT BADGE
+                ================================================= */}
 
                 {!product.available && (
 
@@ -432,17 +657,25 @@ function Products() {
                 )}
 
 
-                {/* QUICK VIEW */}
+                {/* =================================================
+                    QUICK VIEW
+                ================================================= */}
 
-                <div className="ls2-image-overlay">
+                <Link
+                  to={product.link}
+                  className="ls2-image-overlay"
+                  aria-label={`View ${product.name}`}
+                >
 
                   <span>
                     QUICK VIEW
                   </span>
 
-                </div>
+                </Link>
+
 
               </div>
+
 
 
               {/* =================================================
@@ -451,13 +684,22 @@ function Products() {
 
               <div className="ls2-product-details">
 
+
+                {/* BRAND */}
+
                 <span className="ls2-brand">
                   LS2 HELMETS
                 </span>
 
+
+                {/* PRODUCT NAME */}
+
                 <h3>
                   {product.name}
                 </h3>
+
+
+                {/* COLOR */}
 
                 <p className="ls2-color">
                   {product.color}
@@ -465,44 +707,62 @@ function Products() {
 
 
                 {/* =================================================
-                    PRICE
+                    PRICE + VIEW
                 ================================================= */}
 
                 <div className="ls2-product-bottom">
+
+
+                  {/* PRICE */}
 
                   <strong>
                     {product.price}
                   </strong>
 
 
+                  {/* =================================================
+                      PRODUCT LINK
+                  ================================================= */}
+
                   {product.available ? (
 
-                    <button
-                      type="button"
+                    <Link
+                      to={product.link}
                       className="ls2-view-button"
+                      aria-label={`View details of ${product.name}`}
                     >
                       VIEW →
-                    </button>
+                    </Link>
 
                   ) : (
 
-                    <span className="ls2-unavailable">
+                    <Link
+                      to={product.link}
+                      className="ls2-unavailable"
+                      aria-label={`View details of ${product.name}`}
+                    >
                       SOLD OUT
-                    </span>
+                    </Link>
 
                   )}
 
+
                 </div>
 
+
               </div>
+
 
             </article>
 
           ))}
 
+
         </div>
 
+
       </section>
+
 
     </section>
 
