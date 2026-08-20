@@ -11,6 +11,7 @@ import {
 // MAIN WEBSITE COMPONENTS
 // =========================================================
 import AGV from "./Components/Riding-Gear/AGV/AGV.jsx";
+import ScrollToTop from "./Components/ScrollToTop";
 
 import Navbar from "./Components/Navbar/Navbar.jsx";
 import Banner from "./Components/Banners/Banner.jsx";
@@ -57,6 +58,7 @@ function App() {
   return (
 
     <BrowserRouter>
+    <ScrollToTop />
 
       <Routes>
 
