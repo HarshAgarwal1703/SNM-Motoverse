@@ -1,0 +1,269 @@
+/* =========================================================
+   AGV PAGE
+========================================================= */
+
+.agv-section{
+  width:100%;
+  min-height:100vh;
+  padding:90px 5%;
+  position:relative;
+  overflow:hidden;
+  color:#fff;
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+
+/* Dark cinematic overlay */
+.agv-overlay{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at center,
+      rgba(255,255,255,.03),
+      rgba(0,0,0,.55) 40%,
+      rgba(0,0,0,.90) 100%),
+    linear-gradient(to bottom,
+      rgba(0,0,0,.82),
+      rgba(5,12,20,.72),
+      rgba(0,0,0,.92));
+  z-index:0;
+}
+
+/* =========================================================
+   Heading
+========================================================= */
+
+.agv-heading{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.agv-label{
+  color:#ff5a1f;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:4px;
+}
+
+.agv-title-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:30px;
+  margin:18px 0;
+}
+
+.agv-line{
+  width:160px;
+  height:2px;
+  background:#ff5a1f;
+}
+
+.agv-heading h2{
+  font-size:58px;
+  font-weight:800;
+  text-transform:uppercase;
+  margin:0;
+}
+
+.agv-subtitle{
+  color:#cdd8e5;
+  font-size:19px;
+  margin-top:18px;
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.agv-grid{
+  position:relative;
+  z-index:1;
+
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
+  gap:36px;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.agv-card{
+  background:rgba(9,20,34,.78);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:20px;
+  overflow:hidden;
+  backdrop-filter:blur(14px);
+
+  transition:.35s ease;
+}
+
+.agv-card:hover{
+  transform:translateY(-10px);
+  border-color:#ff5a1f;
+  box-shadow:0 22px 42px rgba(255,90,31,.22);
+}
+
+/* Orange border on hover like LS2 */
+.agv-card:hover .agv-image{
+  border-bottom:1px solid #ff5a1f;
+}
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.agv-image{
+  width:100%;
+  height:360px;
+  background:#000;
+  overflow:hidden;
+  position:relative;
+}
+
+.agv-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transform:scale(1.03);   /* less zoom */
+  transition:transform .45s ease;
+}
+
+.agv-card:hover .agv-image img{
+  transform:scale(1.08);   /* subtle hover zoom */
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.agv-content{
+  padding:26px;
+}
+
+.brand{
+  color:#ff5a1f;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:3px;
+  display:block;
+  margin-bottom:14px;
+}
+
+.agv-content h3{
+  font-size:34px;
+  line-height:1.25;
+  margin:0 0 12px;
+  font-weight:800;
+}
+
+.variant{
+  color:#a9b9cc;
+  text-transform:uppercase;
+  font-size:15px;
+  margin-bottom:22px;
+}
+
+.divider{
+  width:100%;
+  height:1px;
+  background:#21344b;
+  margin-bottom:22px;
+}
+
+/* =========================================================
+   BOTTOM
+========================================================= */
+
+.agv-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.agv-bottom strong{
+  font-size:40px;
+  font-weight:800;
+}
+
+.view-btn{
+  background:transparent;
+  color:#ff5a1f;
+  border:1px solid #ff5a1f;
+  padding:11px 20px;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.view-btn:hover{
+  background:#ff5a1f;
+  color:#fff;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width:992px){
+
+  .agv-grid{
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  }
+
+  .agv-heading h2{
+    font-size:44px;
+  }
+
+  .agv-line{
+    width:90px;
+  }
+}
+
+@media (max-width:768px){
+
+  .agv-section{
+    padding:70px 20px;
+  }
+
+  .agv-grid{
+    grid-template-columns:1fr;
+  }
+
+  .agv-title-row{
+    gap:14px;
+  }
+
+  .agv-line{
+    width:40px;
+  }
+
+  .agv-heading h2{
+    font-size:32px;
+  }
+
+  .agv-subtitle{
+    font-size:16px;
+  }
+
+  .agv-image{
+    height:300px;
+  }
+
+  .agv-content h3{
+    font-size:24px;
+  }
+
+  .agv-bottom strong{
+    font-size:30px;
+  }
+}

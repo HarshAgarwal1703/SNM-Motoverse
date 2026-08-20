@@ -10,6 +10,7 @@ import {
 // =========================================================
 // MAIN WEBSITE COMPONENTS
 // =========================================================
+import AGV from "./Components/Riding-Gear/AGV/AGV.jsx";
 
 import Navbar from "./Components/Navbar/Navbar.jsx";
 import Banner from "./Components/Banners/Banner.jsx";
@@ -75,7 +76,7 @@ function App() {
             </>
           }
         />
-
+              <Route path="/agv" element={<AGV />} />
 
         {/* =================================================
             LS2 STREAM II
