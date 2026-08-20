@@ -47,6 +47,12 @@ import LS2SG from "./Components/Riding-Gear/LS2/LS2SG.jsx";
 import LS2Godzilla from "./Components/Riding-Gear/LS2/LS2Godzilla.jsx";
 
 import LS2Advant from "./Components/Riding-Gear/LS2/LS2Advant.jsx";
+import cursor from "./assets/cursor.png";
+
+document.documentElement.style.setProperty(
+  "--cursor",
+  `url(${cursor}) 0 0, auto`
+);
 
 
 // =========================================================

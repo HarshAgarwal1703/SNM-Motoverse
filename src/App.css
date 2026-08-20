@@ -5,3 +5,7 @@ html {
 #products {
   scroll-margin-top: 90px;
 }
+
+* {
+  cursor: var(--cursor);
+}

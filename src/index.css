@@ -93,3 +93,17 @@ img {
   max-width: 100%;
   display: block;
 }
+/* Global custom cursor */
+* {
+  cursor: url("/cursor.svg") 4 4, auto;
+}
+
+/* Keep pointer for clickable elements */
+a,
+button,
+input,
+textarea,
+select,
+[role="button"] {
+  cursor: pointer;
+}
