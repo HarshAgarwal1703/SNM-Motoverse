@@ -137,7 +137,9 @@ function Banner() {
             >
 
               <img
+
                 src={banner.image}
+                className="no-zoom"
                 alt={banner.alt}
               />
 

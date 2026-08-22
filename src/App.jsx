@@ -1,5 +1,4 @@
 import "./App.css";
-
 import {
   BrowserRouter,
   Routes,
@@ -67,6 +66,7 @@ document.documentElement.style.setProperty(
 // =========================================================
 
 function App() {
+  
   return (
     <BrowserRouter>
       <ScrollToTop />

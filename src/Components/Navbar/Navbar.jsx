@@ -184,7 +184,7 @@ function Navbar() {
         className="snm-navbar-logo"
         onClick={goHome}
       >
-        <img src={logo} alt="SNM Motoverse" />
+        <img src={logo} className="no-zoom" alt="SNM Motoverse" />
       </a>
 
       <ul className="snm-nav-links">
