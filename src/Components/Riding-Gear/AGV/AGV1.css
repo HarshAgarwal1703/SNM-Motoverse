@@ -1,0 +1,553 @@
+/* =========================================================
+   AGV PRODUCT PAGE
+   Same premium layout as LS2
+========================================================= */
+
+.agv-product-page{
+  width:100%;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,59,0,.08), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(0,80,160,.08), transparent 35%),
+    #090c10;
+  color:#fff;
+  padding:35px 35px 80px;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+.agv-container{
+  width:100%;
+  max-width:1450px;
+  margin:auto;
+}
+
+/* ================= Breadcrumb ================= */
+
+.agv-breadcrumb{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+  color:#9da5af;
+  font-size:13px;
+  font-weight:500;
+}
+
+.agv-breadcrumb a{
+  color:#fff;
+  text-decoration:none;
+  transition:.2s;
+}
+
+.agv-breadcrumb a:hover{
+  color:#ff3b00;
+}
+
+.agv-breadcrumb span{
+  color:#ff3b00;
+  font-weight:700;
+}
+
+/* ================= Layout ================= */
+
+.agv-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(420px,.9fr);
+  gap:55px;
+  align-items:start;
+}
+
+/* ================= Gallery ================= */
+
+.agv-gallery{
+  display:grid;
+  grid-template-columns:90px 1fr;
+  gap:18px;
+  position:sticky;
+  top:25px;
+}
+
+.agv-thumbnails{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.agv-thumbnails img{
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  border-radius:4px;
+  border:1px solid #303841;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.agv-thumbnails img:hover{
+  border-color:#ff3b00;
+  transform:translateX(3px);
+}
+
+.agv-thumbnails img.active{
+  border-color:#fff;
+  box-shadow:0 0 0 2px #ff3b00;
+}
+
+/* ================= Main Image ================= */
+
+.agv-main-image{
+  width:100%;
+  min-height:620px;
+  background:
+    radial-gradient(circle at center,#17263b 0%,#091523 48%,#03070c 100%);
+  border:1px solid #303841;
+  border-radius:7px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:zoom-in;
+  box-shadow:0 25px 70px rgba(0,0,0,.45);
+}
+
+.agv-main-image img{
+  width:100%;
+  height:100%;
+  min-height:620px;
+  object-fit:cover;
+  transition:transform .65s cubic-bezier(.2,.8,.2,1);
+}
+
+.agv-main-image:hover img{
+  transform:scale(1.12);
+}
+
+.zoom-tag{
+  position:absolute;
+  right:18px;
+  bottom:18px;
+  background:rgba(0,0,0,.75);
+  color:#fff;
+  padding:9px 13px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  border-radius:3px;
+}
+
+/* ================= Product Info ================= */
+
+.agv-info{
+  padding-top:5px;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  padding:8px 13px;
+  border-radius:20px;
+  background:rgba(35,150,70,.18);
+  border:1px solid rgba(70,190,100,.35);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.7px;
+  margin-bottom:18px;
+}
+
+.brand{
+  display:block;
+  margin-bottom:9px;
+  color:#ff3b00;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.agv-info h1{
+  font-size:clamp(30px,3vw,48px);
+  line-height:1.08;
+  font-weight:900;
+}
+
+.agv-info h3{
+  margin-top:16px;
+  color:#aab2bc;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+
+.price{
+  margin:25px 0;
+  color:#fff;
+  font-size:30px;
+  font-weight:900;
+}
+
+.price span{
+  color:#9ca5af;
+  font-size:12px;
+  font-weight:500;
+  margin-left:8px;
+}
+
+.divider{
+  height:1px;
+  margin-bottom:25px;
+  background:linear-gradient(to right,#ff3b00,rgba(255,59,0,.15),transparent);
+}
+
+/* ================= Specs ================= */
+
+.spec-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-bottom:30px;
+}
+
+.spec-box{
+  padding:15px;
+  background:#11161c;
+  border:1px solid #283039;
+  border-radius:4px;
+}
+
+.spec-box small{
+  display:block;
+  margin-bottom:6px;
+  color:#ff3b00;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1.2px;
+}
+
+.spec-box h4{
+  color:#d8dce1;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* ================= Sizes ================= */
+
+.size-section{
+  margin-bottom:30px;
+}
+
+.size-section h2{
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.sizes{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.sizes button{
+  min-width:50px;
+  padding:10px 13px;
+  background:#0d1217;
+  color:#cbd0d6;
+  border:1px solid #353d46;
+  border-radius:3px;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.sizes .active{
+  background:rgba(255,59,0,.08);
+  border-color:#ff3b00;
+  color:#fff;
+}
+
+.size-section p{
+  margin-top:10px;
+  color:#ff3b00;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.8px;
+}
+
+/* ================= About ================= */
+
+.about{
+  margin-top:25px;
+}
+
+.about h2{
+  font-size:20px;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+.about p{
+  color:#aeb6bf;
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* ================= Features ================= */
+
+.features-title{
+  margin:35px 0 20px;
+}
+
+.features-title span{
+  display:block;
+  color:#ff3b00;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin-bottom:7px;
+}
+
+.features-title h2{
+  font-size:25px;
+  font-weight:900;
+}
+
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.feature{
+  padding:15px;
+  background:linear-gradient(145deg,#171d24,#10151b);
+  border:1px solid #2b333c;
+  border-radius:5px;
+  transition:.25s;
+}
+
+.feature:hover{
+  transform:translateY(-3px);
+  border-color:#ff3b00;
+}
+
+.feature h3{
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:7px;
+}
+
+.feature p{
+  color:#939da8;
+  font-size:10px;
+  line-height:1.55;
+}
+
+/* ================= Note ================= */
+
+.note{
+  margin-top:30px;
+  padding:17px;
+  background:rgba(255,59,0,.05);
+  border-left:3px solid #ff3b00;
+  color:#aeb6bf;
+  font-size:10px;
+  line-height:1.65;
+}
+
+/* ================= Contact Dropdown ================= */
+
+.contact-wrapper{
+  position:relative;
+  margin-top:28px;
+  margin-bottom:20px;
+}
+
+.contact-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:5px;
+  background:#ff3b00;
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.contact-btn:hover{
+  background:#ff541f;
+}
+
+.contact-popup{
+  position:absolute;
+  left:0;
+  bottom:64px;
+  width:100%;
+  background:#11161c;
+  border:1px solid #ff3b00;
+  border-radius:5px;
+  overflow:hidden;
+  animation:slideUp .25s ease;
+  z-index:5;
+}
+
+.contact-popup a{
+  display:block;
+  padding:14px 16px;
+  color:#fff;
+  text-decoration:none;
+  border-bottom:1px solid #283039;
+  font-size:12px;
+  transition:.2s;
+}
+
+.contact-popup a:last-child{
+  border-bottom:none;
+}
+
+.contact-popup a:hover{
+  background:#ff3b00;
+}
+
+@keyframes slideUp{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ================= Back Button ================= */
+
+.back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:15px;
+  padding:11px 17px;
+  color:#ff3b00;
+  border:1px solid #ff3b00;
+  border-radius:3px;
+  text-decoration:none;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+.back-btn:hover{
+  background:#ff3b00;
+  color:#fff;
+}
+
+/* ================= Tablet ================= */
+
+@media(max-width:1050px){
+
+  .agv-product-page{
+    padding-left:22px;
+    padding-right:22px;
+  }
+
+  .agv-layout{
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+
+  .agv-gallery{
+    position:relative;
+    top:auto;
+    max-width:850px;
+    margin:auto;
+  }
+
+  .agv-main-image,
+  .agv-main-image img{
+    min-height:550px;
+  }
+
+}
+
+/* ================= Mobile ================= */
+
+@media(max-width:650px){
+
+  .agv-product-page{
+    padding:22px 12px 55px;
+  }
+
+  .agv-layout{
+    gap:28px;
+  }
+
+  .agv-gallery{
+    grid-template-columns:60px 1fr;
+    gap:10px;
+  }
+
+  .agv-thumbnails img{
+    width:60px;
+    height:60px;
+  }
+
+  .agv-main-image,
+  .agv-main-image img{
+    min-height:380px;
+  }
+
+  .agv-main-image:hover img{
+    transform:scale(1.06);
+  }
+
+  .zoom-tag{
+    right:10px;
+    bottom:10px;
+    padding:7px 9px;
+    font-size:8px;
+  }
+
+  .agv-info h1{
+    font-size:29px;
+  }
+
+  .price{
+    font-size:25px;
+  }
+
+  .spec-grid,
+  .feature-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+/* ================= Small Phone ================= */
+
+@media(max-width:420px){
+
+  .agv-gallery{
+    grid-template-columns:1fr;
+  }
+
+  .agv-thumbnails{
+    flex-direction:row;
+    overflow-x:auto;
+    padding-bottom:4px;
+  }
+
+  .agv-thumbnails img{
+    flex-shrink:0;
+  }
+
+  .agv-main-image,
+  .agv-main-image img{
+    min-height:330px;
+  }
+
+}

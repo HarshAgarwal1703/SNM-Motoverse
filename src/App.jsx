@@ -6,47 +6,53 @@ import {
   Route,
 } from "react-router-dom";
 
-
 // =========================================================
-// MAIN WEBSITE COMPONENTS
+// MAIN COMPONENTS
 // =========================================================
-import AGV from "./Components/Riding-Gear/AGV/AGV.jsx";
 import ScrollToTop from "./Components/ScrollToTop";
+import Header from "./Components/Header/Header";
+import Navbar from "./Components/Navbar/Navbar";
+import Banner from "./Components/Banners/Banner";
+import Products from "./Components/Products/Products";
 
-import Navbar from "./Components/Navbar/Navbar.jsx";
-import Banner from "./Components/Banners/Banner.jsx";
-import Header from "./Components/Header/Header.jsx";
-import Products from "./Components/Products/Products.jsx";
+// =========================================================
+// AGV COLLECTION
+// =========================================================
+import AGV from "./Components/Riding-Gear/AGV/AGV";
 
+// =========================================================
+// AGV PRODUCT PAGES
+// =========================================================
+import K1SLAPMATT from "./Components/Riding-Gear/AGV/K1SLAPMATT.jsx";
+import K1SLION from "./Components/Riding-Gear/AGV/K1SLION.jsx";
+import K1SGLADIATOR from "./Components/Riding-Gear/AGV/K1SGLADIATOR.jsx";
+import K1SLYZARD from "./Components/Riding-Gear/AGV/K1SLYZARD.jsx";
+import K1SOLELUNA from "./Components/Riding-Gear/AGV/K1SOLELUNA.jsx";
+import K1SBEZZECCHI from "./Components/Riding-Gear/AGV/K1SBEZZECCHI.jsx";
+import K1SFASTLAPBLACK from "./Components/Riding-Gear/AGV/K1SFASTLAPBLACK.jsx";
+import K1SFASTLAPBLUE from "./Components/Riding-Gear/AGV/K1SFASTLAPBLUE.jsx";
+import K1SROSSIWINTER from "./Components/Riding-Gear/AGV/K1SROSSIWINTER.jsx";
 
 // =========================================================
 // LS2 COMMON CSS
-//
-// One CSS file is shared by all 8 LS2 helmet pages.
 // =========================================================
-
 import "./Components/Riding-Gear/LS2/LS2.css";
 
+// =========================================================
+// LS2 PRODUCT PAGES
+// =========================================================
+import LS2BY from "./Components/Riding-Gear/LS2/LS2BY";
+import LS2PY from "./Components/Riding-Gear/LS2/LS2PY";
+import LS2SS from "./Components/Riding-Gear/LS2/LS2SS";
+import LS2SB from "./Components/Riding-Gear/LS2/LS2SB";
+import LS2VW from "./Components/Riding-Gear/LS2/LS2VW";
+import LS2SG from "./Components/Riding-Gear/LS2/LS2SG";
+import LS2Godzilla from "./Components/Riding-Gear/LS2/LS2Godzilla";
+import LS2Advant from "./Components/Riding-Gear/LS2/LS2Advant";
 
 // =========================================================
-// LS2 HELMET PAGES
+// CUSTOM CURSOR
 // =========================================================
-
-import LS2BY from "./Components/Riding-Gear/LS2/LS2BY.jsx";
-
-import LS2PY from "./Components/Riding-Gear/LS2/LS2PY.jsx";
-
-import LS2SS from "./Components/Riding-Gear/LS2/LS2SS.jsx";
-
-import LS2SB from "./Components/Riding-Gear/LS2/LS2SB.jsx";
-
-import LS2VW from "./Components/Riding-Gear/LS2/LS2VW.jsx";
-
-import LS2SG from "./Components/Riding-Gear/LS2/LS2SG.jsx";
-
-import LS2Godzilla from "./Components/Riding-Gear/LS2/LS2Godzilla.jsx";
-
-import LS2Advant from "./Components/Riding-Gear/LS2/LS2Advant.jsx";
 import cursor from "./assets/cursor.png";
 
 document.documentElement.style.setProperty(
@@ -54,24 +60,18 @@ document.documentElement.style.setProperty(
   `url(${cursor}) 0 0, auto`
 );
 
-
 // =========================================================
 // APP
 // =========================================================
 
 function App() {
-
   return (
-
     <BrowserRouter>
-    <ScrollToTop />
+      <ScrollToTop />
 
       <Routes>
 
-
-        {/* =================================================
-            MAIN WEBSITE
-        ================================================= */}
+        {/* ================= HOME ================= */}
 
         <Route
           path="/"
@@ -84,12 +84,122 @@ function App() {
             </>
           }
         />
-              <Route path="/agv" element={<AGV />} />
 
-        {/* =================================================
-            LS2 STREAM II
-            LS2BY.jsx
-        ================================================= */}
+        {/* ================= AGV COLLECTION ================= */}
+
+        <Route
+          path="/agv"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <AGV />
+            </>
+          }
+        />
+
+        {/* ================= AGV PRODUCT PAGES ================= */}
+
+        <Route
+          path="/agv/k1s-lap-matte-grey"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <K1SLAPMATT />
+            </>
+          }
+        />
+
+        <Route
+          path="/agv/k1s-lion"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <K1SLION />
+            </>
+          }
+        />
+
+        <Route
+          path="/agv/k1s-gladiator"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <K1SGLADIATOR />
+            </>
+          }
+        />
+
+        <Route
+          path="/agv/k1s-lyzard"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <K1SLYZARD />
+            </>
+          }
+        />
+
+        <Route
+          path="/agv/soleluna-2018"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <K1SOLELUNA />
+            </>
+          }
+        />
+
+        <Route
+          path="/agv/bezzecchi"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <K1SBEZZECCHI />
+            </>
+          }
+        />
+
+        <Route
+          path="/agv/fastlap-black"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <K1SFASTLAPBLACK />
+            </>
+          }
+        />
+
+        <Route
+          path="/agv/fastlap-blue"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <K1SFASTLAPBLUE />
+            </>
+          }
+        />
+
+        <Route
+          path="/agv/rossi-winter-test"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <K1SROSSIWINTER />
+            </>
+          }
+        />
+
+        {/* ================= LS2 PRODUCT PAGES ================= */}
 
         <Route
           path="/ls2/stream-ii"
@@ -102,12 +212,6 @@ function App() {
           }
         />
 
-
-        {/* =================================================
-            LS2 MX436 PIONEER II
-            LS2PY.jsx
-        ================================================= */}
-
         <Route
           path="/ls2/pioneer-ii"
           element={
@@ -118,13 +222,6 @@ function App() {
             </>
           }
         />
-
-
-        {/* =================================================
-            LS2 FF800 STORM II
-            SPRINTER M SILVER
-            LS2SS.jsx
-        ================================================= */}
 
         <Route
           path="/ls2/storm-ii-silver"
@@ -137,13 +234,6 @@ function App() {
           }
         />
 
-
-        {/* =================================================
-            LS2 FF800 STORM II
-            SOLID GLOSS BLACK
-            LS2SB.jsx
-        ================================================= */}
-
         <Route
           path="/ls2/storm-ii-black"
           element={
@@ -154,12 +244,6 @@ function App() {
             </>
           }
         />
-
-
-        {/* =================================================
-            LS2 FF811 VECTOR II
-            LS2VW.jsx
-        ================================================= */}
 
         <Route
           path="/ls2/vector-ii"
@@ -172,13 +256,6 @@ function App() {
           }
         />
 
-
-        {/* =================================================
-            LS2 FF800 STORM II
-            BLUE / HI-VIZ YELLOW
-            LS2SG.jsx
-        ================================================= */}
-
         <Route
           path="/ls2/storm-ii-green"
           element={
@@ -189,12 +266,6 @@ function App() {
             </>
           }
         />
-
-
-        {/* =================================================
-            LS2 GODZILLA EVO
-            LS2Godzilla.jsx
-        ================================================= */}
 
         <Route
           path="/ls2/godzilla-evo"
@@ -207,12 +278,6 @@ function App() {
           }
         />
 
-
-        {/* =================================================
-            LS2 FF901 ADVANT X
-            LS2Advant.jsx
-        ================================================= */}
-
         <Route
           path="/ls2/advant-x"
           element={
@@ -224,13 +289,9 @@ function App() {
           }
         />
 
-
       </Routes>
-
     </BrowserRouter>
-
   );
 }
-
 
 export default App;

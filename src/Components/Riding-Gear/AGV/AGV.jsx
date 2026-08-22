@@ -1,13 +1,10 @@
 import "./AGV.css";
+import { Link } from "react-router-dom";
 
-// =============================
 // Background
-// =============================
 import SNMbw from "../../../assets/SNMbw.png";
 
-// =============================
-// AGV Helmet Images
-// =============================
+// Helmet Images
 import LapMattgrey2 from "../../../assets/AGV-Helmets/LapMattgrey2.png";
 import Lion2 from "../../../assets/AGV-Helmets/Lion2.jpg";
 import Gladiator2 from "../../../assets/AGV-Helmets/Gladiator2.jpg";
@@ -24,54 +21,63 @@ const helmets = [
     variant: "BLACK / GREY / RED",
     price: "₹25,500",
     image: LapMattgrey2,
+    path: "/agv/k1s-lap-matte-grey",
   },
   {
     name: "K1S LION",
     variant: "BLACK / RED / WHITE",
     price: "₹25,500",
     image: Lion2,
+    path: "/agv/k1s-lion",
   },
   {
     name: "K1S GLADIATOR",
     variant: "BLACK / GOLD / RED",
     price: "₹25,500",
     image: Gladiator2,
+    path: "/agv/k1s-gladiator",
   },
   {
     name: "K1S LYZARD",
     variant: "BLACK / GREY / RED",
     price: "₹25,500",
     image: Lyzard2,
+    path: "/agv/k1s-lyzard",
   },
   {
     name: "SOLELUNA 2018",
     variant: "MATTE",
     price: "₹29,500",
     image: Soleluna2,
+    path: "/agv/soleluna-2018",
   },
   {
     name: "BEZZECCHI",
     variant: "SPECIAL EDITION",
     price: "₹25,500",
     image: Bezzecchi2,
+    path: "/agv/bezzecchi",
   },
   {
     name: "FASTLAP",
     variant: "BLACK / GREY / RED",
     price: "₹25,500",
     image: FastlapBlack2,
+    path: "/agv/fastlap-black",
   },
   {
     name: "FASTLAP",
     variant: "BLACK / RED / BLUE",
     price: "₹25,500",
     image: FastlapBlue2,
+    path: "/agv/fastlap-blue",
   },
   {
     name: "ROSSI WINTER TEST",
     variant: "LIMITED EDITION",
     price: "₹29,500",
     image: RossiW2,
+    path: "/agv/rossi-winter-test",
   },
 ];
 
@@ -104,7 +110,11 @@ function AGVHelmets() {
             key={`${helmet.name}-${helmet.variant}`}
           >
             <div className="agv-image">
-              <img src={helmet.image} alt={helmet.name} loading="lazy" />
+              <img
+                src={helmet.image}
+                alt={helmet.name}
+                loading="lazy"
+              />
             </div>
 
             <div className="agv-content">
@@ -119,7 +129,12 @@ function AGVHelmets() {
               <div className="agv-bottom">
                 <strong>{helmet.price}</strong>
 
-                <button className="view-btn">VIEW →</button>
+                <Link
+                  to={helmet.path}
+                  className="view-btn"
+                >
+                  VIEW →
+                </Link>
               </div>
             </div>
           </article>
