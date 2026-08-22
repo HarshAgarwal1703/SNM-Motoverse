@@ -16,6 +16,11 @@ import Banner from "./Components/Banners/Banner";
 import Products from "./Components/Products/Products";
 
 // =========================================================
+// HELMETS PAGE
+// =========================================================
+import Helmets from "./Components/Riding-Gear/Helmets/Helmets";
+
+// =========================================================
 // AGV COLLECTION
 // =========================================================
 import AGV from "./Components/Riding-Gear/AGV/AGV";
@@ -23,24 +28,21 @@ import AGV from "./Components/Riding-Gear/AGV/AGV";
 // =========================================================
 // AGV PRODUCT PAGES
 // =========================================================
-import K1SLAPMATT from "./Components/Riding-Gear/AGV/K1SLAPMATT.jsx";
-import K1SLION from "./Components/Riding-Gear/AGV/K1SLION.jsx";
-import K1SGLADIATOR from "./Components/Riding-Gear/AGV/K1SGLADIATOR.jsx";
-import K1SLYZARD from "./Components/Riding-Gear/AGV/K1SLYZARD.jsx";
-import K1SOLELUNA from "./Components/Riding-Gear/AGV/K1SOLELUNA.jsx";
-import K1SBEZZECCHI from "./Components/Riding-Gear/AGV/K1SBEZZECCHI.jsx";
-import K1SFASTLAPBLACK from "./Components/Riding-Gear/AGV/K1SFASTLAPBLACK.jsx";
-import K1SFASTLAPBLUE from "./Components/Riding-Gear/AGV/K1SFASTLAPBLUE.jsx";
-import K1SROSSIWINTER from "./Components/Riding-Gear/AGV/K1SROSSIWINTER.jsx";
+import K1SLAPMATT from "./Components/Riding-Gear/AGV/K1SLAPMATT";
+import K1SLION from "./Components/Riding-Gear/AGV/K1SLION";
+import K1SGLADIATOR from "./Components/Riding-Gear/AGV/K1SGLADIATOR";
+import K1SLYZARD from "./Components/Riding-Gear/AGV/K1SLYZARD";
+import K1SOLELUNA from "./Components/Riding-Gear/AGV/K1SOLELUNA";
+import K1SBEZZECCHI from "./Components/Riding-Gear/AGV/K1SBEZZECCHI";
+import K1SFASTLAPBLACK from "./Components/Riding-Gear/AGV/K1SFASTLAPBLACK";
+import K1SFASTLAPBLUE from "./Components/Riding-Gear/AGV/K1SFASTLAPBLUE";
+import K1SROSSIWINTER from "./Components/Riding-Gear/AGV/K1SROSSIWINTER";
 
 // =========================================================
-// LS2 COMMON CSS
+// LS2
 // =========================================================
 import "./Components/Riding-Gear/LS2/LS2.css";
 
-// =========================================================
-// LS2 PRODUCT PAGES
-// =========================================================
 import LS2BY from "./Components/Riding-Gear/LS2/LS2BY";
 import LS2PY from "./Components/Riding-Gear/LS2/LS2PY";
 import LS2SS from "./Components/Riding-Gear/LS2/LS2SS";
@@ -70,7 +72,6 @@ function App() {
       <ScrollToTop />
 
       <Routes>
-
         {/* ================= HOME ================= */}
 
         <Route
@@ -81,6 +82,19 @@ function App() {
               <Navbar />
               <Banner />
               <Products />
+            </>
+          }
+        />
+
+        {/* ================= ALL HELMETS PAGE ================= */}
+
+        <Route
+          path="/helmets"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <Helmets />
             </>
           }
         />
@@ -288,7 +302,6 @@ function App() {
             </>
           }
         />
-
       </Routes>
     </BrowserRouter>
   );
