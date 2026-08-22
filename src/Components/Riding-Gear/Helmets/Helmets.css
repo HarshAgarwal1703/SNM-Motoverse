@@ -3,6 +3,98 @@
   color:#fff;
   font-family:Arial,Helvetica,sans-serif;
 }
+/* =========================================================
+   HELMETS PAGE HEADER
+========================================================= */
+
+.helmets-page{
+  width:100%;
+  min-height:100vh;
+  background:#070b11;
+  color:#fff;
+}
+
+/* Hero Section */
+
+.helmet-hero{
+  position:relative;
+  padding:110px 20px 90px;
+  text-align:center;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,90,31,.14), transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(255,90,31,.08), transparent 35%),
+    linear-gradient(180deg,#111722 0%, #090d14 100%);
+}
+
+.helmet-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.03),
+    transparent
+  );
+  pointer-events:none;
+}
+
+.helmet-tag{
+  display:inline-block;
+  padding:8px 18px;
+  border:1px solid rgba(255,90,31,.45);
+  border-radius:30px;
+  color:#ff5a1f;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:24px;
+  text-transform:uppercase;
+}
+
+.helmet-hero h1{
+  font-size:clamp(42px,7vw,72px);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:2px;
+  margin-bottom:22px;
+  text-transform:uppercase;
+}
+
+.helmet-line{
+  width:110px;
+  height:4px;
+  margin:0 auto 24px;
+  border-radius:20px;
+  background:linear-gradient(90deg,#ff5a1f,#ff8b50);
+}
+
+.helmet-hero p{
+  max-width:760px;
+  margin:auto;
+  color:#c2ccd7;
+  font-size:17px;
+  line-height:1.8;
+}
+
+/* Responsive */
+
+@media (max-width:768px){
+
+  .helmet-hero{
+    padding:80px 16px 60px;
+  }
+
+  .helmet-tag{
+    font-size:10px;
+    letter-spacing:2px;
+  }
+
+  .helmet-hero p{
+    font-size:15px;
+  }
+}
 
 .helmets-section{
   padding:80px 5%;
