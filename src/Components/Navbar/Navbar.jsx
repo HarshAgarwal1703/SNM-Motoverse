@@ -5,7 +5,6 @@ import "./Navbar.css";
 import logo from "../../assets/snm-logo.png";
 
 function Navbar() {
-
   // ================= STATE =================
 
   const [openMenu, setOpenMenu] = useState(null);
@@ -32,6 +31,13 @@ function Navbar() {
     navigate("/");
   };
 
+  // NEW ABOUT PAGE
+  const goToAbout = (e) => {
+    if (e) e.preventDefault();
+    closeMenu();
+    navigate("/about");
+  };
+
   const goToHomeSection = (section, e) => {
     if (e) e.preventDefault();
 
@@ -44,8 +50,7 @@ function Navbar() {
     }
   };
 
-  // ========= NEW HELMETS PAGE =========
-
+  // HELMETS PAGE
   const goToHelmets = (e) => {
     if (e) e.preventDefault();
     closeMenu();
@@ -58,7 +63,6 @@ function Navbar() {
     if (!element || window.innerWidth <= 768) return;
 
     const rect = element.getBoundingClientRect();
-
     const viewportWidth = window.innerWidth;
     const maxWidth = 1100;
     const sideSpace = 15;
@@ -74,14 +78,9 @@ function Navbar() {
 
     if (dropdownLeft < sideSpace) dropdownLeft = sideSpace;
 
-    if (
-      dropdownLeft + dropdownWidth >
-      viewportWidth - sideSpace
-    ) {
+    if (dropdownLeft + dropdownWidth > viewportWidth - sideSpace) {
       dropdownLeft =
-        viewportWidth -
-        dropdownWidth -
-        sideSpace;
+        viewportWidth - dropdownWidth - sideSpace;
     }
 
     let pointerLeft = categoryCenter - dropdownLeft;
@@ -101,25 +100,10 @@ function Navbar() {
 
     if (!menuElement) return;
 
-    menuElement.style.setProperty(
-      "--dropdown-left",
-      `${dropdownLeft}px`
-    );
-
-    menuElement.style.setProperty(
-      "--dropdown-width",
-      `${dropdownWidth}px`
-    );
-
-    menuElement.style.setProperty(
-      "--pointer-left",
-      `${pointerLeft}px`
-    );
-
-    menuElement.style.setProperty(
-      "--dropdown-top",
-      `${navbarBottom}px`
-    );
+    menuElement.style.setProperty("--dropdown-left", `${dropdownLeft}px`);
+    menuElement.style.setProperty("--dropdown-width", `${dropdownWidth}px`);
+    menuElement.style.setProperty("--pointer-left", `${pointerLeft}px`);
+    menuElement.style.setProperty("--dropdown-top", `${navbarBottom}px`);
   };
 
   const openMenuAt = (menu, ref) => {
@@ -149,17 +133,13 @@ function Navbar() {
 
       let activeRef = null;
 
-      if (openMenu === "ridingGear")
-        activeRef = ridingGearRef;
+      if (openMenu === "ridingGear") activeRef = ridingGearRef;
+      if (openMenu === "parts") activeRef = partsRef;
+      if (openMenu === "accessories") activeRef = accessoriesRef;
 
-      if (openMenu === "parts")
-        activeRef = partsRef;
-
-      if (openMenu === "accessories")
-        activeRef = accessoriesRef;
-
-      if (activeRef)
+      if (activeRef) {
         positionDropdown(openMenu, activeRef.current);
+      }
     };
 
     window.addEventListener("resize", handleResize);
@@ -176,7 +156,6 @@ function Navbar() {
 
   return (
     <nav className="snm-navbar" ref={navbarRef}>
-
       {/* LOGO */}
 
       <a
@@ -184,11 +163,14 @@ function Navbar() {
         className="snm-navbar-logo"
         onClick={goHome}
       >
-        <img src={logo} className="no-zoom" alt="SNM Motoverse" />
+        <img
+          src={logo}
+          className="no-zoom"
+          alt="SNM Motoverse"
+        />
       </a>
 
       <ul className="snm-nav-links">
-
         {/* HOME */}
 
         <li>
@@ -200,13 +182,15 @@ function Navbar() {
             HOME
           </a>
         </li>
+        
 
         {/* ABOUT */}
 
         <li>
           <a
-            href="/#about"
-            onClick={(e) => goToHomeSection("about", e)}
+            href="/about"
+            className={location.pathname === "/about" ? "active" : ""}
+            onClick={goToAbout}
           >
             ABOUT
           </a>
@@ -223,7 +207,7 @@ function Navbar() {
           </a>
         </li>
 
-        {/* RIDING GEAR */}
+        {/* ================= RIDING GEAR ================= */}
 
         <li
           ref={ridingGearRef}
@@ -231,16 +215,13 @@ function Navbar() {
             openMenu === "ridingGear" ? "menu-open" : ""
           }`}
           onMouseEnter={() => {
-            if (window.innerWidth > 768)
+            if (window.innerWidth > 768) {
               openMenuAt("ridingGear", ridingGearRef);
+            }
           }}
         >
           <div className="snm-dropdown-trigger">
-
-            <a
-              href="/helmets"
-              onClick={goToHelmets}
-            >
+            <a href="/helmets" onClick={goToHelmets}>
               RIDING GEAR
             </a>
 
@@ -253,105 +234,97 @@ function Navbar() {
             >
               <span className="snm-arrow">⌄</span>
             </button>
-
           </div>
 
           <div
             className="snm-dropdown-menu"
             data-dropdown="ridingGear"
           >
-
             <div className="snm-dropdown-column">
-
               <h3>RIDING GEAR</h3>
 
-              {/* CONNECTED TO NEW PAGE */}
-
-              <a
-                href="/helmets"
-                onClick={goToHelmets}
-              >
+              <a href="/helmets" onClick={goToHelmets}>
                 Helmets
               </a>
 
               <a
                 href="/#jackets"
-                onClick={(e) =>
-                  goToHomeSection("jackets", e)
-                }
+                onClick={(e) => goToHomeSection("jackets", e)}
               >
                 Jackets
               </a>
 
               <a
                 href="/#pants"
-                onClick={(e) =>
-                  goToHomeSection("pants", e)
-                }
+                onClick={(e) => goToHomeSection("pants", e)}
               >
                 Riding Pants
               </a>
 
               <a
                 href="/#gloves"
-                onClick={(e) =>
-                  goToHomeSection("gloves", e)
-                }
+                onClick={(e) => goToHomeSection("gloves", e)}
               >
                 Riding Gloves
               </a>
 
               <a
                 href="/#boots"
-                onClick={(e) =>
-                  goToHomeSection("boots", e)
-                }
+                onClick={(e) => goToHomeSection("boots", e)}
               >
                 Riding Boots
               </a>
 
               <a
                 href="/#suits"
-                onClick={(e) =>
-                  goToHomeSection("suits", e)
-                }
+                onClick={(e) => goToHomeSection("suits", e)}
               >
                 Riding Suits
               </a>
-
             </div>
 
             <div className="snm-dropdown-column">
-
               <h3>PROTECTION</h3>
 
-              <a href="/#knee-protection" onClick={(e)=>goToHomeSection("knee-protection",e)}>Knee Protection</a>
+              <a href="/#knee-protection" onClick={(e) => goToHomeSection("knee-protection", e)}>
+                Knee Protection
+              </a>
 
-              <a href="/#elbow-protection" onClick={(e)=>goToHomeSection("elbow-protection",e)}>Elbow Protection</a>
+              <a href="/#elbow-protection" onClick={(e) => goToHomeSection("elbow-protection", e)}>
+                Elbow Protection
+              </a>
 
-              <a href="/#back-protection" onClick={(e)=>goToHomeSection("back-protection",e)}>Back Protection</a>
+              <a href="/#back-protection" onClick={(e) => goToHomeSection("back-protection", e)}>
+                Back Protection
+              </a>
 
-              <a href="/#chest-protection" onClick={(e)=>goToHomeSection("chest-protection",e)}>Chest Protection</a>
+              <a href="/#chest-protection" onClick={(e) => goToHomeSection("chest-protection", e)}>
+                Chest Protection
+              </a>
 
-              <a href="/#body-armour" onClick={(e)=>goToHomeSection("body-armour",e)}>Body Armour</a>
-
+              <a href="/#body-armour" onClick={(e) => goToHomeSection("body-armour", e)}>
+                Body Armour
+              </a>
             </div>
 
             <div className="snm-dropdown-column">
-
               <h3>FEATURED</h3>
 
-              <a href="/#premium-gear" onClick={(e)=>goToHomeSection("premium-gear",e)}>Premium Gear</a>
+              <a href="/#premium-gear" onClick={(e) => goToHomeSection("premium-gear", e)}>
+                Premium Gear
+              </a>
 
-              <a href="/#new-arrivals" onClick={(e)=>goToHomeSection("new-arrivals",e)}>New Arrivals</a>
+              <a href="/#new-arrivals" onClick={(e) => goToHomeSection("new-arrivals", e)}>
+                New Arrivals
+              </a>
 
-              <a href="/#best-sellers" onClick={(e)=>goToHomeSection("best-sellers",e)}>Best Sellers</a>
-
+              <a href="/#best-sellers" onClick={(e) => goToHomeSection("best-sellers", e)}>
+                Best Sellers
+              </a>
             </div>
-
           </div>
         </li>
-        {/* ================= PARTS ================= */}
+                {/* ================= PARTS ================= */}
 
         <li
           ref={partsRef}
@@ -367,9 +340,7 @@ function Navbar() {
           <div className="snm-dropdown-trigger">
             <a
               href="/#parts"
-              onClick={(e) =>
-                toggleMenu("parts", partsRef, e)
-              }
+              onClick={(e) => toggleMenu("parts", partsRef, e)}
             >
               PARTS
             </a>
@@ -377,18 +348,13 @@ function Navbar() {
             <button
               type="button"
               className="snm-arrow-button"
-              onClick={(e) =>
-                toggleMenu("parts", partsRef, e)
-              }
+              onClick={(e) => toggleMenu("parts", partsRef, e)}
             >
               <span className="snm-arrow">⌄</span>
             </button>
           </div>
 
-          <div
-            className="snm-dropdown-menu"
-            data-dropdown="parts"
-          >
+          <div className="snm-dropdown-menu" data-dropdown="parts">
             <div className="snm-dropdown-column">
               <h3>BIKE PARTS</h3>
 
@@ -439,11 +405,7 @@ function Navbar() {
             <a
               href="/#accessories"
               onClick={(e) =>
-                toggleMenu(
-                  "accessories",
-                  accessoriesRef,
-                  e
-                )
+                toggleMenu("accessories", accessoriesRef, e)
               }
             >
               ACCESSORIES
@@ -453,11 +415,7 @@ function Navbar() {
               type="button"
               className="snm-arrow-button"
               onClick={(e) =>
-                toggleMenu(
-                  "accessories",
-                  accessoriesRef,
-                  e
-                )
+                toggleMenu("accessories", accessoriesRef, e)
               }
             >
               <span className="snm-arrow">⌄</span>
@@ -504,14 +462,11 @@ function Navbar() {
         <li>
           <a
             href="/#contact"
-            onClick={(e) =>
-              goToHomeSection("contact", e)
-            }
+            onClick={(e) => goToHomeSection("contact", e)}
           >
             CONTACT
           </a>
         </li>
-
       </ul>
     </nav>
   );

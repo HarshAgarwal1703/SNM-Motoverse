@@ -4,7 +4,7 @@ import {
   Routes,
   Route,
 } from "react-router-dom";
-
+import About from "./pages/About";
 // =========================================================
 // MAIN COMPONENTS
 // =========================================================
@@ -299,6 +299,19 @@ function App() {
               <Header />
               <Navbar />
               <LS2Advant />
+            </>
+          }
+        />
+
+        {/* ================= ABOUT PAGE ================= */}
+
+        <Route
+          path="/about"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <About />
             </>
           }
         />

@@ -1,0 +1,168 @@
+/* =========================================================
+   ABOUT SHOP
+========================================================= */
+
+.about-shop{
+  background:#080b10;
+  color:#fff;
+  padding:100px 0;
+}
+
+.about-container{
+  width:min(1280px,92%);
+  margin:auto;
+}
+
+/* ---------- Story ---------- */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:340px 1fr;
+  gap:60px;
+  align-items:center;
+  margin-bottom:90px;
+}
+
+.logo-side{
+  text-align:center;
+}
+
+.logo-box{
+  width:230px;
+  height:230px;
+  margin:auto;
+  border-radius:50%;
+  background:#111;
+  border:1px solid rgba(255,255,255,.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.logo-box img{
+  width:75%;
+}
+
+.logo-side h2{
+  margin-top:28px;
+  font-size:30px;
+  letter-spacing:2px;
+}
+
+.logo-side p{
+  color:#ff5a1f;
+  letter-spacing:1px;
+  font-weight:600;
+}
+
+.small-title{
+  color:#ff5a1f;
+  letter-spacing:3px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.story-side h1{
+  font-size:52px;
+  margin:14px 0 28px;
+  line-height:1.1;
+}
+
+.story-side p{
+  color:#c8d0d8;
+  line-height:1.9;
+  font-size:16px;
+  margin-bottom:20px;
+}
+
+.quote{
+  border-left:3px solid #ff5a1f;
+  padding-left:20px;
+  color:#fff !important;
+  font-size:18px !important;
+  font-style:italic;
+}
+
+/* ---------- Gallery ---------- */
+
+.gallery-heading{
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.gallery-heading span{
+  color:#ff5a1f;
+  letter-spacing:3px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.gallery-heading h2{
+  font-size:44px;
+  margin:12px 0;
+}
+
+.gallery-heading p{
+  color:#b7c0ca;
+}
+
+.shop-gallery{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-auto-rows:260px;
+  gap:18px;
+}
+
+.shop-gallery div{
+  overflow:hidden;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.shop-gallery img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+
+.shop-gallery img:hover{
+  transform:scale(1.05);
+}
+
+.big{
+  grid-row:span 2;
+}
+
+.wide{
+  grid-column:span 2;
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:900px){
+
+  .about-grid{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .story-side h1{
+    font-size:38px;
+  }
+
+  .quote{
+    text-align:left;
+  }
+
+  .shop-gallery{
+    grid-template-columns:1fr;
+    grid-auto-rows:220px;
+  }
+
+  .big,
+  .wide{
+    grid-column:span 1;
+    grid-row:span 1;
+  }
+}
