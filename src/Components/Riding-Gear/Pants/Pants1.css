@@ -1,0 +1,574 @@
+/* =========================================================
+   SNM MOTOVERSE - COMMON PANT PRODUCT CSS
+   Works for ALL riding pant product pages
+========================================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+.pant-page{
+  width:100%;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,77,0,.08), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(0,120,255,.06), transparent 35%),
+    #090c10;
+  color:#fff;
+  padding:35px 35px 80px;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+.pant-container{
+  width:100%;
+  max-width:1450px;
+  margin:auto;
+}
+
+/* ================= Breadcrumb ================= */
+
+.breadcrumb{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+  color:#9ca5af;
+  font-size:13px;
+}
+
+.breadcrumb a{
+  color:#fff;
+  text-decoration:none;
+}
+
+.breadcrumb a:hover{
+  color:#ff4d00;
+}
+
+.breadcrumb span{
+  color:#ff4d00;
+}
+
+/* ================= Layout ================= */
+
+.pant-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr);
+  gap:55px;
+  align-items:start;
+}
+
+/* ================= Gallery ================= */
+
+.gallery{
+  display:grid;
+  grid-template-columns:90px 1fr;
+  gap:18px;
+  position:sticky;
+  top:20px;
+}
+
+.thumbs{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.thumbs img{
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  border-radius:6px;
+  border:1px solid #303841;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.thumbs img:hover{
+  border-color:#ff4d00;
+  transform:translateX(3px);
+}
+
+.thumbs img.active{
+  border-color:#fff;
+  box-shadow:0 0 0 2px #ff4d00;
+}
+
+.main-image{
+  width:100%;
+  min-height:650px;
+  background:
+    radial-gradient(circle at center,#18293f 0%,#091523 48%,#04080c 100%);
+  border:1px solid #2d343d;
+  border-radius:8px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:zoom-in;
+  box-shadow:0 25px 70px rgba(0,0,0,.45);
+}
+
+.main-image img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transition:transform .45s ease;
+}
+
+.main-image:hover img{
+  transform:scale(1.08);
+}
+
+.zoom-label{
+  position:absolute;
+  right:18px;
+  bottom:18px;
+  background:rgba(0,0,0,.75);
+  color:#fff;
+  padding:9px 13px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  border-radius:3px;
+}
+
+/* ================= Full Screen Zoom ================= */
+
+.zoom-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.96);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:99999;
+  animation:fade .25s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.zoom-modal img{
+  max-width:92vw;
+  max-height:90vh;
+  object-fit:contain;
+  user-select:none;
+}
+
+.close-btn{
+  position:absolute;
+  top:22px;
+  right:28px;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15);
+  color:#fff;
+  font-size:24px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.close-btn:hover{
+  background:#ff4d00;
+}
+
+.zoom-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  border:none;
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  font-size:28px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.zoom-arrow:hover{
+  background:#ff4d00;
+}
+
+.zoom-left{
+  left:25px;
+}
+
+.zoom-right{
+  right:25px;
+}
+
+.zoom-count{
+  position:absolute;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,.65);
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+
+/* ================= Product Info ================= */
+
+.info{
+  padding-top:4px;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  padding:8px 14px;
+  border-radius:20px;
+  background:rgba(35,150,70,.18);
+  border:1px solid rgba(70,190,100,.35);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.8px;
+  margin-bottom:18px;
+}
+
+.brand{
+  color:#ff4d00;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:8px;
+}
+
+.info h1{
+  font-size:clamp(32px,3vw,48px);
+  line-height:1.05;
+  font-weight:900;
+}
+
+.info h3{
+  margin-top:16px;
+  color:#aab2bc;
+  font-size:13px;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+}
+
+.price{
+  margin:24px 0;
+  font-size:34px;
+  font-weight:900;
+}
+
+.price span{
+  color:#9ca5af;
+  font-size:12px;
+  margin-left:8px;
+  font-weight:500;
+}
+
+.divider{
+  height:1px;
+  margin:24px 0;
+  background:linear-gradient(to right,#ff4d00,rgba(255,77,0,.15),transparent);
+}
+
+/* ================= Specs ================= */
+
+.spec-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-bottom:30px;
+}
+
+.spec{
+  padding:16px;
+  background:#11161c;
+  border:1px solid #27303a;
+  border-radius:6px;
+}
+
+.spec small{
+  display:block;
+  margin-bottom:6px;
+  color:#ff4d00;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.spec h4{
+  color:#dce1e6;
+  font-size:13px;
+}
+
+/* ================= Sizes ================= */
+
+.sizes-section{
+  margin-bottom:28px;
+}
+
+.sizes-section h2{
+  font-size:15px;
+  margin-bottom:12px;
+}
+
+.sizes{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.sizes button{
+  min-width:55px;
+  padding:10px 14px;
+  border-radius:4px;
+  border:1px solid #39414b;
+  background:#0d1217;
+  color:#d0d6dd;
+  cursor:pointer;
+  font-weight:800;
+  transition:.2s;
+}
+
+.sizes button:hover{
+  border-color:#ff4d00;
+}
+
+.sizes button.active{
+  background:#ff4d00;
+  border-color:#ff4d00;
+  color:#fff;
+}
+
+.sizes-section p{
+  margin-top:10px;
+  color:#ff4d00;
+  font-size:11px;
+  font-weight:700;
+}
+
+/* ================= About ================= */
+
+.about{
+  margin-top:28px;
+}
+
+.about h2{
+  font-size:22px;
+  margin-bottom:12px;
+}
+
+.about p{
+  color:#adb6c0;
+  line-height:1.8;
+  font-size:14px;
+}
+
+/* ================= Features ================= */
+
+.feature-title{
+  margin:36px 0 20px;
+}
+
+.feature-title span{
+  color:#ff4d00;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.feature-title h2{
+  margin-top:8px;
+  font-size:28px;
+  font-weight:900;
+}
+
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.feature{
+  padding:16px;
+  background:linear-gradient(145deg,#171d24,#10151b);
+  border:1px solid #2b333c;
+  border-radius:6px;
+  transition:.25s;
+}
+
+.feature:hover{
+  transform:translateY(-3px);
+  border-color:#ff4d00;
+}
+
+.feature h3{
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.feature p{
+  color:#9aa5b1;
+  font-size:12px;
+  line-height:1.6;
+}
+
+/* ================= Note ================= */
+
+.note{
+  margin-top:30px;
+  padding:18px;
+  background:rgba(255,77,0,.05);
+  border-left:3px solid #ff4d00;
+  color:#bcc5cf;
+  font-size:12px;
+  line-height:1.7;
+}
+
+/* ================= Contact ================= */
+
+.contact{
+  margin-top:28px;
+}
+
+.contact a{
+  display:block;
+  width:100%;
+  text-align:center;
+  padding:16px;
+  border-radius:6px;
+  background:#ff4d00;
+  color:#fff;
+  text-decoration:none;
+  font-weight:800;
+  transition:.2s;
+}
+
+.contact a:hover{
+  background:#ff6028;
+}
+
+/* ================= Back Button ================= */
+
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:18px;
+  padding:11px 17px;
+  border:1px solid #ff4d00;
+  border-radius:4px;
+  color:#ff4d00;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+.back:hover{
+  background:#ff4d00;
+  color:#fff;
+}
+
+/* ================= Tablet ================= */
+
+@media(max-width:1050px){
+
+  .pant-page{
+    padding:24px 20px 60px;
+  }
+
+  .pant-layout{
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+
+  .gallery{
+    position:relative;
+    top:auto;
+    max-width:850px;
+    margin:auto;
+  }
+
+  .main-image{
+    min-height:520px;
+  }
+
+}
+
+/* ================= Mobile ================= */
+
+@media(max-width:650px){
+
+  .pant-page{
+    padding:20px 12px 50px;
+  }
+
+  .gallery{
+    grid-template-columns:65px 1fr;
+    gap:10px;
+  }
+
+  .thumbs img{
+    width:65px;
+    height:65px;
+  }
+
+  .main-image{
+    min-height:360px;
+  }
+
+  .spec-grid,
+  .feature-grid{
+    grid-template-columns:1fr;
+  }
+
+  .info h1{
+    font-size:30px;
+  }
+
+  .price{
+    font-size:28px;
+  }
+
+  .zoom-arrow{
+    width:42px;
+    height:42px;
+    font-size:22px;
+  }
+
+}
+
+/* ================= Small Phone ================= */
+
+@media(max-width:420px){
+
+  .gallery{
+    grid-template-columns:1fr;
+  }
+
+  .thumbs{
+    flex-direction:row;
+    overflow-x:auto;
+    padding-bottom:6px;
+  }
+
+  .thumbs img{
+    flex-shrink:0;
+  }
+
+  .main-image{
+    min-height:320px;
+  }
+
+}

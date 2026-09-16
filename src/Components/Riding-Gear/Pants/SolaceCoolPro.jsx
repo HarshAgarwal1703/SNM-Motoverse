@@ -1,6 +1,6 @@
 import PantProduct from "./PantProduct";
 
-import p1 from "../../assets/Pants/SolaceCoolPro1.png";
+import p1 from "../../../assets/Pants/SolaceCoolPro1.png";
 
 export default function SolaceCoolPro() {
   return (

@@ -1,10 +1,10 @@
 import PantProduct from "./PantProduct";
 
-import p1 from "../../assets/Pants/SolaceS30Pant1.jpeg";
-import p2 from "../../assets/Pants/SolaceS30Pant2.jpeg";
-import p3 from "../../assets/Pants/SolaceS30Pant3.jpeg";
-import p4 from "../../assets/Pants/SolaceS30Pant4.jpeg";
-import p5 from "../../assets/Pants/SolaceS30Pant5.jpeg";
+import p1 from "../../../assets/Pants/SolaceS30Pant1.jpeg";
+import p2 from "../../../assets/Pants/SolaceS30Pant2.jpeg";
+import p3 from "../../../assets/Pants/SolaceS30Pant3.jpeg";
+import p4 from "../../../assets/Pants/SolaceS30Pant4.jpeg";
+import p5 from "../../../assets/Pants/SolaceS30Pant5.jpeg";
 
 export default function SolaceS30Pant() {
   return (
@@ -13,59 +13,59 @@ export default function SolaceS30Pant() {
       brand="SOLACE"
       name="S30 PANT V3"
       edition="PREMIUM CE LEVEL 2 TOURING PANT"
-      price={8499}
+      price="₹8,499"
       stock="XL"
       sizes={["XL"]}
-      images={[p1,p2,p3,p4,p5]}
+      images={[p1, p2, p3, p4, p5]}
 
       specs={[
-        {title:"OUTER FABRIC",value:"700D PolyDura"},
-        {title:"REINFORCEMENT",value:"1000D Cordura"},
-        {title:"PROTECTION",value:"CE Level 2"},
-        {title:"WEATHER",value:"4 Season Touring"}
+        { title: "OUTER FABRIC", value: "700D PolyDura" },
+        { title: "REINFORCEMENT", value: "1000D Cordura" },
+        { title: "ARMOUR", value: "CE Level 2 Knee & Hip" },
+        { title: "WEATHER", value: "4 Season Touring" }
       ]}
 
-      description="The Solace S30 Pant V3 is a premium four-season touring pant developed for riders who demand protection in every climate. It features Cordura reinforcement, removable waterproof and thermal liners, CE Level 2 armour and extensive stretch zones for superior long-distance comfort."
+      description="The Solace S30 Pant V3 is a premium four-season touring pant designed for adventure and touring riders. It combines heavy-duty abrasion resistant construction, removable waterproof and thermal liners, CE Level 2 protection and ergonomic stretch panels for maximum comfort on long rides."
 
       features={[
         {
-          title:"1000D Cordura Reinforcement",
-          desc:"Critical impact zones receive heavy-duty Cordura for exceptional abrasion resistance."
+          title: "1000D Cordura Reinforcement",
+          desc: "Heavy-duty Cordura panels provide excellent abrasion resistance in impact zones."
         },
         {
-          title:"Removable Rain Liner",
-          desc:"Independent waterproof liner keeps you dry during heavy monsoon rides."
+          title: "Removable Waterproof Liner",
+          desc: "Separate waterproof liner keeps you dry during monsoon and wet weather rides."
         },
         {
-          title:"Removable Thermal Liner",
-          desc:"Insulated liner provides warmth during winter touring."
+          title: "Thermal Winter Liner",
+          desc: "Insulated removable liner adds warmth for cold-weather touring."
         },
         {
-          title:"CE Level 2 Knee Armour",
-          desc:"Height adjustable protectors allow personalized positioning."
+          title: "CE Level 2 Knee Armour",
+          desc: "Height-adjustable knee protectors for improved impact protection."
         },
         {
-          title:"CE Level 2 Hip Armour",
-          desc:"Flexible protectors improve impact absorption without restricting movement."
+          title: "CE Level 2 Hip Armour",
+          desc: "Flexible hip protectors improve safety without restricting movement."
         },
         {
-          title:"Cargo Utility Pocket",
-          desc:"Secure thigh storage for wallet, keys and essentials."
+          title: "Accordion Stretch Panels",
+          desc: "Stretch zones behind the waist and above the knees improve riding mobility."
         },
         {
-          title:"Accordion Flex Construction",
-          desc:"Stretch zones behind the waist and above knees reduce fatigue."
+          title: "Cargo Utility Pocket",
+          desc: "Large thigh pocket securely stores essentials while touring."
         },
         {
-          title:"Boot Compatible Cuffs",
-          desc:"Wide opening ankle zips fit comfortably over touring boots."
+          title: "Boot Friendly Ankle Opening",
+          desc: "Wide zippered cuffs fit easily over touring and adventure boots."
         }
       ]}
 
-      note="Designed for riders who travel year-round. Includes removable waterproof and thermal liners. SNM stock available in XL."
+      note="Ideal for year-round touring. Includes removable waterproof and thermal liners. SNM Motoverse stock available in XL."
 
-      backLink="/ridinggear"
-      backText="BACK TO RIDING PANTS"
+      backLink="/pants"
+      backText="BACK TO PANTS COLLECTION"
     />
   );
 }

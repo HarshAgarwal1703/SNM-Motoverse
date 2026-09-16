@@ -33,12 +33,16 @@ import Godzilla3 from "../../assets/LS2-Helmets/Godzilla3.jpg";
 import AdvantX2 from "../../assets/LS2-Helmets/AdvantX2.jpg";
 
 function Products() {
+  // =========================================================
+  // SHOP BY CATEGORY
+  // =========================================================
+
   const categories = [
     {
       name: "HELMETS",
       subtitle: "Full Face & More",
       image: helmetImage,
-      link: "#ls2-helmets",
+      link: "/Helmets",
     },
     {
       name: "JACKETS",
@@ -50,7 +54,7 @@ function Products() {
       name: "PANTS",
       subtitle: "Riding Pants",
       image: pantsImage,
-      link: "#pants",
+      link: "/pants",
     },
     {
       name: "GLOVES",
@@ -71,6 +75,10 @@ function Products() {
       link: "#accessories",
     },
   ];
+
+  // =========================================================
+  // LS2 PRODUCTS
+  // =========================================================
 
   const ls2Products = [
     {
@@ -149,7 +157,10 @@ function Products() {
 
   return (
     <section className="products-page" id="products">
-      {/* SHOP BY CATEGORY */}
+      {/* =========================================================
+          SHOP BY CATEGORY
+      ========================================================= */}
+
       <section className="product-categories">
         <div className="products-heading">
           <span className="heading-line"></span>
@@ -165,55 +176,98 @@ function Products() {
         </div>
 
         <div className="product-category-container">
-          {categories.map((category) => (
-            <a
-              href={category.link}
-              className="product-category"
-              key={category.name}
-            >
-              <div className="product-image">
-                <img src={category.image} alt={category.name} loading="lazy" />
-              </div>
+          {categories.map((category) =>
+            category.link.startsWith("/") ? (
+              <Link
+                to={category.link}
+                className="product-category"
+                key={category.name}
+              >
+                <div className="product-image">
+                  <img
+                    src={category.image}
+                    alt={category.name}
+                    loading="lazy"
+                  />
+                </div>
 
-              <div className="product-info">
-                <h3>{category.name}</h3>
-                <p>{category.subtitle}</p>
-                <span className="shop-now">SHOP NOW →</span>
-              </div>
-            </a>
-          ))}
+                <div className="product-info">
+                  <h3>{category.name}</h3>
+                  <p>{category.subtitle}</p>
+                  <span className="shop-now">SHOP NOW →</span>
+                </div>
+              </Link>
+            ) : (
+              <a
+                href={category.link}
+                className="product-category"
+                key={category.name}
+              >
+                <div className="product-image">
+                  <img
+                    src={category.image}
+                    alt={category.name}
+                    loading="lazy"
+                  />
+                </div>
+
+                <div className="product-info">
+                  <h3>{category.name}</h3>
+                  <p>{category.subtitle}</p>
+                  <span className="shop-now">SHOP NOW →</span>
+                </div>
+              </a>
+            )
+          )}
         </div>
       </section>
 
       {/* =====================================================
           DAINESE + AGV BRAND SHOWCASE
       ===================================================== */}
+
       <section className="brand-showcase">
         <div className="brand-showcase-container">
           {/* DAINESE */}
           <a href="#dainese" className="brand-banner">
-            <img src={dainese2} alt="Dainese Products" loading="lazy" />
+            <img
+              src={dainese2}
+              alt="Dainese Products"
+              loading="lazy"
+            />
 
             <div className="brand-banner-overlay">
               <div className="brand-content">
-                <span className="brand-label">PREMIUM RIDING GEAR</span>
+                <span className="brand-label">
+                  PREMIUM RIDING GEAR
+                </span>
                 <h2>DAINESE</h2>
                 <p>Explore Dainese Products</p>
-                <span className="brand-button">EXPLORE MORE →</span>
+                <span className="brand-button">
+                  EXPLORE MORE →
+                </span>
               </div>
             </div>
           </a>
 
-          {/* AGV - UPDATED */}
+          {/* AGV */}
           <Link to="/agv" className="brand-banner">
-            <img src={agv1} alt="AGV Helmets" loading="lazy" />
+            <img
+              src={agv1}
+              alt="AGV Helmets"
+              loading="lazy"
+            />
 
             <div className="brand-banner-overlay">
               <div className="brand-content">
-                <span className="brand-label">RACING & PERFORMANCE</span>
+                <span className="brand-label">
+                  RACING & PERFORMANCE
+                </span>
                 <h2>AGV</h2>
                 <p>Explore AGV Helmet Collection</p>
-                <span className="brand-button">VIEW HELMETS →</span>
+                <span className="brand-button">
+                  VIEW HELMETS →
+                </span>
               </div>
             </div>
           </Link>
@@ -223,21 +277,25 @@ function Products() {
       {/* =====================================================
           LS2 HELMET COLLECTION
       ===================================================== */}
+
       <section className="ls2-section" id="ls2-helmets">
-        {/* LS2 HEADING */}
         <div className="ls2-heading">
           <span className="ls2-heading-line"></span>
 
           <div className="ls2-heading-content">
-            <span className="ls2-small-title">LS2 HELMETS</span>
+            <span className="ls2-small-title">
+              LS2 HELMETS
+            </span>
             <h2>LS2 HELMET COLLECTION</h2>
-            <p>Premium protection. Racing performance. Everyday comfort.</p>
+            <p>
+              Premium protection. Racing performance.
+              Everyday comfort.
+            </p>
           </div>
 
           <span className="ls2-heading-line"></span>
         </div>
 
-        {/* LS2 PRODUCT GRID */}
         <div className="ls2-product-grid">
           {ls2Products.map((product) => (
             <article
@@ -246,7 +304,6 @@ function Products() {
               }`}
               key={product.id}
             >
-              {/* HELMET IMAGE */}
               <div className="ls2-product-image">
                 <img
                   src={product.image}
@@ -254,30 +311,29 @@ function Products() {
                   loading="lazy"
                 />
 
-                {/* SOLD OUT BADGE */}
                 {!product.available && (
-                  <span className="sold-out-badge">SOLD OUT</span>
+                  <span className="sold-out-badge">
+                    SOLD OUT
+                  </span>
                 )}
 
-                {/* QUICK VIEW */}
                 <Link
                   to={product.link}
                   className="ls2-image-overlay"
-                  aria-label={`View ${product.name}`}
                 >
                   <span>QUICK VIEW</span>
                 </Link>
               </div>
 
-              {/* PRODUCT DETAILS */}
               <div className="ls2-product-details">
-                <span className="ls2-brand">LS2 HELMETS</span>
+                <span className="ls2-brand">
+                  LS2 HELMETS
+                </span>
 
                 <h3>{product.name}</h3>
 
                 <p className="ls2-color">{product.color}</p>
 
-                {/* PRICE + VIEW */}
                 <div className="ls2-product-bottom">
                   <strong>{product.price}</strong>
 
@@ -285,7 +341,6 @@ function Products() {
                     <Link
                       to={product.link}
                       className="ls2-view-button"
-                      aria-label={`View details of ${product.name}`}
                     >
                       VIEW →
                     </Link>
@@ -293,7 +348,6 @@ function Products() {
                     <Link
                       to={product.link}
                       className="ls2-unavailable"
-                      aria-label={`View details of ${product.name}`}
                     >
                       SOLD OUT
                     </Link>

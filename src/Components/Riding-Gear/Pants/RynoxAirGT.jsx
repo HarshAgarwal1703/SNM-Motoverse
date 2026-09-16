@@ -1,10 +1,11 @@
 import PantProduct from "./PantProduct";
 
-import p1 from "../../assets/Pants/RynoxAirGT1.png";
-import p2 from "../../assets/Pants/RynoxAirGT2.png";
-import p3 from "../../assets/Pants/RynoxAirGT3.png";
-import p4 from "../../assets/Pants/RynoxAirGT4.png";
-import p5 from "../../assets/Pants/RynoxAirGT5.png";
+import p1 from "../../../assets/Pants/RynoxAirGT1.jpeg";
+import p2 from "../../../assets/Pants/RynoxAirGT2.jpeg";
+import p3 from "../../../assets/Pants/RynoxAirGT3.jpeg";
+import p4 from "../../../assets/Pants/RynoxAirGT4.jpeg";
+import p5 from "../../../assets/Pants/RynoxAirGT5.jpeg";
+import p6 from "../../../assets/Pants/RynoxAirGT6.png";
 
 export default function RynoxAirGT() {
   return (
@@ -16,7 +17,7 @@ export default function RynoxAirGT() {
       price={6150}
       stock="XL"
       sizes={["M", "L", "XL", "XXL"]}
-      images={[p1, p2, p3, p4, p5]}
+      images={[p1, p2, p3, p4, p5,p6]}
       specs={[
         { title: "CONSTRUCTION", value: "600D Polyester" },
         { title: "PROTECTION", value: "CE Level 2 Safe-Tech" },

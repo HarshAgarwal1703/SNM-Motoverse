@@ -1,10 +1,7 @@
 import "./App.css";
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import About from "./pages/About";
+
 // =========================================================
 // MAIN COMPONENTS
 // =========================================================
@@ -15,18 +12,14 @@ import Banner from "./Components/Banners/Banner";
 import Products from "./Components/Products/Products";
 
 // =========================================================
-// HELMETS PAGE
+// HELMETS
 // =========================================================
 import Helmets from "./Components/Riding-Gear/Helmets/Helmets";
 
 // =========================================================
-// AGV COLLECTION
+// AGV
 // =========================================================
 import AGV from "./Components/Riding-Gear/AGV/AGV";
-
-// =========================================================
-// AGV PRODUCT PAGES
-// =========================================================
 import K1SLAPMATT from "./Components/Riding-Gear/AGV/K1SLAPMATT";
 import K1SLION from "./Components/Riding-Gear/AGV/K1SLION";
 import K1SGLADIATOR from "./Components/Riding-Gear/AGV/K1SGLADIATOR";
@@ -41,7 +34,6 @@ import K1SROSSIWINTER from "./Components/Riding-Gear/AGV/K1SROSSIWINTER";
 // LS2
 // =========================================================
 import "./Components/Riding-Gear/LS2/LS2.css";
-
 import LS2BY from "./Components/Riding-Gear/LS2/LS2BY";
 import LS2PY from "./Components/Riding-Gear/LS2/LS2PY";
 import LS2SS from "./Components/Riding-Gear/LS2/LS2SS";
@@ -52,7 +44,21 @@ import LS2Godzilla from "./Components/Riding-Gear/LS2/LS2Godzilla";
 import LS2Advant from "./Components/Riding-Gear/LS2/LS2Advant";
 
 // =========================================================
-// CUSTOM CURSOR
+// PANTS
+// =========================================================
+import Pants from "./Components/Riding-Gear/Pants/Pants";
+
+import DaineseDrake2AirTex from "./Components/Riding-Gear/Pants/DaineseDrake2AirTex";
+import DSGAirFlow from "./Components/Riding-Gear/Pants/DSGAirFlow";
+import RynoxAirGT from "./Components/Riding-Gear/Pants/RynoxAirGT";
+import RynoxRaceProV2 from "./Components/Riding-Gear/Pants/RynoxRaceProV2";
+import RynoxTornadoPro from "./Components/Riding-Gear/Pants/RynoxTornadoPro";
+import SolaceCoolPro from "./Components/Riding-Gear/Pants/SolaceCoolPro";
+import SolaceIonAir from "./Components/Riding-Gear/Pants/SolaceIonAir";
+import SolaceS30Pant from "./Components/Riding-Gear/Pants/SolaceS30Pant";
+
+// =========================================================
+// CURSOR
 // =========================================================
 import cursor from "./assets/cursor.png";
 
@@ -66,12 +72,12 @@ document.documentElement.style.setProperty(
 // =========================================================
 
 function App() {
-  
   return (
     <BrowserRouter>
       <ScrollToTop />
 
       <Routes>
+
         {/* ================= HOME ================= */}
 
         <Route
@@ -86,7 +92,7 @@ function App() {
           }
         />
 
-        {/* ================= ALL HELMETS PAGE ================= */}
+        {/* ================= HELMETS ================= */}
 
         <Route
           path="/helmets"
@@ -95,6 +101,19 @@ function App() {
               <Header />
               <Navbar />
               <Helmets />
+            </>
+          }
+        />
+
+        {/* ================= PANTS COLLECTION ================= */}
+
+        <Route
+          path="/pants"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <Pants />
             </>
           }
         />
@@ -112,198 +131,72 @@ function App() {
           }
         />
 
-        {/* ================= AGV PRODUCT PAGES ================= */}
+        {/* ================= AGV PRODUCTS ================= */}
+
+        <Route path="/agv/k1s-lap-matte-grey" element={<><Header /><Navbar /><K1SLAPMATT /></>} />
+        <Route path="/agv/k1s-lion" element={<><Header /><Navbar /><K1SLION /></>} />
+        <Route path="/agv/k1s-gladiator" element={<><Header /><Navbar /><K1SGLADIATOR /></>} />
+        <Route path="/agv/k1s-lyzard" element={<><Header /><Navbar /><K1SLYZARD /></>} />
+        <Route path="/agv/soleluna-2018" element={<><Header /><Navbar /><K1SOLELUNA /></>} />
+        <Route path="/agv/bezzecchi" element={<><Header /><Navbar /><K1SBEZZECCHI /></>} />
+        <Route path="/agv/fastlap-black" element={<><Header /><Navbar /><K1SFASTLAPBLACK /></>} />
+        <Route path="/agv/fastlap-blue" element={<><Header /><Navbar /><K1SFASTLAPBLUE /></>} />
+        <Route path="/agv/rossi-winter-test" element={<><Header /><Navbar /><K1SROSSIWINTER /></>} />
+
+        {/* ================= LS2 PRODUCTS ================= */}
+
+        <Route path="/ls2/stream-ii" element={<><Header /><Navbar /><LS2BY /></>} />
+        <Route path="/ls2/pioneer-ii" element={<><Header /><Navbar /><LS2PY /></>} />
+        <Route path="/ls2/storm-ii-silver" element={<><Header /><Navbar /><LS2SS /></>} />
+        <Route path="/ls2/storm-ii-black" element={<><Header /><Navbar /><LS2SB /></>} />
+        <Route path="/ls2/vector-ii" element={<><Header /><Navbar /><LS2VW /></>} />
+        <Route path="/ls2/storm-ii-green" element={<><Header /><Navbar /><LS2SG /></>} />
+        <Route path="/ls2/godzilla-evo" element={<><Header /><Navbar /><LS2Godzilla /></>} />
+        <Route path="/ls2/advant-x" element={<><Header /><Navbar /><LS2Advant /></>} />
+
+        {/* ================= PANT PRODUCTS ================= */}
 
         <Route
-          path="/agv/k1s-lap-matte-grey"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <K1SLAPMATT />
-            </>
-          }
+          path="/pants/dainese-drake-2-air-tex"
+          element={<><Header /><Navbar /><DaineseDrake2AirTex /></>}
         />
 
         <Route
-          path="/agv/k1s-lion"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <K1SLION />
-            </>
-          }
+          path="/pants/dsg-apex-air-flow"
+          element={<><Header /><Navbar /><DSGAirFlow /></>}
         />
 
         <Route
-          path="/agv/k1s-gladiator"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <K1SGLADIATOR />
-            </>
-          }
+          path="/pants/dsg-race-pro-v2"
+          element={<><Header /><Navbar /><RynoxRaceProV2 /></>}
         />
 
         <Route
-          path="/agv/k1s-lyzard"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <K1SLYZARD />
-            </>
-          }
+          path="/pants/rynox-air-gt"
+          element={<><Header /><Navbar /><RynoxAirGT /></>}
         />
 
         <Route
-          path="/agv/soleluna-2018"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <K1SOLELUNA />
-            </>
-          }
+          path="/pants/rynox-tornado-pro"
+          element={<><Header /><Navbar /><RynoxTornadoPro /></>}
         />
 
         <Route
-          path="/agv/bezzecchi"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <K1SBEZZECCHI />
-            </>
-          }
+          path="/pants/solace-ion-air"
+          element={<><Header /><Navbar /><SolaceIonAir /></>}
         />
 
         <Route
-          path="/agv/fastlap-black"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <K1SFASTLAPBLACK />
-            </>
-          }
+          path="/pants/solace-coolpro"
+          element={<><Header /><Navbar /><SolaceCoolPro /></>}
         />
 
         <Route
-          path="/agv/fastlap-blue"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <K1SFASTLAPBLUE />
-            </>
-          }
+          path="/pants/solace-s30"
+          element={<><Header /><Navbar /><SolaceS30Pant /></>}
         />
 
-        <Route
-          path="/agv/rossi-winter-test"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <K1SROSSIWINTER />
-            </>
-          }
-        />
-
-        {/* ================= LS2 PRODUCT PAGES ================= */}
-
-        <Route
-          path="/ls2/stream-ii"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <LS2BY />
-            </>
-          }
-        />
-
-        <Route
-          path="/ls2/pioneer-ii"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <LS2PY />
-            </>
-          }
-        />
-
-        <Route
-          path="/ls2/storm-ii-silver"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <LS2SS />
-            </>
-          }
-        />
-
-        <Route
-          path="/ls2/storm-ii-black"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <LS2SB />
-            </>
-          }
-        />
-
-        <Route
-          path="/ls2/vector-ii"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <LS2VW />
-            </>
-          }
-        />
-
-        <Route
-          path="/ls2/storm-ii-green"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <LS2SG />
-            </>
-          }
-        />
-
-        <Route
-          path="/ls2/godzilla-evo"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <LS2Godzilla />
-            </>
-          }
-        />
-
-        <Route
-          path="/ls2/advant-x"
-          element={
-            <>
-              <Header />
-              <Navbar />
-              <LS2Advant />
-            </>
-          }
-        />
-
-        {/* ================= ABOUT PAGE ================= */}
+        {/* ================= ABOUT ================= */}
 
         <Route
           path="/about"
@@ -315,6 +208,7 @@ function App() {
             </>
           }
         />
+
       </Routes>
     </BrowserRouter>
   );

@@ -1,0 +1,534 @@
+/* =========================================================
+   SNM MOTOVERSE - COMMON PANT PRODUCT PAGE
+========================================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+.pant-page{
+  width:100%;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,77,0,.08), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(0,80,160,.08), transparent 35%),
+    #090c10;
+  color:#fff;
+  padding:35px 35px 70px;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+.pant-container{
+  max-width:1450px;
+  margin:auto;
+}
+
+/* ================= Breadcrumb ================= */
+
+.breadcrumb{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+  font-size:13px;
+  color:#9aa3ad;
+}
+
+.breadcrumb a{
+  color:#fff;
+  text-decoration:none;
+}
+
+.breadcrumb a:hover{
+  color:#ff4d00;
+}
+
+.breadcrumb span{
+  color:#ff4d00;
+}
+
+/* ================= Layout ================= */
+
+.pant-layout{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:55px;
+  align-items:start;
+}
+
+/* ================= Gallery ================= */
+
+.gallery{
+  display:grid;
+  grid-template-columns:90px 1fr;
+  gap:16px;
+  position:sticky;
+  top:20px;
+}
+
+.thumbs{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.thumbs img{
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  border-radius:6px;
+  border:1px solid #313942;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.thumbs img:hover{
+  border-color:#ff4d00;
+  transform:translateX(3px);
+}
+
+.thumbs img.active{
+  border-color:#fff;
+  box-shadow:0 0 0 2px #ff4d00;
+}
+
+.main-image{
+  position:relative;
+  background:#fff;
+  min-height:640px;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid #2f3740;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:zoom-in;
+  box-shadow:0 25px 60px rgba(0,0,0,.45);
+}
+
+.main-image img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transition:.35s;
+}
+
+.main-image:hover img{
+  transform:scale(1.05);
+}
+
+.zoom-label{
+  position:absolute;
+  bottom:16px;
+  right:16px;
+  background:rgba(0,0,0,.78);
+  padding:8px 12px;
+  border-radius:4px;
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:800;
+}
+
+/* ================= Full Screen Zoom ================= */
+
+.zoom-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.96);
+  z-index:99999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.zoom-modal img{
+  max-width:92vw;
+  max-height:90vh;
+  object-fit:contain;
+}
+
+.close-btn{
+  position:absolute;
+  top:22px;
+  right:28px;
+  width:46px;
+  height:46px;
+  border:none;
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  font-size:28px;
+  cursor:pointer;
+}
+
+.close-btn:hover{
+  background:#ff4d00;
+}
+
+.zoom-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  border:none;
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  font-size:30px;
+  cursor:pointer;
+}
+
+.zoom-arrow:hover{
+  background:#ff4d00;
+}
+
+.zoom-left{
+  left:24px;
+}
+
+.zoom-right{
+  right:24px;
+}
+
+.zoom-count{
+  position:absolute;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,.65);
+  padding:8px 16px;
+  border-radius:25px;
+  font-size:13px;
+  font-weight:700;
+}
+
+/* ================= Product Info ================= */
+
+.info{
+  padding-top:5px;
+}
+
+.status{
+  display:inline-block;
+  background:rgba(35,150,70,.15);
+  border:1px solid rgba(35,150,70,.4);
+  padding:8px 14px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.8px;
+  margin-bottom:18px;
+}
+
+.brand{
+  color:#ff4d00;
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:900;
+  margin-bottom:8px;
+}
+
+.info h1{
+  font-size:44px;
+  line-height:1.05;
+  font-weight:900;
+}
+
+.info h3{
+  color:#aab3bc;
+  margin-top:12px;
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+}
+
+.price{
+  margin:24px 0;
+  font-size:34px;
+  font-weight:900;
+}
+
+.price span{
+  margin-left:10px;
+  font-size:12px;
+  color:#8e98a2;
+  font-weight:500;
+}
+
+.divider{
+  height:1px;
+  background:linear-gradient(to right,#ff4d00,transparent);
+  margin:25px 0;
+}
+
+/* ================= Specs ================= */
+
+.spec-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-bottom:30px;
+}
+
+.spec{
+  background:#11161c;
+  border:1px solid #283039;
+  padding:16px;
+  border-radius:6px;
+}
+
+.spec small{
+  display:block;
+  color:#ff4d00;
+  font-size:10px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.spec h4{
+  font-size:13px;
+  color:#dce2e8;
+}
+
+/* ================= Sizes ================= */
+
+.sizes-section{
+  margin-bottom:28px;
+}
+
+.sizes-section h2{
+  margin-bottom:12px;
+  font-size:15px;
+}
+
+.sizes{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.sizes button{
+  min-width:58px;
+  padding:10px 14px;
+  border-radius:4px;
+  border:1px solid #39414a;
+  background:#0d1217;
+  color:#fff;
+  font-weight:700;
+}
+
+.sizes button:hover{
+  border-color:#ff4d00;
+}
+
+.sizes-section p{
+  margin-top:10px;
+  color:#ff4d00;
+  font-size:11px;
+  font-weight:700;
+}
+
+/* ================= About ================= */
+
+.about{
+  margin-top:25px;
+}
+
+.about h2{
+  margin-bottom:12px;
+  font-size:22px;
+}
+
+.about p{
+  color:#b5bec8;
+  line-height:1.8;
+  font-size:14px;
+}
+
+/* ================= Features ================= */
+
+.feature-title{
+  margin:35px 0 20px;
+}
+
+.feature-title span{
+  color:#ff4d00;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.feature-title h2{
+  margin-top:8px;
+  font-size:28px;
+}
+
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.feature{
+  background:linear-gradient(145deg,#171d24,#10151b);
+  border:1px solid #2b333b;
+  border-radius:6px;
+  padding:16px;
+  transition:.25s;
+}
+
+.feature:hover{
+  transform:translateY(-4px);
+  border-color:#ff4d00;
+}
+
+.feature h3{
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.feature p{
+  color:#9ca6b0;
+  font-size:12px;
+  line-height:1.6;
+}
+
+/* ================= Note ================= */
+
+.note{
+  margin-top:30px;
+  padding:18px;
+  border-left:3px solid #ff4d00;
+  background:rgba(255,77,0,.06);
+  color:#b8c1cb;
+  line-height:1.7;
+  font-size:12px;
+}
+
+/* ================= Contact ================= */
+
+.contact{
+  margin-top:28px;
+}
+
+.contact a{
+  display:block;
+  width:100%;
+  text-align:center;
+  background:#ff4d00;
+  color:#fff;
+  text-decoration:none;
+  padding:16px;
+  border-radius:6px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.contact a:hover{
+  background:#ff6330;
+}
+
+/* ================= Back ================= */
+
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:20px;
+  padding:12px 18px;
+  border:1px solid #ff4d00;
+  color:#ff4d00;
+  text-decoration:none;
+  border-radius:4px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.back:hover{
+  background:#ff4d00;
+  color:#fff;
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:1050px){
+
+  .pant-layout{
+    grid-template-columns:1fr;
+  }
+
+  .gallery{
+    position:relative;
+    top:auto;
+  }
+
+  .main-image{
+    min-height:520px;
+  }
+
+}
+
+@media(max-width:650px){
+
+  .pant-page{
+    padding:22px 12px 50px;
+  }
+
+  .gallery{
+    grid-template-columns:65px 1fr;
+  }
+
+  .thumbs img{
+    width:65px;
+    height:65px;
+  }
+
+  .main-image{
+    min-height:360px;
+  }
+
+  .info h1{
+    font-size:30px;
+  }
+
+  .price{
+    font-size:28px;
+  }
+
+  .spec-grid,
+  .feature-grid{
+    grid-template-columns:1fr;
+  }
+
+  .zoom-arrow{
+    width:42px;
+    height:42px;
+    font-size:22px;
+  }
+
+}
+
+@media(max-width:420px){
+
+  .gallery{
+    grid-template-columns:1fr;
+  }
+
+  .thumbs{
+    flex-direction:row;
+    overflow-x:auto;
+  }
+
+  .thumbs img{
+    flex-shrink:0;
+  }
+
+  .main-image{
+    min-height:300px;
+  }
+
+}

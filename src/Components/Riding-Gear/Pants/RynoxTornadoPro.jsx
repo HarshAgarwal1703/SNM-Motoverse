@@ -1,9 +1,9 @@
 import PantProduct from "./PantProduct";
 
-import p1 from "../../assets/Pants/RynoxTornado1.jpeg";
-import p2 from "../../assets/Pants/RynoxTornado2.jpeg";
-import p3 from "../../assets/Pants/RynoxTornado3.jpg";
-import p4 from "../../assets/Pants/RynoxTornado4.jpeg";
+import p1 from "../../../assets/Pants/RynoxTornado1.jpeg";
+import p2 from "../../../assets/Pants/RynoxTornado2.jpeg";
+import p3 from "../../../assets/Pants/RynoxTornado3.jpg";
+import p4 from "../../../assets/Pants/RynoxTornado4.jpeg";
 
 export default function RynoxTornadoPro() {
   return (

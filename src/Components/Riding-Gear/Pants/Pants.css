@@ -1,0 +1,258 @@
+/* =======================================================
+   SNM MOTOVERSE - PREMIUM PANTS COLLECTION
+======================================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+.pants-page{
+  position:relative;
+  width:100%;
+  min-height:100vh;
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  padding:80px 40px;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+.pants-overlay{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(rgba(7,10,15,.92),rgba(7,10,15,.96));
+}
+
+.pants-container{
+  position:relative;
+  z-index:2;
+  max-width:1450px;
+  margin:auto;
+}
+
+/* ================= Heading ================= */
+
+.pants-heading{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.pants-label{
+  color:#ff4d00;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:800;
+}
+
+.title-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  margin:18px 0;
+}
+
+.title-row span{
+  width:70px;
+  height:2px;
+  background:#ff4d00;
+}
+
+.title-row h2{
+  color:#fff;
+  font-size:42px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.pants-heading p{
+  color:#b7c0cb;
+  font-size:15px;
+}
+
+/* ================= Brand ================= */
+
+.brand-block{
+  margin-bottom:70px;
+}
+
+.brand-title{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:28px;
+}
+
+.brand-title h3{
+  color:#fff;
+  font-size:30px;
+  letter-spacing:2px;
+}
+
+.brand-title div{
+  flex:1;
+  height:1px;
+  background:linear-gradient(to right,#ff4d00,transparent);
+}
+
+/* ================= Grid ================= */
+
+.pants-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:26px;
+}
+
+/* ================= Card ================= */
+
+.pant-card{
+  background:#12171d;
+  border:1px solid #262f39;
+  border-radius:10px;
+  overflow:hidden;
+  transition:.35s;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+.pant-card:hover{
+  transform:translateY(-8px);
+  border-color:#ff4d00;
+  box-shadow:0 20px 40px rgba(255,77,0,.12);
+}
+
+.pant-image{
+  height:300px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.pant-image img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transition:.4s;
+}
+
+.pant-card:hover img{
+  transform:scale(1.05);
+}
+
+.pant-content{
+  padding:18px;
+}
+
+.pant-brand{
+  color:#ff4d00;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.pant-content h4{
+  color:#fff;
+  margin:10px 0 6px;
+  font-size:22px;
+  font-weight:800;
+}
+
+.pant-content p{
+  color:#98a3af;
+  font-size:13px;
+  letter-spacing:.5px;
+}
+
+.card-divider{
+  margin:18px 0;
+  height:1px;
+  background:#27303a;
+}
+
+.pant-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.pant-footer strong{
+  color:#fff;
+  font-size:20px;
+  font-weight:900;
+}
+
+.pant-btn{
+  color:#ff4d00;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.pant-btn:hover{
+  color:#fff;
+}
+
+/* ================= Tablet ================= */
+
+@media(max-width:900px){
+
+  .pants-page{
+    padding:60px 24px;
+  }
+
+  .title-row h2{
+    font-size:34px;
+  }
+
+  .brand-title h3{
+    font-size:26px;
+  }
+
+}
+
+/* ================= Mobile ================= */
+
+@media(max-width:600px){
+
+  .pants-page{
+    padding:50px 14px;
+  }
+
+  .title-row{
+    gap:10px;
+  }
+
+  .title-row span{
+    width:35px;
+  }
+
+  .title-row h2{
+    font-size:26px;
+  }
+
+  .pants-heading p{
+    font-size:13px;
+  }
+
+  .brand-title h3{
+    font-size:22px;
+  }
+
+  .pant-image{
+    height:240px;
+  }
+
+  .pant-content h4{
+    font-size:20px;
+  }
+
+  .pant-footer strong{
+    font-size:18px;
+  }
+
+}
