@@ -2,7 +2,7 @@ import "./Products.css";
 import { Link } from "react-router-dom";
 
 // =========================================================
-// IMPORT PRODUCT CATEGORY IMAGES
+// PRODUCT CATEGORY IMAGES
 // =========================================================
 
 import helmetImage from "../../assets/helmet1.png";
@@ -13,352 +13,805 @@ import bootsImage from "../../assets/boots1.png";
 import Acc from "../../assets/Accessories.png";
 
 // =========================================================
-// IMPORT BRAND BANNER IMAGES
+// BRAND BANNER IMAGES
 // =========================================================
 
 import dainese2 from "../../assets/dainese2.png";
 import agv1 from "../../assets/agv1.png";
 
 // =========================================================
-// IMPORT LS2 HELMET IMAGES
+// BRAND LOGOS
+//
+// Using import.meta.glob means you DO NOT need to worry
+// whether the files are .png, .jpg, .jpeg, etc.
 // =========================================================
 
-import StreamBY2 from "../../assets/LS2-Helmets/StreamBY2.jpg";
-import PioneerYellow2 from "../../assets/LS2-Helmets/PioneerYellow2.jpg";
-import StormSilver2 from "../../assets/LS2-Helmets/StormSilver2.jpg";
-import StormBlack2 from "../../assets/LS2-Helmets/StormBlack2.jpg";
-import StormGreen2 from "../../assets/LS2-Helmets/StormGreen2.jpg";
-import VectorWhite2 from "../../assets/LS2-Helmets/VectorWhite2.jpg";
-import Godzilla3 from "../../assets/LS2-Helmets/Godzilla3.jpg";
-import AdvantX2 from "../../assets/LS2-Helmets/AdvantX2.jpg";
+const brandFiles = import.meta.glob(
+  "../../assets/brands/*",
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }
+);
+
+
+// =========================================================
+// GET BRAND IMAGE
+// =========================================================
+
+const getBrandImage = (brandName) => {
+
+  const entry = Object.entries(brandFiles).find(
+    ([path]) => {
+
+      const fileName = path
+        .split("/")
+        .pop()
+        .split(".")[0];
+
+      return (
+        fileName.toLowerCase() ===
+        brandName.toLowerCase()
+      );
+
+    }
+  );
+
+  return entry ? entry[1] : "";
+};
+
+
+// =========================================================
+// BRAND LOGOS
+// =========================================================
+
+const brandPhotos = [
+
+  {
+    name: "AGV",
+    image: getBrandImage("agv"),
+  },
+
+  {
+    name: "BBG",
+    image: getBrandImage("BBG"),
+  },
+
+  {
+    name: "DAINESE",
+    image: getBrandImage("Dainese-3"),
+  },
+
+  {
+    name: "DSG",
+    image: getBrandImage("DSG"),
+  },
+
+  {
+    name: "LS2",
+    image: getBrandImage("LS2"),
+  },
+
+  {
+    name: "MT HELMETS",
+    image: getBrandImage("MT"),
+  },
+
+  {
+    name: "NHK",
+    image: getBrandImage("NHK"),
+  },
+
+  {
+    name: "RAIDA",
+    image: getBrandImage("Raida"),
+  },
+
+  {
+    name: "REISE",
+    image: getBrandImage("reise"),
+  },
+
+  {
+    name: "RYNOX",
+    image: getBrandImage("Rynox"),
+  },
+
+];
+
+
+// =========================================================
+// PRODUCTS COMPONENT
+// =========================================================
 
 function Products() {
-  // =========================================================
+
+  // =======================================================
   // SHOP BY CATEGORY
-  // =========================================================
+  // =======================================================
 
   const categories = [
+
     {
       name: "HELMETS",
       subtitle: "Full Face & More",
       image: helmetImage,
       link: "/Helmets",
     },
+
     {
       name: "JACKETS",
       subtitle: "Riding Jackets",
       image: jacketImage,
       link: "#jackets",
     },
+
     {
       name: "PANTS",
       subtitle: "Riding Pants",
       image: pantsImage,
       link: "/pants",
     },
+
     {
       name: "GLOVES",
       subtitle: "Riding Gloves",
       image: glovesImage,
       link: "#gloves",
     },
+
     {
       name: "BOOTS",
       subtitle: "Riding Boots",
       image: bootsImage,
       link: "#boots",
     },
+
     {
       name: "ACCESSORIES",
       subtitle: "Bags & Guards",
       image: Acc,
       link: "#accessories",
     },
+
   ];
 
-  // =========================================================
-  // LS2 PRODUCTS
-  // =========================================================
-
-  const ls2Products = [
-    {
-      id: "stream-ii",
-      name: "LS2 STREAM II",
-      color: "BLACK / YELLOW",
-      price: "₹7,300",
-      image: StreamBY2,
-      available: true,
-      link: "/ls2/stream-ii",
-    },
-    {
-      id: "pioneer-ii",
-      name: "LS2 MX436 PIONEER II",
-      color: "RANGIH-V1S YELLOW",
-      price: "₹9,850",
-      image: PioneerYellow2,
-      available: true,
-      link: "/ls2/pioneer-ii",
-    },
-    {
-      id: "storm-ii-silver",
-      name: "LS2 FF800 STORM II",
-      color: "SPRINTER M SILVER",
-      price: "₹11,300",
-      image: StormSilver2,
-      available: true,
-      link: "/ls2/storm-ii-silver",
-    },
-    {
-      id: "storm-ii-black",
-      name: "LS2 FF800 STORM II",
-      color: "SOLID GLOSS BLACK",
-      price: "₹11,300",
-      image: StormBlack2,
-      available: true,
-      link: "/ls2/storm-ii-black",
-    },
-    {
-      id: "vector-ii",
-      name: "LS2 FF811 VECTOR II",
-      color: "WHITE FLUO RED",
-      price: "₹19,500",
-      image: VectorWhite2,
-      available: true,
-      link: "/ls2/vector-ii",
-    },
-    {
-      id: "storm-ii-green",
-      name: "LS2 FF800 STORM II",
-      color: "BLUE / HI-VIZ YELLOW",
-      price: "₹19,500",
-      image: StormGreen2,
-      available: false,
-      link: "/ls2/storm-ii-green",
-    },
-    {
-      id: "godzilla-evo",
-      name: "LS2 GODZILLA EVO",
-      color: "RED",
-      price: "₹10,500",
-      image: Godzilla3,
-      available: true,
-      link: "/ls2/godzilla-evo",
-    },
-    {
-      id: "advant-x",
-      name: "LS2 FF901 ADVANT X",
-      color: "CARBON BLACK",
-      price: "₹41,000",
-      image: AdvantX2,
-      available: true,
-      link: "/ls2/advant-x",
-    },
-  ];
 
   return (
-    <section className="products-page" id="products">
-      {/* =========================================================
+
+    <section
+      className="products-page"
+      id="products"
+    >
+
+
+      {/* =====================================================
           SHOP BY CATEGORY
-      ========================================================= */}
+      ===================================================== */}
 
       <section className="product-categories">
+
         <div className="products-heading">
+
           <span className="heading-line"></span>
 
           <div className="heading-content">
-            <h2>SHOP BY CATEGORY</h2>
+
+            <h2>
+              SHOP BY CATEGORY
+            </h2>
+
             <p className="products-description">
               Everything you need for your next ride
             </p>
+
           </div>
 
           <span className="heading-line"></span>
+
         </div>
 
+
         <div className="product-category-container">
-          {categories.map((category) =>
+
+          {categories.map((category) => (
+
             category.link.startsWith("/") ? (
+
               <Link
                 to={category.link}
                 className="product-category"
                 key={category.name}
               >
+
                 <div className="product-image">
+
                   <img
                     src={category.image}
                     alt={category.name}
                     loading="lazy"
                   />
+
                 </div>
 
+
                 <div className="product-info">
-                  <h3>{category.name}</h3>
-                  <p>{category.subtitle}</p>
-                  <span className="shop-now">SHOP NOW →</span>
+
+                  <h3>
+                    {category.name}
+                  </h3>
+
+                  <p>
+                    {category.subtitle}
+                  </p>
+
+                  <span className="shop-now">
+                    SHOP NOW →
+                  </span>
+
                 </div>
+
               </Link>
+
             ) : (
+
               <a
                 href={category.link}
                 className="product-category"
                 key={category.name}
               >
+
                 <div className="product-image">
+
                   <img
                     src={category.image}
                     alt={category.name}
                     loading="lazy"
                   />
+
                 </div>
 
+
                 <div className="product-info">
-                  <h3>{category.name}</h3>
-                  <p>{category.subtitle}</p>
-                  <span className="shop-now">SHOP NOW →</span>
+
+                  <h3>
+                    {category.name}
+                  </h3>
+
+                  <p>
+                    {category.subtitle}
+                  </p>
+
+                  <span className="shop-now">
+                    SHOP NOW →
+                  </span>
+
                 </div>
+
               </a>
+
             )
-          )}
+
+          ))}
+
         </div>
+
       </section>
+
+
+      {/* =====================================================
+          ANIMATED BRAND SHOWCASE
+      ===================================================== */}
+
+      <section className="brand-marquee-section">
+
+        <div className="brand-marquee-heading">
+
+          <span className="marquee-line"></span>
+
+
+          <div>
+
+            <span className="brand-small-title">
+              TRUSTED BRANDS
+            </span>
+
+            <h2>
+              SHOP YOUR FAVOURITE BRANDS
+            </h2>
+
+          </div>
+
+
+          <span className="marquee-line"></span>
+
+        </div>
+
+
+        <div className="brand-marquee-wrapper">
+
+          <div className="brand-marquee-track">
+
+
+            {/* =================================================
+                FIRST SET
+            ================================================= */}
+
+            {brandPhotos.map(
+              (brand, index) => (
+
+                <div
+                  className="moving-brand-card"
+                  key={`brand-first-${index}`}
+                >
+
+                  {brand.image && (
+
+                    <img
+                      src={brand.image}
+                      alt={brand.name}
+                      loading="lazy"
+                    />
+
+                  )}
+
+                  <div className="moving-brand-overlay">
+
+                    <span>
+                      {brand.name}
+                    </span>
+
+                    <b>
+                      EXPLORE →
+                    </b>
+
+                  </div>
+
+                </div>
+
+              )
+            )}
+
+
+            {/* =================================================
+                DUPLICATE SET
+                Creates the seamless infinite animation.
+            ================================================= */}
+
+            {brandPhotos.map(
+              (brand, index) => (
+
+                <div
+                  className="moving-brand-card"
+                  key={`brand-second-${index}`}
+                >
+
+                  {brand.image && (
+
+                    <img
+                      src={brand.image}
+                      alt={brand.name}
+                      loading="lazy"
+                    />
+
+                  )}
+
+                  <div className="moving-brand-overlay">
+
+                    <span>
+                      {brand.name}
+                    </span>
+
+                    <b>
+                      EXPLORE →
+                    </b>
+
+                  </div>
+
+                </div>
+
+              )
+            )}
+
+          </div>
+
+        </div>
+
+      </section>
+
 
       {/* =====================================================
           DAINESE + AGV BRAND SHOWCASE
       ===================================================== */}
 
       <section className="brand-showcase">
+
         <div className="brand-showcase-container">
-          {/* DAINESE */}
-          <a href="#dainese" className="brand-banner">
+
+
+          {/* =================================================
+              DAINESE
+          ================================================= */}
+
+          <a
+            href="#dainese"
+            className="brand-banner"
+          >
+
             <img
               src={dainese2}
               alt="Dainese Products"
               loading="lazy"
             />
 
+
             <div className="brand-banner-overlay">
+
               <div className="brand-content">
+
                 <span className="brand-label">
                   PREMIUM RIDING GEAR
                 </span>
-                <h2>DAINESE</h2>
-                <p>Explore Dainese Products</p>
+
+                <h2>
+                  DAINESE
+                </h2>
+
+                <p>
+                  Explore Dainese Products
+                </p>
+
                 <span className="brand-button">
                   EXPLORE MORE →
                 </span>
+
               </div>
+
             </div>
+
           </a>
 
-          {/* AGV */}
-          <Link to="/agv" className="brand-banner">
+
+          {/* =================================================
+              AGV
+          ================================================= */}
+
+          <Link
+            to="/agv"
+            className="brand-banner"
+          >
+
             <img
               src={agv1}
               alt="AGV Helmets"
               loading="lazy"
             />
 
+
             <div className="brand-banner-overlay">
+
               <div className="brand-content">
+
                 <span className="brand-label">
                   RACING & PERFORMANCE
                 </span>
-                <h2>AGV</h2>
-                <p>Explore AGV Helmet Collection</p>
+
+                <h2>
+                  AGV
+                </h2>
+
+                <p>
+                  Explore AGV Helmet Collection
+                </p>
+
                 <span className="brand-button">
                   VIEW HELMETS →
                 </span>
+
               </div>
+
             </div>
+
           </Link>
+
         </div>
+
       </section>
+
 
       {/* =====================================================
-          LS2 HELMET COLLECTION
+          FOOTER
       ===================================================== */}
 
-      <section className="ls2-section" id="ls2-helmets">
-        <div className="ls2-heading">
-          <span className="ls2-heading-line"></span>
+      <footer className="products-footer">
 
-          <div className="ls2-heading-content">
-            <span className="ls2-small-title">
-              LS2 HELMETS
-            </span>
-            <h2>LS2 HELMET COLLECTION</h2>
-            <p>
-              Premium protection. Racing performance.
-              Everyday comfort.
+
+        {/* ===================================================
+            FOOTER MAIN
+        =================================================== */}
+
+        <div className="footer-main">
+
+
+          {/* =================================================
+              BRAND
+          ================================================= */}
+
+          <div className="footer-brand">
+
+            <div className="footer-logo">
+
+              SNM
+
+              <span>
+                MOTOVERSE
+              </span>
+
+            </div>
+
+
+            <p className="footer-tagline">
+              FROM A BIKER, FOR A BIKER.
             </p>
+
+
+            <p className="footer-description">
+
+              Premium motorcycle gear for riders
+              who demand protection, performance
+              and style.
+
+            </p>
+
+
+            <div className="footer-socials">
+
+              <a
+                href="#instagram"
+                aria-label="Instagram"
+              >
+                ◎
+              </a>
+
+              <a
+                href="#facebook"
+                aria-label="Facebook"
+              >
+                f
+              </a>
+
+              <a
+                href="#youtube"
+                aria-label="YouTube"
+              >
+                ▶
+              </a>
+
+            </div>
+
           </div>
 
-          <span className="ls2-heading-line"></span>
+
+          {/* =================================================
+              SHOP
+          ================================================= */}
+
+          <div className="footer-column">
+
+            <h3>
+              SHOP
+            </h3>
+
+            <Link to="/Helmets">
+              Helmets
+            </Link>
+
+            <a href="#jackets">
+              Jackets
+            </a>
+
+            <Link to="/pants">
+              Pants
+            </Link>
+
+            <a href="#gloves">
+              Gloves
+            </a>
+
+            <a href="#boots">
+              Boots
+            </a>
+
+            <a href="#accessories">
+              Accessories
+            </a>
+
+          </div>
+
+
+          {/* =================================================
+              BRANDS
+          ================================================= */}
+
+          <div className="footer-column">
+
+            <h3>
+              BRANDS
+            </h3>
+
+            <Link to="/agv">
+              AGV
+            </Link>
+
+            <a href="#dainese">
+              Dainese
+            </a>
+
+            <a href="#rynox">
+              Rynox
+            </a>
+
+            <a href="#solace">
+              Solace
+            </a>
+
+            <a href="#ls2">
+              LS2
+            </a>
+
+            <a href="#axor">
+              Axor
+            </a>
+
+          </div>
+
+
+          {/* =================================================
+              HELP
+          ================================================= */}
+
+          <div className="footer-column">
+
+            <h3>
+              HELP
+            </h3>
+
+            <a href="#contact">
+              Contact Us
+            </a>
+
+
+            <a href="#faq">
+              FAQs
+            </a>
+
+          </div>
+
+
+          {/* =================================================
+              STORE
+          ================================================= */}
+
+          <div className="footer-column footer-store">
+
+            <h3>
+              STORE
+            </h3>
+
+            <p>
+
+              <span className="footer-icon">
+                ●
+              </span>
+
+              162/170, Lake Gardens
+              <br />
+              Kolkata, West Bengal
+
+            </p>
+
+
+            <p>
+
+              <span className="footer-icon">
+                ☎
+              </span>
+
+              +91 70039 82332
+
+            </p>
+
+
+            <p>
+
+              <span className="footer-icon">
+                ◷
+              </span>
+
+              Tue - Sat
+              <br />
+              10:00 AM - 8:00 PM
+
+            </p>
+
+          </div>
+
         </div>
 
-        <div className="ls2-product-grid">
-          {ls2Products.map((product) => (
-            <article
-              className={`ls2-product-card ${
-                !product.available ? "sold-out" : ""
-              }`}
-              key={product.id}
-            >
-              <div className="ls2-product-image">
-                <img
-                  src={product.image}
-                  alt={`${product.name} ${product.color}`}
-                  loading="lazy"
-                />
 
-                {!product.available && (
-                  <span className="sold-out-badge">
-                    SOLD OUT
-                  </span>
-                )}
+        {/* =====================================================
+            CONTACT STRIP
+        ===================================================== */}
 
-                <Link
-                  to={product.link}
-                  className="ls2-image-overlay"
-                >
-                  <span>QUICK VIEW</span>
-                </Link>
-              </div>
+        <div className="footer-contact-strip">
 
-              <div className="ls2-product-details">
-                <span className="ls2-brand">
-                  LS2 HELMETS
-                </span>
 
-                <h3>{product.name}</h3>
+          <div className="footer-contact-text">
 
-                <p className="ls2-color">{product.color}</p>
+            <span className="footer-contact-icon">
+              ●
+            </span>
 
-                <div className="ls2-product-bottom">
-                  <strong>{product.price}</strong>
 
-                  {product.available ? (
-                    <Link
-                      to={product.link}
-                      className="ls2-view-button"
-                    >
-                      VIEW →
-                    </Link>
-                  ) : (
-                    <Link
-                      to={product.link}
-                      className="ls2-unavailable"
-                    >
-                      SOLD OUT
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
+            <div>
+
+              <strong>
+                GET RIDING GEAR UPDATES
+              </strong>
+
+              <small>
+                New arrivals, offers & launches
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <a
+            href="https://wa.me/917003982332"
+            className="footer-whatsapp"
+          >
+            CHAT WITH US →
+          </a>
+
         </div>
-      </section>
+
+
+        {/* =====================================================
+            FOOTER BOTTOM
+        ===================================================== */}
+
+        <div className="footer-bottom">
+
+          <p>
+            © 2026 SNM Motoverse. All Rights Reserved.
+          </p>
+
+
+          <div className="footer-bottom-links">
+
+            <a href="#privacy">
+              Privacy Policy
+            </a>
+
+            <span>
+              |
+            </span>
+
+            <a href="#terms">
+              Terms & Conditions
+            </a>
+
+          </div>
+
+        </div>
+
+      </footer>
+
     </section>
+
   );
 }
 

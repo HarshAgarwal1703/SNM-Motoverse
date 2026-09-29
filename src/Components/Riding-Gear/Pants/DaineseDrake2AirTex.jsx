@@ -66,7 +66,7 @@ export default function DaineseDrake2AirTex() {
 
       note="Imported genuine Dainese riding pant. SNM Motoverse stock available in European sizes 48 & 50."
 
-      backLink="/ridinggear"
+      backLink="/Pants"
       backText="BACK TO RIDING PANTS"
     />
   );

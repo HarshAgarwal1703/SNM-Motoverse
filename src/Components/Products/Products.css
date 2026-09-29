@@ -26,10 +26,6 @@
 }
 
 
-/* =========================================================
-   CATEGORY BACKGROUND GLOW
-========================================================= */
-
 .product-categories::before {
   content: "";
 
@@ -62,7 +58,7 @@
   bottom: -300px;
   right: -200px;
 
-  background: rgba(0, 70, 150, 0.10);
+  background: rgba(0, 70, 150, 0.1);
 
   border-radius: 50%;
 
@@ -73,7 +69,7 @@
 
 
 /* =========================================================
-   SHOP BY CATEGORY HEADING
+   CATEGORY HEADING
 ========================================================= */
 
 .products-heading {
@@ -94,6 +90,7 @@
 
 .heading-content {
   text-align: center;
+
   flex-shrink: 0;
 }
 
@@ -176,6 +173,7 @@
   gap: 18px;
 
   position: relative;
+
   z-index: 2;
 }
 
@@ -186,6 +184,7 @@
 
 .product-category {
   min-width: 0;
+
   min-height: 235px;
 
   padding: 20px 12px 18px;
@@ -194,18 +193,23 @@
 
   background: #191c21;
 
-  border: 1px solid #30343b;
+  border:
+    1px solid #30343b;
+
   border-radius: 6px;
 
   display: flex;
+
   flex-direction: column;
 
   align-items: center;
+
   justify-content: space-between;
 
   text-decoration: none;
 
   position: relative;
+
   overflow: hidden;
 
   transition:
@@ -225,11 +229,13 @@
   left: 0;
 
   width: 0;
+
   height: 3px;
 
   background: #ff3b00;
 
-  transition: width 0.3s ease;
+  transition:
+    width 0.3s ease;
 }
 
 
@@ -257,6 +263,7 @@
 
 .product-image {
   width: 150px;
+
   height: 125px;
 
   flex-shrink: 0;
@@ -266,7 +273,9 @@
   border-radius: 4px;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
   overflow: hidden;
@@ -289,6 +298,7 @@
 
 .product-image img {
   width: 100%;
+
   height: 100%;
 
   display: block;
@@ -307,6 +317,7 @@
   text-align: center;
 
   display: flex;
+
   flex-direction: column;
 
   align-items: center;
@@ -321,6 +332,7 @@
   font-family: Arial, Helvetica, sans-serif;
 
   font-size: 16px;
+
   font-weight: 800;
 
   letter-spacing: 1px;
@@ -337,6 +349,7 @@
   font-family: Arial, Helvetica, sans-serif;
 
   font-size: 12px;
+
   font-weight: 400;
 
   text-align: center;
@@ -349,6 +362,7 @@
   font-family: Arial, Helvetica, sans-serif;
 
   font-size: 10px;
+
   font-weight: 700;
 
   letter-spacing: 1px;
@@ -365,7 +379,306 @@
 
 .product-category:hover .shop-now {
   opacity: 1;
+
   transform: translateY(0);
+}
+
+
+/* =========================================================
+   ANIMATED BRAND SECTION
+========================================================= */
+
+.brand-marquee-section {
+  width: 100%;
+
+  padding: 40px 0 50px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #0c1015 0%,
+      #11161c 50%,
+      #0c1015 100%
+    );
+
+  overflow: hidden;
+
+  position: relative;
+}
+
+
+/* =========================================================
+   BRAND HEADING
+========================================================= */
+
+.brand-marquee-heading {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 25px;
+
+  margin-bottom: 30px;
+}
+
+
+.brand-marquee-heading > div {
+  text-align: center;
+
+  flex-shrink: 0;
+}
+
+
+.brand-small-title {
+  display: block;
+
+  color: #ff3b00;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 6px;
+}
+
+
+.brand-marquee-heading h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 27px;
+
+  font-weight: 900;
+
+  letter-spacing: 1px;
+}
+
+
+.marquee-line {
+  width: 100px;
+
+  height: 2px;
+
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      #ff3b00
+    );
+}
+
+
+.marquee-line:last-child {
+  background:
+    linear-gradient(
+      to left,
+      transparent,
+      #ff3b00
+    );
+}
+
+
+/* =========================================================
+   MARQUEE
+========================================================= */
+
+.brand-marquee-wrapper {
+  width: 100%;
+
+  overflow: hidden;
+
+  position: relative;
+}
+
+
+.brand-marquee-track {
+  width: max-content;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  padding-left: 18px;
+
+  animation:
+    brandScroll 35s linear infinite;
+}
+
+
+.brand-marquee-wrapper:hover
+.brand-marquee-track {
+  animation-play-state: paused;
+}
+
+
+/* =========================================================
+   BRAND CARD
+========================================================= */
+
+.moving-brand-card {
+  width: 260px;
+
+  height: 125px;
+
+  flex-shrink: 0;
+
+  position: relative;
+
+  overflow: hidden;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border:
+    1px solid #30343b;
+
+  border-radius: 7px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #191d23,
+      #0d1116
+    );
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.moving-brand-card:hover {
+  transform: translateY(-5px);
+
+  border-color: #ff3b00;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(255, 59, 0, 0.15);
+}
+
+
+.moving-brand-card img {
+  width: 82%;
+
+  height: 82%;
+
+  object-fit: contain;
+
+  display: block;
+
+  transition:
+    transform 0.4s ease,
+    filter 0.3s ease;
+}
+
+
+.moving-brand-card:hover img {
+  transform: scale(1.08);
+
+  filter:
+    brightness(1.08)
+    contrast(1.05);
+}
+
+
+/* =========================================================
+   BRAND OVERLAY
+========================================================= */
+
+.moving-brand-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  padding: 11px 13px;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.82),
+      transparent 55%
+    );
+
+  opacity: 0;
+
+  transition:
+    opacity 0.25s ease;
+}
+
+
+.moving-brand-card:hover
+.moving-brand-overlay {
+  opacity: 1;
+}
+
+
+.moving-brand-overlay span {
+  color: #ffffff;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 11px;
+
+  font-weight: 900;
+
+  letter-spacing: 1px;
+}
+
+
+.moving-brand-overlay b {
+  color: #ff3b00;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 8px;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   BRAND ANIMATION
+========================================================= */
+
+@keyframes brandScroll {
+
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform:
+      translateX(
+        calc(-50% - 9px)
+      );
+  }
+
 }
 
 
@@ -419,7 +732,8 @@
 
   background: #061a35;
 
-  border: 1px solid #30343b;
+  border:
+    1px solid #30343b;
 
   text-decoration: none;
 
@@ -444,6 +758,7 @@
 
 .brand-banner > img {
   width: 100%;
+
   height: 100%;
 
   display: block;
@@ -470,6 +785,7 @@
   inset: 0;
 
   display: flex;
+
   align-items: center;
 
   padding: 35px;
@@ -480,7 +796,7 @@
     linear-gradient(
       90deg,
       rgba(0, 0, 0, 0.82) 0%,
-      rgba(0, 0, 0, 0.60) 35%,
+      rgba(0, 0, 0, 0.6) 35%,
       rgba(0, 0, 0, 0.15) 75%,
       rgba(0, 0, 0, 0.05) 100%
     );
@@ -501,7 +817,10 @@
 .brand-label {
   color: #ff3b00;
 
+  font-family: Arial, Helvetica, sans-serif;
+
   font-size: 11px;
+
   font-weight: 800;
 
   letter-spacing: 2px;
@@ -515,7 +834,10 @@
 
   color: #ffffff;
 
+  font-family: Arial, Helvetica, sans-serif;
+
   font-size: 42px;
+
   font-weight: 900;
 
   letter-spacing: 2px;
@@ -527,14 +849,13 @@
 
   color: #ffffff;
 
+  font-family: Arial, Helvetica, sans-serif;
+
   font-size: 16px;
+
   font-weight: 600;
 }
 
-
-/* =========================================================
-   BRAND BUTTON
-========================================================= */
 
 .brand-button {
   display: inline-flex;
@@ -547,11 +868,15 @@
 
   background: #ff3b00;
 
-  border: 1px solid #ff3b00;
+  border:
+    1px solid #ff3b00;
 
   border-radius: 3px;
 
+  font-family: Arial, Helvetica, sans-serif;
+
   font-size: 11px;
+
   font-weight: 800;
 
   letter-spacing: 1px;
@@ -573,484 +898,322 @@
 
 
 /* =========================================================
-   =========================================================
-   LS2 HELMET COLLECTION
-   =========================================================
+   FOOTER
 ========================================================= */
 
-.ls2-section {
+.products-footer {
   width: 100%;
-
-  padding: 70px 35px 80px;
-
-  box-sizing: border-box;
 
   background:
     linear-gradient(
       180deg,
-      #0d1117 0%,
-      #10151c 50%,
-      #0b0f14 100%
+      #090c10 0%,
+      #05070a 100%
     );
 
-  position: relative;
-
-  overflow: hidden;
-}
-
-
-/* =========================================================
-   LS2 BACKGROUND GLOW
-========================================================= */
-
-.ls2-section::before {
-  content: "";
-
-  position: absolute;
-
-  width: 500px;
-  height: 500px;
-
-  top: -300px;
-  left: -250px;
-
-  background: rgba(255, 59, 0, 0.07);
-
-  border-radius: 50%;
-
-  filter: blur(100px);
-
-  pointer-events: none;
-}
-
-
-.ls2-section::after {
-  content: "";
-
-  position: absolute;
-
-  width: 500px;
-  height: 500px;
-
-  right: -300px;
-  bottom: -300px;
-
-  background: rgba(0, 70, 150, 0.10);
-
-  border-radius: 50%;
-
-  filter: blur(100px);
-
-  pointer-events: none;
-}
-
-
-/* =========================================================
-   LS2 HEADING
-========================================================= */
-
-.ls2-heading {
-  width: 100%;
-  max-width: 1500px;
-
-  margin: 0 auto 45px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 25px;
-
-  position: relative;
-  z-index: 2;
-}
-
-
-.ls2-heading-content {
-  text-align: center;
-
-  flex-shrink: 0;
-}
-
-
-.ls2-small-title {
-  display: block;
-
-  margin-bottom: 8px;
-
-  color: #ff3b00;
-
-  font-family: Arial, Helvetica, sans-serif;
-
-  font-size: 11px;
-  font-weight: 800;
-
-  letter-spacing: 3px;
-}
-
-
-.ls2-heading h2 {
-  margin: 0;
+  border-top:
+    1px solid rgba(255, 255, 255, 0.08);
 
   color: #ffffff;
-
-  font-family: Arial, Helvetica, sans-serif;
-
-  font-size: 34px;
-  font-weight: 900;
-
-  letter-spacing: 1.5px;
-
-  text-align: center;
-}
-
-
-.ls2-heading p {
-  margin: 9px 0 0;
-
-  color: #aeb6c0;
-
-  font-family: Arial, Helvetica, sans-serif;
-
-  font-size: 14px;
-
-  text-align: center;
-
-  letter-spacing: 0.3px;
 }
 
 
 /* =========================================================
-   LS2 HEADING LINES
+   FOOTER MAIN
 ========================================================= */
 
-.ls2-heading-line {
-  width: 130px;
-  height: 2px;
-
-  display: block;
-
-  background:
-    linear-gradient(
-      to right,
-      transparent,
-      #ff3b00
-    );
-}
-
-
-.ls2-heading-line:last-child {
-  background:
-    linear-gradient(
-      to left,
-      transparent,
-      #ff3b00
-    );
-}
-
-
-/* =========================================================
-   LS2 PRODUCT GRID
-========================================================= */
-
-.ls2-product-grid {
+.footer-main {
   width: 100%;
+
   max-width: 1500px;
 
   margin: 0 auto;
 
+  padding: 55px 35px 45px;
+
+  box-sizing: border-box;
+
   display: grid;
 
   grid-template-columns:
-    repeat(4, minmax(0, 1fr));
+    1.8fr
+    1fr
+    1fr
+    1fr
+    1.4fr;
 
-  gap: 22px;
-
-  position: relative;
-  z-index: 2;
+  gap: 45px;
 }
 
 
 /* =========================================================
-   LS2 PRODUCT CARD
+   FOOTER BRAND
 ========================================================= */
 
-.ls2-product-card {
-  min-width: 0;
-
-  background: #151a20;
-
-  border: 1px solid #2d333b;
-
-  border-radius: 8px;
-
-  overflow: hidden;
-
-  position: relative;
-
+.footer-brand {
   display: flex;
 
   flex-direction: column;
 
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    background 0.3s ease;
+  align-items: flex-start;
 }
 
 
-.ls2-product-card::before {
+.footer-logo {
+  color: #ffffff;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 30px;
+
+  font-weight: 900;
+
+  line-height: 0.9;
+
+  letter-spacing: -1px;
+
+  position: relative;
+}
+
+
+.footer-logo::after {
   content: "";
 
   position: absolute;
 
-  top: 0;
   left: 0;
 
-  width: 0;
+  bottom: -7px;
+
+  width: 48px;
+
   height: 3px;
 
   background: #ff3b00;
-
-  z-index: 5;
-
-  transition: width 0.3s ease;
 }
 
 
-.ls2-product-card:hover::before {
-  width: 100%;
-}
-
-
-.ls2-product-card:hover {
-  transform: translateY(-8px);
-
-  background: #1b2027;
-
-  border-color: #ff3b00;
-
-  box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.55),
-    0 0 25px rgba(255, 59, 0, 0.10);
-}
-
-
-/* =========================================================
-   LS2 IMAGE BOX
-   PERFECT SQUARE
-========================================================= */
-
-.ls2-product-image {
-  width: 100%;
-
-  /*
-     This makes the image area a true square.
-  */
-
-  aspect-ratio: 1 / 1;
-
-  height: auto;
-
-  flex-shrink: 0;
-
-  position: relative;
-
-  overflow: hidden;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  background:
-    radial-gradient(
-      circle at center,
-      #092348 0%,
-      #06172e 50%,
-      #040b15 100%
-    );
-}
-
-
-/* =========================================================
-   LS2 PHOTO
-   FILL THE ENTIRE SQUARE
-========================================================= */
-
-.ls2-product-image img {
-  width: 100%;
-  height: 100%;
-
+.footer-logo span {
   display: block;
 
-  /*
-     COVER makes the photograph fill
-     the complete square.
+  margin-top: 5px;
 
-     This crops the excess edges of
-     the original portrait photograph.
-  */
+  font-size: 11px;
 
-  object-fit: cover;
+  letter-spacing: 3px;
 
-  /*
-     Important:
-     no padding here, so the JPG reaches
-     all four sides of the square.
-  */
-
-  padding: 0;
-
-  box-sizing: border-box;
-
-  transition:
-    transform 0.5s ease,
-    filter 0.4s ease;
+  color: #c8cdd4;
 }
 
 
-/* =========================================================
-   LS2 PHOTO HOVER
-========================================================= */
+.footer-tagline {
+  margin: 22px 0 10px;
 
-.ls2-product-card:hover
-.ls2-product-image img {
-  transform: scale(1.045);
-
-  filter:
-    brightness(1.08)
-    contrast(1.05);
-}
-
-
-/* =========================================================
-   QUICK VIEW OVERLAY
-========================================================= */
-
-.ls2-image-overlay {
-  position: absolute;
-
-  inset: 0;
-
-  display: flex;
-
-  align-items: flex-end;
-  justify-content: center;
-
-  padding-bottom: 18px;
-
-  background:
-    linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.68),
-      transparent 42%
-    );
-
-  opacity: 0;
-
-  transition: opacity 0.3s ease;
-
-  pointer-events: none;
-}
-
-
-
-
-.ls2-image-overlay span {
-  padding: 8px 15px;
-
-  color: #ffffff;
-
-  background: #ff3b00;
-
-  border-radius: 3px;
-
-  font-family: Arial, Helvetica, sans-serif;
-
-  font-size: 10px;
-  font-weight: 800;
-
-  letter-spacing: 1px;
-}
-
-
-/* =========================================================
-   LS2 PRODUCT DETAILS
-========================================================= */
-
-.ls2-product-details {
-  padding: 18px 18px 20px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  flex: 1;
-}
-
-
-.ls2-brand {
   color: #ff3b00;
 
   font-family: Arial, Helvetica, sans-serif;
 
   font-size: 9px;
+
   font-weight: 800;
 
-  letter-spacing: 1.8px;
-
-  margin-bottom: 7px;
+  letter-spacing: 2px;
 }
 
 
-.ls2-product-details h3 {
+.footer-description {
+  max-width: 290px;
+
   margin: 0;
 
-  min-height: 40px;
+  color: #9299a3;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   SOCIALS
+========================================================= */
+
+.footer-socials {
+  display: flex;
+
+  gap: 9px;
+
+  margin-top: 22px;
+}
+
+
+.footer-socials a {
+  width: 34px;
+
+  height: 34px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #ffffff;
+
+  border:
+    1px solid #30343b;
+
+  border-radius: 50%;
+
+  text-decoration: none;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.footer-socials a:hover {
+  background: #ff3b00;
+
+  border-color: #ff3b00;
+
+  transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   FOOTER COLUMNS
+========================================================= */
+
+.footer-column {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+}
+
+
+.footer-column h3 {
+  margin: 0 0 20px;
 
   color: #ffffff;
 
   font-family: Arial, Helvetica, sans-serif;
 
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 12px;
 
-  line-height: 1.35;
+  font-weight: 900;
 
-  letter-spacing: 0.3px;
+  letter-spacing: 1.5px;
 }
 
 
-.ls2-color {
-  margin: 7px 0 16px;
+.footer-column h3::after {
+  content: "";
 
-  color: #9ca5af;
+  display: block;
+
+  width: 25px;
+
+  height: 2px;
+
+  margin-top: 7px;
+
+  background: #ff3b00;
+}
+
+
+.footer-column a {
+  margin-bottom: 11px;
+
+  color: #8f98a3;
 
   font-family: Arial, Helvetica, sans-serif;
 
   font-size: 11px;
-  font-weight: 500;
 
-  letter-spacing: 0.5px;
+  text-decoration: none;
 
-  text-transform: uppercase;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.footer-column a:hover {
+  color: #ff3b00;
+
+  transform: translateX(4px);
 }
 
 
 /* =========================================================
-   LS2 PRICE ROW
+   STORE
 ========================================================= */
 
-.ls2-product-bottom {
-  margin-top: auto;
+.footer-store p {
+  margin: 0 0 15px;
 
-  padding-top: 14px;
+  color: #9299a3;
 
-  border-top:
-    1px solid rgba(255, 255, 255, 0.08);
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 11px;
+
+  line-height: 1.6;
+}
+
+
+.footer-icon {
+  color: #ff3b00;
+
+  display: inline-block;
+
+  width: 20px;
+
+  margin-right: 3px;
+
+  font-weight: 900;
+}
+
+
+/* =========================================================
+   FOOTER CONTACT STRIP
+========================================================= */
+
+.footer-contact-strip {
+  width: calc(100% - 70px);
+
+  max-width: 1430px;
+
+  margin: 0 auto;
+
+  padding: 18px 22px;
+
+  box-sizing: border-box;
+
+  border:
+    1px solid rgba(255, 59, 0, 0.3);
+
+  border-radius: 5px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 59, 0, 0.08),
+      rgba(255, 59, 0, 0.02)
+    );
 
   display: flex;
 
@@ -1058,45 +1221,87 @@
 
   justify-content: space-between;
 
-  gap: 10px;
+  gap: 20px;
 }
 
 
-.ls2-product-bottom strong {
+.footer-contact-text {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+.footer-contact-icon {
+  width: 38px;
+
+  height: 38px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #ff3b00;
+
+  color: #ffffff;
+
+  font-size: 12px;
+}
+
+
+.footer-contact-text strong {
+  display: block;
+
   color: #ffffff;
 
   font-family: Arial, Helvetica, sans-serif;
 
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 11px;
 
-  white-space: nowrap;
+  letter-spacing: 1px;
 }
 
 
-/* =========================================================
-   LS2 VIEW BUTTON
-========================================================= */
+.footer-contact-text small {
+  display: block;
 
-.ls2-view-button {
-  border: 1px solid #ff3b00;
+  margin-top: 3px;
 
-  background: transparent;
-
-  color: #ff3b00;
-
-  padding: 8px 12px;
-
-  border-radius: 3px;
+  color: #8e96a0;
 
   font-family: Arial, Helvetica, sans-serif;
 
   font-size: 9px;
+}
+
+
+.footer-whatsapp {
+  padding: 10px 17px;
+
+  color: #ffffff;
+
+  background: #ff3b00;
+
+  border:
+    1px solid #ff3b00;
+
+  border-radius: 3px;
+
+  text-decoration: none;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 9px;
+
   font-weight: 800;
 
-  letter-spacing: 0.8px;
-
-  cursor: pointer;
+  letter-spacing: 1px;
 
   transition:
     background 0.2s ease,
@@ -1104,61 +1309,75 @@
 }
 
 
-.ls2-view-button:hover {
-  background: #ff3b00;
+.footer-whatsapp:hover {
+  background: transparent;
 
-  color: #ffffff;
+  color: #ff3b00;
 }
 
 
 /* =========================================================
-   SOLD OUT
+   FOOTER BOTTOM
 ========================================================= */
 
-.sold-out-badge {
-  position: absolute;
+.footer-bottom {
+  width: 100%;
 
-  top: 14px;
-  right: 14px;
+  max-width: 1500px;
 
-  z-index: 4;
+  margin: 0 auto;
 
-  padding: 7px 10px;
+  padding: 22px 35px;
 
-  color: #ffffff;
+  box-sizing: border-box;
 
-  background: #e00000;
+  border-top:
+    1px solid rgba(255, 255, 255, 0.07);
 
-  border-radius: 3px;
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+
+.footer-bottom p {
+  margin: 0;
+
+  color: #666e78;
 
   font-family: Arial, Helvetica, sans-serif;
 
   font-size: 9px;
-  font-weight: 800;
-
-  letter-spacing: 1px;
 }
 
 
-.ls2-product-card.sold-out {
-  opacity: 0.82;
+.footer-bottom-links {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
 }
 
 
-.ls2-product-card.sold-out:hover {
-  opacity: 1;
-}
-
-
-.ls2-unavailable {
-  color: #ff4a4a;
+.footer-bottom-links a,
+.footer-bottom-links span {
+  color: #666e78;
 
   font-family: Arial, Helvetica, sans-serif;
 
   font-size: 9px;
-  font-weight: 800;
 
-  letter-spacing: 0.8px;
+  text-decoration: none;
+}
+
+
+.footer-bottom-links a:hover {
+  color: #ff3b00;
 }
 
 
@@ -1169,9 +1388,9 @@
 @media (max-width: 1250px) {
 
   .product-categories,
-  .brand-showcase,
-  .ls2-section {
+  .brand-showcase {
     padding-left: 25px;
+
     padding-right: 25px;
   }
 
@@ -1184,12 +1403,18 @@
   }
 
 
-  .ls2-product-grid {
-    grid-template-columns:
-      repeat(3, minmax(0, 1fr));
+  .footer-main {
+    padding-left: 25px;
 
-    max-width: 1000px;
+    padding-right: 25px;
+
+    grid-template-columns:
+      1.6fr
+      1fr
+      1fr
+      1fr;
   }
+
 }
 
 
@@ -1198,8 +1423,6 @@
 ========================================================= */
 
 @media (max-width: 768px) {
-
-  /* CATEGORY */
 
   .product-categories {
     padding: 45px 20px 50px;
@@ -1234,7 +1457,43 @@
   }
 
 
-  /* BRAND */
+  /* BRAND MARQUEE */
+
+  .brand-marquee-section {
+    padding: 30px 0 40px;
+  }
+
+
+  .brand-marquee-heading {
+    gap: 15px;
+
+    margin-bottom: 22px;
+  }
+
+
+  .brand-marquee-heading h2 {
+    font-size: 23px;
+  }
+
+
+  .brand-small-title {
+    font-size: 9px;
+  }
+
+
+  .marquee-line {
+    width: 55px;
+  }
+
+
+  .moving-brand-card {
+    width: 220px;
+
+    height: 105px;
+  }
+
+
+  /* BRAND SHOWCASE */
 
   .brand-showcase {
     padding: 20px 20px 50px;
@@ -1263,67 +1522,40 @@
   }
 
 
-  /* LS2 */
+  /* FOOTER */
 
-  .ls2-section {
-    padding: 55px 20px 60px;
-  }
+  .footer-main {
+    padding: 45px 25px 35px;
 
-
-  .ls2-heading {
-    gap: 15px;
-
-    margin-bottom: 35px;
-  }
-
-
-  .ls2-heading-line {
-    width: 55px;
-  }
-
-
-  .ls2-heading h2 {
-    font-size: 27px;
-  }
-
-
-  .ls2-heading p {
-    font-size: 12px;
-  }
-
-
-  .ls2-product-grid {
     grid-template-columns:
       repeat(2, minmax(0, 1fr));
 
-    gap: 15px;
+    gap: 35px 25px;
   }
 
 
-  /*
-     Still perfectly square on tablet.
-  */
-
-  .ls2-product-image {
-    aspect-ratio: 1 / 1;
-
-    height: auto;
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 
 
-  .ls2-product-details {
-    padding: 15px 14px 17px;
+  .footer-contact-strip {
+    width: calc(100% - 40px);
   }
 
 
-  .ls2-product-details h3 {
-    font-size: 14px;
+  .footer-bottom {
+    padding-left: 20px;
+
+    padding-right: 20px;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    text-align: center;
   }
 
-
-  .ls2-product-bottom strong {
-    font-size: 16px;
-  }
 }
 
 
@@ -1366,7 +1598,7 @@
 
   .product-category-container {
     grid-template-columns:
-      repeat(2, 1fr);
+      repeat(2, minmax(0, 1fr));
 
     gap: 10px;
   }
@@ -1381,6 +1613,7 @@
 
   .product-image {
     width: 110px;
+
     height: 95px;
   }
 
@@ -1400,7 +1633,80 @@
   }
 
 
-  /* BRAND */
+  /* BRAND MARQUEE */
+
+  .brand-marquee-section {
+    padding: 30px 0 35px;
+  }
+
+
+  .brand-marquee-heading {
+    gap: 8px;
+
+    margin-bottom: 18px;
+  }
+
+
+  .brand-small-title {
+    font-size: 7px;
+
+    letter-spacing: 2px;
+  }
+
+
+  .brand-marquee-heading h2 {
+    font-size: 18px;
+
+    letter-spacing: 0.7px;
+  }
+
+
+  .marquee-line {
+    width: 25px;
+
+    height: 1px;
+  }
+
+
+  .brand-marquee-track {
+    gap: 10px;
+
+    padding-left: 10px;
+
+    animation-duration: 28s;
+  }
+
+
+  .moving-brand-card {
+    width: 175px;
+
+    height: 90px;
+  }
+
+
+  .moving-brand-card img {
+    width: 78%;
+
+    height: 78%;
+  }
+
+
+  .moving-brand-overlay {
+    padding: 8px 10px;
+  }
+
+
+  .moving-brand-overlay span {
+    font-size: 9px;
+  }
+
+
+  .moving-brand-overlay b {
+    font-size: 7px;
+  }
+
+
+  /* BRAND SHOWCASE */
 
   .brand-showcase {
     padding: 15px 12px 40px;
@@ -1408,6 +1714,8 @@
 
 
   .brand-showcase-container {
+    grid-template-columns: 1fr;
+
     gap: 12px;
   }
 
@@ -1437,9 +1745,9 @@
 
 
   .brand-content p {
-    font-size: 12px;
-
     margin: 5px 0 12px;
+
+    font-size: 12px;
   }
 
 
@@ -1450,143 +1758,129 @@
   }
 
 
-  /* LS2 */
+  /* FOOTER */
 
-  .ls2-section {
-    padding: 45px 12px 50px;
-  }
+  .footer-main {
+    padding: 40px 18px 30px;
 
-
-  .ls2-heading {
-    gap: 8px;
-
-    margin-bottom: 28px;
-  }
-
-
-  .ls2-heading-line {
-    width: 25px;
-
-    height: 1px;
-  }
-
-
-  .ls2-small-title {
-    font-size: 8px;
-
-    letter-spacing: 1.8px;
-  }
-
-
-  .ls2-heading h2 {
-    font-size: 21px;
-
-    letter-spacing: 0.8px;
-  }
-
-
-  .ls2-heading p {
-    font-size: 10px;
-
-    line-height: 1.4;
-  }
-
-
-  .ls2-product-grid {
     grid-template-columns:
       repeat(2, minmax(0, 1fr));
+
+    gap: 32px 20px;
+  }
+
+
+  .footer-brand {
+    grid-column: 1 / -1;
+
+    align-items: center;
+
+    text-align: center;
+  }
+
+
+  .footer-logo {
+    font-size: 27px;
+  }
+
+
+  .footer-logo span {
+    font-size: 9px;
+
+    letter-spacing: 2.5px;
+  }
+
+
+  .footer-description {
+    max-width: 300px;
+
+    font-size: 10px;
+  }
+
+
+  .footer-tagline {
+    font-size: 8px;
+  }
+
+
+  .footer-socials {
+    margin-top: 18px;
+  }
+
+
+  .footer-column h3 {
+    font-size: 10px;
+
+    margin-bottom: 15px;
+  }
+
+
+  .footer-column a {
+    font-size: 9px;
+
+    margin-bottom: 9px;
+  }
+
+
+  .footer-store p {
+    font-size: 9px;
+  }
+
+
+  .footer-contact-strip {
+    width: calc(100% - 24px);
+
+    padding: 14px;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 13px;
+  }
+
+
+  .footer-contact-text {
+    justify-content: flex-start;
+  }
+
+
+  .footer-contact-text strong {
+    font-size: 9px;
+  }
+
+
+  .footer-contact-text small {
+    font-size: 8px;
+  }
+
+
+  .footer-whatsapp {
+    text-align: center;
+
+    width: 100%;
+
+    box-sizing: border-box;
+  }
+
+
+  .footer-bottom {
+    padding: 18px 12px;
 
     gap: 10px;
   }
 
 
-  /*
-     PERFECT SQUARE PHOTOS ON MOBILE TOO.
-  */
-
-  .ls2-product-image {
-    width: 100%;
-
-    aspect-ratio: 1 / 1;
-
-    height: auto;
-  }
-
-
-  .ls2-product-image img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-    padding: 0;
-  }
-
-
-  .ls2-product-details {
-    padding: 12px 10px 13px;
-  }
-
-
-  .ls2-brand {
-    font-size: 7px;
-
-    letter-spacing: 1px;
-
-    margin-bottom: 5px;
-  }
-
-
-  .ls2-product-details h3 {
-    min-height: 34px;
-
-    font-size: 11px;
-
-    line-height: 1.3;
-  }
-
-
-  .ls2-color {
-    margin: 5px 0 10px;
-
+  .footer-bottom p {
     font-size: 8px;
-
-    line-height: 1.3;
   }
 
 
-  .ls2-product-bottom {
-    padding-top: 9px;
-
-    gap: 5px;
+  .footer-bottom-links a,
+  .footer-bottom-links span {
+    font-size: 8px;
   }
 
-
-  .ls2-product-bottom strong {
-    font-size: 12px;
-  }
-
-
-  .ls2-view-button {
-    padding: 6px 7px;
-
-    font-size: 7px;
-  }
-
-
-  .sold-out-badge {
-    top: 8px;
-    right: 8px;
-
-    padding: 5px 6px;
-
-    font-size: 7px;
-  }
-
-
-  .ls2-image-overlay {
-    display: none;
-  }
 }
 
 
@@ -1603,49 +1897,69 @@
 
   .product-category {
     min-height: 180px;
+
+    padding-left: 6px;
+
+    padding-right: 6px;
   }
 
 
   .product-image {
     width: 100px;
+
     height: 88px;
   }
 
 
-  .ls2-product-grid {
-    gap: 8px;
+  .product-info h3 {
+    font-size: 12px;
   }
 
 
-  /*
-     Keep LS2 image perfectly square.
-  */
-
-  .ls2-product-image {
-    aspect-ratio: 1 / 1;
-
-    height: auto;
+  .product-info p {
+    font-size: 9px;
   }
 
 
-  .ls2-product-details {
-    padding: 10px 8px 11px;
+  .brand-marquee-heading h2 {
+    font-size: 16px;
   }
 
 
-  .ls2-product-details h3 {
-    font-size: 10px;
+  .moving-brand-card {
+    width: 155px;
+
+    height: 82px;
   }
 
 
-  .ls2-color {
-    font-size: 7px;
+  .brand-banner-overlay {
+    padding: 15px;
   }
 
 
-  .ls2-product-bottom strong {
+  .brand-content h2 {
+    font-size: 23px;
+  }
+
+
+  .brand-content p {
     font-size: 11px;
   }
+
+
+  .footer-main {
+    grid-template-columns:
+      1fr 1fr;
+
+    gap: 28px 15px;
+  }
+
+
+  .footer-store {
+    grid-column: 1 / -1;
+  }
+
 }
 
 
