@@ -21,9 +21,6 @@ import agv1 from "../../assets/agv1.png";
 
 // =========================================================
 // BRAND LOGOS
-//
-// Using import.meta.glob means you DO NOT need to worry
-// whether the files are .png, .jpg, .jpeg, etc.
 // =========================================================
 
 const brandFiles = import.meta.glob(
@@ -35,16 +32,13 @@ const brandFiles = import.meta.glob(
   }
 );
 
-
 // =========================================================
 // GET BRAND IMAGE
 // =========================================================
 
 const getBrandImage = (brandName) => {
-
   const entry = Object.entries(brandFiles).find(
     ([path]) => {
-
       const fileName = path
         .split("/")
         .pop()
@@ -54,20 +48,17 @@ const getBrandImage = (brandName) => {
         fileName.toLowerCase() ===
         brandName.toLowerCase()
       );
-
     }
   );
 
   return entry ? entry[1] : "";
 };
 
-
 // =========================================================
 // BRAND LOGOS
 // =========================================================
 
 const brandPhotos = [
-
   {
     name: "AGV",
     image: getBrandImage("agv"),
@@ -118,73 +109,237 @@ const brandPhotos = [
     image: getBrandImage("Rynox"),
   },
 
+  {
+    name: "VALETERRA",
+    image: getBrandImage("Valterra"),
+  },
 ];
 
+// =========================================================
+// CATEGORY DATA
+// =========================================================
+
+const categories = [
+  {
+    name: "HELMETS",
+    subtitle: "Full Face & More",
+    image: helmetImage,
+    link: "/Helmets",
+  },
+
+  {
+    name: "JACKETS",
+    subtitle: "Riding Jackets",
+    image: jacketImage,
+    link: "#jackets",
+  },
+
+  {
+    name: "PANTS",
+    subtitle: "Riding Pants",
+    image: pantsImage,
+    link: "/pants",
+  },
+
+  {
+    name: "GLOVES",
+    subtitle: "Riding Gloves",
+    image: glovesImage,
+    link: "#gloves",
+  },
+
+  {
+    name: "BOOTS",
+    subtitle: "Riding Boots",
+    image: bootsImage,
+    link: "#boots",
+  },
+
+  {
+    name: "ACCESSORIES",
+    subtitle: "Bags & Guards",
+    image: Acc,
+    link: "#accessories",
+  },
+];
+
+// =========================================================
+// FEATURED PRODUCTS
+// =========================================================
+
+const featuredProducts = [
+  {
+    badge: "BEST SELLER",
+    name: "AGV K6 S",
+    type: "Gloss Black",
+    image: helmetImage,
+    price: "₹29,500",
+    rating: "★★★★★",
+    reviews: "(24)",
+  },
+
+  {
+    badge: "",
+    name: "Dainese Air Frame 3",
+    type: "Riding Jacket",
+    image: jacketImage,
+    price: "₹32,900",
+    rating: "★★★★★",
+    reviews: "(18)",
+  },
+
+  {
+    badge: "",
+    name: "Rynox Storm EVO",
+    type: "Riding Gloves",
+    image: glovesImage,
+    price: "₹8,950",
+    rating: "★★★★★",
+    reviews: "(32)",
+  },
+
+  {
+    badge: "",
+    name: "Solace S30",
+    type: "Riding Boots",
+    image: bootsImage,
+    price: "₹13,500",
+    rating: "★★★★★",
+    reviews: "(16)",
+  },
+];
+
+// =========================================================
+// NEW ARRIVALS
+// =========================================================
+
+const newArrivals = [
+  {
+    badge: "NEW",
+    name: "LS2 Stream II",
+    type: "Helmet",
+    image: helmetImage,
+    price: "₹7,300",
+  },
+
+  {
+    badge: "NEW",
+    name: "Rynox Stealth Evo",
+    type: "Riding Jacket",
+    image: jacketImage,
+    price: "₹9,650",
+  },
+
+  {
+    badge: "",
+    name: "Dainese Drake 2",
+    type: "Riding Pants",
+    image: pantsImage,
+    price: "₹28,500",
+  },
+
+  {
+    badge: "NEW",
+    name: "Axor Apex",
+    type: "Full Face Helmet",
+    image: helmetImage,
+    price: "₹6,950",
+  },
+];
+
+// =========================================================
+// RIDERS' FAVOURITES
+// =========================================================
+
+const favouriteProducts = [
+  {
+    badge: "BEST SELLER",
+    name: "AGV Pista GP RR",
+    type: "Racing Helmet",
+    image: helmetImage,
+    price: "₹1,25,000",
+  },
+
+  {
+    badge: "BEST SELLER",
+    name: "Dainese Super Speed",
+    type: "Riding Jacket",
+    image: jacketImage,
+    price: "₹48,900",
+  },
+
+  {
+    badge: "BEST RATED",
+    name: "Rynox Air GT",
+    type: "Riding Jacket",
+    image: jacketImage,
+    price: "₹12,950",
+  },
+
+  {
+    badge: "BEST SELLER",
+    name: "LS2 Advant X",
+    type: "Modular Helmet",
+    image: helmetImage,
+    price: "₹41,000",
+  },
+];
+
+// =========================================================
+// GOOGLE REVIEWS
+// =========================================================
+
+const reviews = [
+  {
+    name: "Rahul M.",
+    location: "Kolkata",
+    rating: "★★★★★",
+    text:
+      "Great collection and genuine products. The helmet arrived perfectly packed and the staff was very helpful.",
+  },
+
+  {
+    name: "Arjun S.",
+    location: "Kolkata",
+    rating: "★★★★★",
+    text:
+      "Very helpful staff and authentic gear. Highly recommended for riders looking for premium riding equipment.",
+  },
+
+  {
+    name: "Priya K.",
+    location: "Kolkata",
+    rating: "★★★★★",
+    text:
+      "Amazing variety of helmets and jackets. Best riding store in Kolkata with great service.",
+  },
+];
+
+// =========================================================
+// GALLERY
+// =========================================================
+
+const galleryImages = [
+  helmetImage,
+  jacketImage,
+  pantsImage,
+  glovesImage,
+  bootsImage,
+  Acc,
+  dainese2,
+  agv1,
+];
 
 // =========================================================
 // PRODUCTS COMPONENT
 // =========================================================
 
 function Products() {
-
-  // =======================================================
-  // SHOP BY CATEGORY
-  // =======================================================
-
-  const categories = [
-
-    {
-      name: "HELMETS",
-      subtitle: "Full Face & More",
-      image: helmetImage,
-      link: "/Helmets",
-    },
-
-    {
-      name: "JACKETS",
-      subtitle: "Riding Jackets",
-      image: jacketImage,
-      link: "#jackets",
-    },
-
-    {
-      name: "PANTS",
-      subtitle: "Riding Pants",
-      image: pantsImage,
-      link: "/pants",
-    },
-
-    {
-      name: "GLOVES",
-      subtitle: "Riding Gloves",
-      image: glovesImage,
-      link: "#gloves",
-    },
-
-    {
-      name: "BOOTS",
-      subtitle: "Riding Boots",
-      image: bootsImage,
-      link: "#boots",
-    },
-
-    {
-      name: "ACCESSORIES",
-      subtitle: "Bags & Guards",
-      image: Acc,
-      link: "#accessories",
-    },
-
-  ];
-
-
   return (
-
     <section
       className="products-page"
       id="products"
     >
-
 
       {/* =====================================================
           SHOP BY CATEGORY
@@ -230,7 +385,6 @@ function Products() {
                   <img
                     src={category.image}
                     alt={category.name}
-                    loading="lazy"
                   />
 
                 </div>
@@ -247,7 +401,7 @@ function Products() {
                   </p>
 
                   <span className="shop-now">
-                    SHOP NOW →
+                    EXPLORE →
                   </span>
 
                 </div>
@@ -267,7 +421,6 @@ function Products() {
                   <img
                     src={category.image}
                     alt={category.name}
-                    loading="lazy"
                   />
 
                 </div>
@@ -284,7 +437,7 @@ function Products() {
                   </p>
 
                   <span className="shop-now">
-                    SHOP NOW →
+                    EXPLORE →
                   </span>
 
                 </div>
@@ -301,7 +454,125 @@ function Products() {
 
 
       {/* =====================================================
-          ANIMATED BRAND SHOWCASE
+          FEATURED RIDING GEAR
+      ===================================================== */}
+
+      <section className="featured-section">
+
+        <div className="section-heading-row">
+
+          <div className="section-heading-center">
+
+            <span className="section-kicker">
+              GEAR BUILT FOR THE ROAD
+            </span>
+
+            <h2>
+              FEATURED RIDING GEAR
+            </h2>
+
+            <p>
+              Protection without compromising style.
+            </p>
+
+          </div>
+
+
+          <Link
+            to="/products"
+            className="view-all-button"
+          >
+            VIEW ALL PRODUCTS →
+          </Link>
+
+        </div>
+
+
+        <div className="featured-products-grid">
+
+          {featuredProducts.map(
+            (product, index) => (
+
+              <div
+                className="featured-product-card"
+                key={index}
+              >
+
+                {product.badge && (
+                  <span className="product-badge">
+                    {product.badge}
+                  </span>
+                )}
+
+
+                <button
+                  className="wishlist-button"
+                  aria-label="Add to wishlist"
+                >
+                  ♡
+                </button>
+
+
+                <div className="featured-image">
+
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                  />
+
+                </div>
+
+
+                <div className="featured-product-info">
+
+                  <h3>
+                    {product.name}
+                  </h3>
+
+                  <p>
+                    {product.type}
+                  </p>
+
+
+                  <div className="rating-row">
+
+                    <span>
+                      {product.rating}
+                    </span>
+
+                    <small>
+                      {product.reviews}
+                    </small>
+
+                  </div>
+
+
+                  <div className="product-bottom-row">
+
+                    <strong>
+                      {product.price}
+                    </strong>
+
+                    <button>
+                      VIEW PRODUCT →
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            )
+          )}
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          SHOP BY BRAND
       ===================================================== */}
 
       <section className="brand-marquee-section">
@@ -310,19 +581,17 @@ function Products() {
 
           <span className="marquee-line"></span>
 
-
           <div>
 
             <span className="brand-small-title">
-              TRUSTED BRANDS
+              PREMIUM BRANDS
             </span>
 
             <h2>
-              SHOP YOUR FAVOURITE BRANDS
+              SHOP BY BRAND
             </h2>
 
           </div>
-
 
           <span className="marquee-line"></span>
 
@@ -333,17 +602,12 @@ function Products() {
 
           <div className="brand-marquee-track">
 
-
-            {/* =================================================
-                FIRST SET
-            ================================================= */}
-
-            {brandPhotos.map(
+            {[...brandPhotos, ...brandPhotos].map(
               (brand, index) => (
 
                 <div
                   className="moving-brand-card"
-                  key={`brand-first-${index}`}
+                  key={index}
                 >
 
                   {brand.image && (
@@ -351,63 +615,9 @@ function Products() {
                     <img
                       src={brand.image}
                       alt={brand.name}
-                      loading="lazy"
                     />
 
                   )}
-
-                  <div className="moving-brand-overlay">
-
-                    <span>
-                      {brand.name}
-                    </span>
-
-                    <b>
-                      EXPLORE →
-                    </b>
-
-                  </div>
-
-                </div>
-
-              )
-            )}
-
-
-            {/* =================================================
-                DUPLICATE SET
-                Creates the seamless infinite animation.
-            ================================================= */}
-
-            {brandPhotos.map(
-              (brand, index) => (
-
-                <div
-                  className="moving-brand-card"
-                  key={`brand-second-${index}`}
-                >
-
-                  {brand.image && (
-
-                    <img
-                      src={brand.image}
-                      alt={brand.name}
-                      loading="lazy"
-                    />
-
-                  )}
-
-                  <div className="moving-brand-overlay">
-
-                    <span>
-                      {brand.name}
-                    </span>
-
-                    <b>
-                      EXPLORE →
-                    </b>
-
-                  </div>
 
                 </div>
 
@@ -422,17 +632,12 @@ function Products() {
 
 
       {/* =====================================================
-          DAINESE + AGV BRAND SHOWCASE
+          DAINESE + AGV
       ===================================================== */}
 
       <section className="brand-showcase">
 
         <div className="brand-showcase-container">
-
-
-          {/* =================================================
-              DAINESE
-          ================================================= */}
 
           <a
             href="#dainese"
@@ -441,8 +646,7 @@ function Products() {
 
             <img
               src={dainese2}
-              alt="Dainese Products"
-              loading="lazy"
+              alt="Dainese"
             />
 
 
@@ -463,7 +667,7 @@ function Products() {
                 </p>
 
                 <span className="brand-button">
-                  EXPLORE MORE →
+                  EXPLORE COLLECTION →
                 </span>
 
               </div>
@@ -473,10 +677,6 @@ function Products() {
           </a>
 
 
-          {/* =================================================
-              AGV
-          ================================================= */}
-
           <Link
             to="/agv"
             className="brand-banner"
@@ -485,7 +685,6 @@ function Products() {
             <img
               src={agv1}
               alt="AGV Helmets"
-              loading="lazy"
             />
 
 
@@ -521,22 +720,753 @@ function Products() {
 
 
       {/* =====================================================
+          WHY RIDERS CHOOSE SNM
+      ===================================================== */}
+
+      <section className="why-snm-section">
+
+        <div className="products-heading">
+
+          <span className="heading-line"></span>
+
+          <div className="heading-content">
+
+            <h2>
+              WHY RIDERS CHOOSE SNM MOTOVERSE
+            </h2>
+
+            <p className="products-description">
+              Everything you need for a confident ride
+            </p>
+
+          </div>
+
+          <span className="heading-line"></span>
+
+        </div>
+
+
+        <div className="why-snm-grid">
+
+          <div className="why-card">
+
+            <div className="why-icon">
+              ✓
+            </div>
+
+            <div>
+
+              <h3>
+                AUTHENTIC PRODUCTS
+              </h3>
+
+              <p>
+                100% genuine riding gear
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div className="why-card">
+
+            <div className="why-icon">
+              ◇
+            </div>
+
+            <div>
+
+              <h3>
+                TRUSTED BRANDS
+              </h3>
+
+              <p>
+                Premium riding brands
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div className="why-card">
+
+            <div className="why-icon">
+              🚚
+            </div>
+
+            <div>
+
+              <h3>
+                FAST DELIVERY
+              </h3>
+
+              <p>
+                Get your gear quickly
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div className="why-card">
+
+            <div className="why-icon">
+              ♟
+            </div>
+
+            <div>
+
+              <h3>
+                EXPERT ADVICE
+              </h3>
+
+              <p>
+                Guidance from fellow riders
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          NEW ARRIVALS
+      ===================================================== */}
+
+      <section className="product-list-section">
+
+        <div className="product-list-heading">
+
+          <div>
+
+            <span className="list-kicker">
+              JUST LANDED
+            </span>
+
+            <h2>
+              NEW ARRIVALS
+            </h2>
+
+          </div>
+
+
+          <Link
+            to="/products"
+            className="small-view-all"
+          >
+            VIEW ALL →
+          </Link>
+
+        </div>
+
+
+        <div className="small-products-grid">
+
+          {newArrivals.map(
+            (product, index) => (
+
+              <div
+                className="small-product-card"
+                key={index}
+              >
+
+                {product.badge && (
+
+                  <span className="small-product-badge">
+                    {product.badge}
+                  </span>
+
+                )}
+
+
+                <button
+                  className="small-heart"
+                  aria-label="Add to wishlist"
+                >
+                  ♡
+                </button>
+
+
+                <div className="small-product-image">
+
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                  />
+
+                </div>
+
+
+                <div className="small-product-info">
+
+                  <h3>
+                    {product.name}
+                  </h3>
+
+                  <p>
+                    {product.type}
+                  </p>
+
+                  <strong>
+                    {product.price}
+                  </strong>
+
+                  <button className="small-view-product">
+                    VIEW PRODUCT →
+                  </button>
+
+                </div>
+
+              </div>
+
+            )
+          )}
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          RIDERS' FAVOURITES
+      ===================================================== */}
+
+      <section className="product-list-section favourites-section">
+
+        <div className="product-list-heading">
+
+          <div>
+
+            <span className="list-kicker">
+              MOST LOVED BY RIDERS
+            </span>
+
+            <h2>
+              RIDERS' FAVOURITES
+            </h2>
+
+          </div>
+
+
+          <Link
+            to="/products"
+            className="small-view-all"
+          >
+            VIEW ALL →
+          </Link>
+
+        </div>
+
+
+        <div className="small-products-grid">
+
+          {favouriteProducts.map(
+            (product, index) => (
+
+              <div
+                className="small-product-card"
+                key={index}
+              >
+
+                <span className="small-product-badge">
+                  {product.badge}
+                </span>
+
+
+                <button
+                  className="small-heart"
+                  aria-label="Add to wishlist"
+                >
+                  ♡
+                </button>
+
+
+                <div className="small-product-image">
+
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                  />
+
+                </div>
+
+
+                <div className="small-product-info">
+
+                  <h3>
+                    {product.name}
+                  </h3>
+
+                  <p>
+                    {product.type}
+                  </p>
+
+                  <strong>
+                    {product.price}
+                  </strong>
+
+                  <button className="small-view-product">
+                    VIEW PRODUCT →
+                  </button>
+
+                </div>
+
+              </div>
+
+            )
+          )}
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          ROAD IS WAITING CTA
+      ===================================================== */}
+
+      <section className="road-cta">
+
+        <div className="road-cta-overlay">
+
+          <span>
+            GEAR UP. START THE ENGINE.
+          </span>
+
+          <h2>
+            THE ROAD IS WAITING.
+          </h2>
+
+          <p>
+            Make every ride count.
+          </p>
+
+          <a
+            href="#riding-gear"
+            className="road-button"
+          >
+            SHOP RIDING GEAR →
+          </a>
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          GOOGLE REVIEWS
+      ===================================================== */}
+
+      <section className="reviews-section">
+
+        <div className="products-heading">
+
+          <span className="heading-line"></span>
+
+          <div className="heading-content">
+
+            <span className="google-kicker">
+              GOOGLE REVIEWS
+            </span>
+
+            <h2>
+              WHAT RIDERS SAY
+            </h2>
+
+            <p className="products-description">
+              Real experiences from the SNM riding community
+            </p>
+
+          </div>
+
+          <span className="heading-line"></span>
+
+        </div>
+
+
+        <div className="google-rating">
+
+          <strong>
+            5.0
+          </strong>
+
+          <span>
+            ★★★★★
+          </span>
+
+          <small>
+            Based on Google Reviews
+          </small>
+
+        </div>
+
+
+        <div className="reviews-grid">
+
+          {reviews.map(
+            (review, index) => (
+
+              <div
+                className="review-card"
+                key={index}
+              >
+
+                <div className="review-top">
+
+                  <div className="review-avatar">
+                    {review.name.charAt(0)}
+                  </div>
+
+                  <div>
+
+                    <h3>
+                      {review.name}
+                    </h3>
+
+                    <small>
+                      {review.location}
+                    </small>
+
+                  </div>
+
+                  <span className="google-symbol">
+                    G
+                  </span>
+
+                </div>
+
+
+                <div className="review-stars">
+                  {review.rating}
+                </div>
+
+
+                <p>
+                  "{review.text}"
+                </p>
+
+
+                <span className="review-date">
+                  Verified Google Review
+                </span>
+
+              </div>
+
+            )
+          )}
+
+        </div>
+
+
+        <div className="review-button-container">
+
+          <a
+            href="https://www.google.com/search?sca_esv=42c786bd57fb3a9a&hl=en-IN&q=SNM+motoverse+Reviews"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="google-review-button"
+          >
+            READ MORE REVIEWS →
+          </a>
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          RIDE WITH SNM PHOTO GALLERY
+      ===================================================== */}
+
+      <section className="ride-gallery-section">
+
+        <div className="gallery-heading">
+
+          <div>
+
+            <span>
+              FOLLOW THE RIDE
+            </span>
+
+            <h2>
+              RIDE WITH SNM
+            </h2>
+
+          </div>
+
+
+          <a
+            href="#instagram"
+            className="instagram-button"
+          >
+            FOLLOW US ON INSTAGRAM →
+          </a>
+
+        </div>
+
+
+        <div className="ride-gallery">
+
+          {galleryImages.map(
+            (image, index) => (
+
+              <div
+                className="gallery-photo"
+                key={index}
+              >
+
+                <img
+                  src={image}
+                  alt={`SNM Motoverse rider ${index + 1}`}
+                />
+
+                <div className="gallery-photo-overlay">
+                  VIEW →
+                </div>
+
+              </div>
+
+            )
+          )}
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          VISIT STORE + GOOGLE MAP
+      ===================================================== */}
+
+      <section className="visit-store-section">
+
+        {/* ===================================================
+            STORE INFORMATION
+        =================================================== */}
+
+        <div className="visit-store-content">
+
+          <span className="visit-store-kicker">
+            VISIT SNM MOTOVERSE
+          </span>
+
+          <h2>
+            FIND US IN KOLKATA
+          </h2>
+
+          <p className="visit-store-description">
+            Visit our store and explore premium motorcycle
+            gear, helmets, jackets, pants, gloves and
+            accessories in person.
+          </p>
+
+
+          {/* STORE ADDRESS */}
+
+          <div className="store-detail">
+
+            <div className="store-detail-icon">
+              📍
+            </div>
+
+            <div>
+
+              <strong>
+                STORE ADDRESS
+              </strong>
+
+              <p>
+                162/170, Lake Gardens
+                <br />
+                Kolkata, West Bengal
+              </p>
+
+            </div>
+
+          </div>
+
+
+          {/* PHONE */}
+
+          <div className="store-detail">
+
+            <div className="store-detail-icon">
+              ☎
+            </div>
+
+            <div>
+
+              <strong>
+                CONTACT US
+              </strong>
+
+              <p>
+                +91 70039 82332
+              </p>
+
+            </div>
+
+          </div>
+
+
+          {/* STORE BUTTONS */}
+
+          <div className="store-buttons">
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=SNM%20motoverse"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="store-button"
+            >
+              📍 GET DIRECTIONS →
+            </a>
+
+
+            <a
+              href="tel:+917003982332"
+              className="store-button secondary"
+            >
+              ☎ CALL US
+            </a>
+
+          </div>
+
+        </div>
+
+
+        {/* ===================================================
+            GOOGLE MAP
+        =================================================== */}
+
+        <div className="store-map-wrapper">
+
+          <div className="store-map-header">
+
+            <div>
+
+              <span>
+                SNM MOTOVERSE
+              </span>
+
+              <h3>
+                OUR LOCATION
+              </h3>
+
+            </div>
+
+            <div className="map-location-dot">
+              ●
+            </div>
+
+          </div>
+
+
+          <div className="store-map">
+
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3686.02288920527!2d88.3543244750756!3d22.503324379541148!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02714aaa2e8a81%3A0x2c550a7adc57bdff!2sSNM%20motoverse!5e0!3m2!1sen!2sin!4v1790791865046!5m2!1sen!2sin"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              title="SNM Motoverse Location"
+            />
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          WHATSAPP STRIP
+      ===================================================== */}
+
+      <section className="whatsapp-strip">
+
+        <div className="whatsapp-message">
+
+          <div className="whatsapp-icon">
+            W
+          </div>
+
+          <div>
+
+            <strong>
+              DON'T MISS THE NEXT RIDE
+            </strong>
+
+            <p>
+              Get updates on new arrivals, launches and offers.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div className="newsletter-box">
+
+          <input
+            type="email"
+            placeholder="Enter your email"
+          />
+
+          <button>
+            JOIN →
+          </button>
+
+        </div>
+
+
+        <div className="whatsapp-action">
+
+          <div>
+
+            <strong>
+              GET RIDING GEAR UPDATES ON WHATSAPP
+            </strong>
+
+            <small>
+              Chat with SNM Motoverse
+            </small>
+
+          </div>
+
+          <a
+            href="https://wa.me/917003982332"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whatsapp-button"
+          >
+            CHAT WITH US →
+          </a>
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
           FOOTER
       ===================================================== */}
 
       <footer className="products-footer">
 
-
-        {/* ===================================================
-            FOOTER MAIN
-        =================================================== */}
-
         <div className="footer-main">
 
-
-          {/* =================================================
-              BRAND
-          ================================================= */}
+          {/* BRAND */}
 
           <div className="footer-brand">
 
@@ -557,34 +1487,23 @@ function Products() {
 
 
             <p className="footer-description">
-
               Premium motorcycle gear for riders
               who demand protection, performance
               and style.
-
             </p>
 
 
             <div className="footer-socials">
 
-              <a
-                href="#instagram"
-                aria-label="Instagram"
-              >
+              <a href="#instagram">
                 ◎
               </a>
 
-              <a
-                href="#facebook"
-                aria-label="Facebook"
-              >
+              <a href="#facebook">
                 f
               </a>
 
-              <a
-                href="#youtube"
-                aria-label="YouTube"
-              >
+              <a href="#youtube">
                 ▶
               </a>
 
@@ -593,9 +1512,7 @@ function Products() {
           </div>
 
 
-          {/* =================================================
-              SHOP
-          ================================================= */}
+          {/* SHOP */}
 
           <div className="footer-column">
 
@@ -630,9 +1547,7 @@ function Products() {
           </div>
 
 
-          {/* =================================================
-              BRANDS
-          ================================================= */}
+          {/* BRANDS */}
 
           <div className="footer-column">
 
@@ -667,9 +1582,7 @@ function Products() {
           </div>
 
 
-          {/* =================================================
-              HELP
-          ================================================= */}
+          {/* HELP */}
 
           <div className="footer-column">
 
@@ -681,7 +1594,6 @@ function Products() {
               Contact Us
             </a>
 
-
             <a href="#faq">
               FAQs
             </a>
@@ -689,9 +1601,7 @@ function Products() {
           </div>
 
 
-          {/* =================================================
-              STORE
-          ================================================= */}
+          {/* STORE */}
 
           <div className="footer-column footer-store">
 
@@ -740,48 +1650,7 @@ function Products() {
         </div>
 
 
-        {/* =====================================================
-            CONTACT STRIP
-        ===================================================== */}
-
-        <div className="footer-contact-strip">
-
-
-          <div className="footer-contact-text">
-
-            <span className="footer-contact-icon">
-              ●
-            </span>
-
-
-            <div>
-
-              <strong>
-                GET RIDING GEAR UPDATES
-              </strong>
-
-              <small>
-                New arrivals, offers & launches
-              </small>
-
-            </div>
-
-          </div>
-
-
-          <a
-            href="https://wa.me/917003982332"
-            className="footer-whatsapp"
-          >
-            CHAT WITH US →
-          </a>
-
-        </div>
-
-
-        {/* =====================================================
-            FOOTER BOTTOM
-        ===================================================== */}
+        {/* FOOTER BOTTOM */}
 
         <div className="footer-bottom">
 
@@ -811,7 +1680,6 @@ function Products() {
       </footer>
 
     </section>
-
   );
 }
 
