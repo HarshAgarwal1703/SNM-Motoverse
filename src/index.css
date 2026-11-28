@@ -95,7 +95,7 @@ img {
 }
 /* Global custom cursor */
 * {
-  cursor: url("/cursor.svg") 4 4, auto;
+  cursor: auto;
 }
 
 /* Keep pointer for clickable elements */
