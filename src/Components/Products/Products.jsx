@@ -16,7 +16,7 @@ import Acc from "../../assets/Accessories.png";
 // BRAND BANNER IMAGES
 // =========================================================
 
-import dainese2 from "../../assets/dainese2.png";
+import dainese2 from "../../assets/Dainese2.png";
 import agv1 from "../../assets/agv1.png";
 
 // =========================================================
