@@ -152,7 +152,7 @@ const categories = [
     name: "BOOTS",
     subtitle: "Riding Boots",
     image: bootsImage,
-    link: "#boots",
+    link: "/boots",
   },
 
   {

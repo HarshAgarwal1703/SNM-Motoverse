@@ -531,7 +531,7 @@ function Navbar() {
 
               <a href="/#gloves" onClick={(e) => goToHomeSection("gloves", e)}>Riding Gloves</a>
 
-              <a href="/#boots" onClick={(e) => goToHomeSection("boots", e)}>Riding Boots</a>
+              <a href="/boots" onClick={(e) => goToHomeSection("boots", e)}>Riding Boots</a>
 
               <a href="/#suits" onClick={(e) => goToHomeSection("suits", e)}>Riding Suits</a>
 

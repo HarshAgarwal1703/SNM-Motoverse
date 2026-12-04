@@ -58,6 +58,21 @@ import SolaceIonAir from "./Components/Riding-Gear/Pants/SolaceIonAir";
 import SolaceS30Pant from "./Components/Riding-Gear/Pants/SolaceS30Pant";
 
 // =========================================================
+// BOOTS
+// =========================================================
+import Boots from "./Components/Riding-Gear/Boots/Boots";
+
+import BBGAnkle from "./Components/Riding-Gear/Boots/BBGAnkle";
+import BBGCalf from "./Components/Riding-Gear/Boots/BBGCalf";
+import DSGGP1 from "./Components/Riding-Gear/Boots/DSG-GP1";
+import DSGGPX from "./Components/Riding-Gear/Boots/DSG-GPX";
+import HanlehUrbano from "./Components/Riding-Gear/Boots/HanlehUrbano";
+import RaidaDiscoverEvo from "./Components/Riding-Gear/Boots/RaidaDiscoverEvo";
+import RaidaTrailCraft from "./Components/Riding-Gear/Boots/RaidaTrailCraft";
+import TigerX1Pro from "./Components/Riding-Gear/Boots/TigerX1Pro";
+import TigerX2Pro from "./Components/Riding-Gear/Boots/TigerX2Pro";
+
+// =========================================================
 // CURSOR
 // =========================================================
 import cursor from "./assets/cursor.png";
@@ -101,6 +116,19 @@ function App() {
               <Header />
               <Navbar />
               <Helmets />
+            </>
+          }
+        />
+
+        {/* ================= BOOTS COLLECTION ================= */}
+
+        <Route
+          path="/boots"
+          element={
+            <>
+              <Header />
+              <Navbar />
+              <Boots />
             </>
           }
         />
@@ -153,6 +181,18 @@ function App() {
         <Route path="/ls2/storm-ii-green" element={<><Header /><Navbar /><LS2SG /></>} />
         <Route path="/ls2/godzilla-evo" element={<><Header /><Navbar /><LS2Godzilla /></>} />
         <Route path="/ls2/advant-x" element={<><Header /><Navbar /><LS2Advant /></>} />
+
+        {/* ================= BOOT PRODUCTS ================= */}
+
+        <Route path="/boots/bbg-ankle" element={<><Header /><Navbar /><BBGAnkle /></>} />
+        <Route path="/boots/bbg-calf" element={<><Header /><Navbar /><BBGCalf /></>} />
+        <Route path="/boots/raida-discover-evo" element={<><Header /><Navbar /><RaidaDiscoverEvo /></>} />
+        <Route path="/boots/raida-trailcraft" element={<><Header /><Navbar /><RaidaTrailCraft /></>} />
+        <Route path="/boots/dsg-gp1" element={<><Header /><Navbar /><DSGGP1 /></>} />
+        <Route path="/boots/dsg-gpx" element={<><Header /><Navbar /><DSGGPX /></>} />
+        <Route path="/boots/tiger-x1-pro" element={<><Header /><Navbar /><TigerX1Pro /></>} />
+        <Route path="/boots/tiger-x2-pro" element={<><Header /><Navbar /><TigerX2Pro /></>} />
+        <Route path="/boots/hanleh-urbano" element={<><Header /><Navbar /><HanlehUrbano /></>} />
 
         {/* ================= PANT PRODUCTS ================= */}
 

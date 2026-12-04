@@ -1,0 +1,256 @@
+/* =========================================================
+   BOOTS FRONT PAGE
+========================================================= */
+
+.boots-page{
+  width:100%;
+  min-height:100vh;
+  background:#070b11;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+/* ---------- Hero ---------- */
+
+.boots-hero{
+  position:relative;
+  padding:110px 20px 80px;
+  text-align:center;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,90,31,.14), transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(255,90,31,.08), transparent 35%),
+    linear-gradient(180deg,#111722 0%, #090d14 100%);
+}
+
+.boots-tag{
+  display:inline-block;
+  padding:8px 18px;
+  border:1px solid rgba(255,90,31,.45);
+  border-radius:30px;
+  color:#ff5a1f;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:24px;
+}
+
+.boots-hero h1{
+  font-size:clamp(38px,7vw,72px);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:2px;
+  margin-bottom:22px;
+}
+
+.boots-line{
+  width:110px;
+  height:4px;
+  margin:0 auto 24px;
+  border-radius:20px;
+  background:linear-gradient(90deg,#ff5a1f,#ff8b50);
+}
+
+.boots-hero p{
+  max-width:760px;
+  margin:auto;
+  color:#c2ccd7;
+  font-size:17px;
+  line-height:1.8;
+}
+
+/* Brand jump links */
+
+.boots-jump{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:36px;
+}
+
+.boots-jump a{
+  padding:9px 18px;
+  border:1px solid #2a3948;
+  border-radius:30px;
+  color:#d3dbe4;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-decoration:none;
+  transition:.25s;
+}
+
+.boots-jump a:hover{
+  border-color:#ff5a1f;
+  color:#ff5a1f;
+}
+
+/* ---------- Brand sections ---------- */
+
+.boots-section{
+  padding:80px 5% 40px;
+  scroll-margin-top:20px;
+}
+
+.boots-section + .boots-section{
+  border-top:1px solid #141e29;
+}
+
+.boots-heading{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.boots-heading span{
+  color:#ff5a1f;
+  letter-spacing:4px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.boots-heading h2{
+  font-size:56px;
+  margin:12px 0;
+  font-weight:900;
+}
+
+.boots-heading p{
+  color:#c3ccd6;
+  font-size:20px;
+}
+
+/* ---------- Cards ---------- */
+
+.boots-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:28px;
+}
+
+/* Keep 1–2 product brands from stretching across the full row */
+.boots-grid:has(> :nth-child(2):last-child){
+  grid-template-columns:repeat(auto-fit,minmax(290px,420px));
+  justify-content:center;
+}
+
+.boots-grid:has(> :only-child){
+  grid-template-columns:minmax(290px,420px);
+  justify-content:center;
+}
+
+.boots-card{
+  background:#0b1118;
+  border:1px solid #1f2d3c;
+  border-radius:14px;
+  overflow:hidden;
+  transition:.35s;
+}
+
+.boots-card:hover{
+  transform:translateY(-8px);
+  border-color:#ff5a1f;
+}
+
+.boots-img{
+  position:relative;
+  aspect-ratio:1/1;
+  overflow:hidden;
+}
+
+.boots-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+
+.boots-card:hover img{
+  transform:scale(1.08);
+}
+
+.boots-card.sold .boots-img img{
+  filter:grayscale(.8) brightness(.6);
+}
+
+.boots-sold-badge{
+  position:absolute;
+  top:16px;
+  right:16px;
+  background:#d81b1b;
+  padding:8px 12px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.boots-content{
+  padding:22px;
+}
+
+.boots-content > span{
+  color:#ff5a1f;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.boots-content h3{
+  margin:10px 0 6px;
+  font-size:22px;
+}
+
+.boots-content p{
+  color:#aab5c0;
+  margin-bottom:18px;
+  font-size:14px;
+}
+
+.boots-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.boots-bottom strong{
+  font-size:22px;
+}
+
+.boots-view{
+  color:#ff5a1f;
+  text-decoration:none;
+  font-weight:800;
+}
+
+.boots-view.off{
+  color:#7b8794;
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:768px){
+  .boots-hero{
+    padding:80px 16px 55px;
+  }
+
+  .boots-tag{
+    font-size:10px;
+    letter-spacing:2px;
+  }
+
+  .boots-hero p{
+    font-size:15px;
+  }
+
+  .boots-section{
+    padding:60px 5% 30px;
+  }
+
+  .boots-heading h2{
+    font-size:34px;
+  }
+
+  .boots-heading p{
+    font-size:16px;
+  }
+}
