@@ -1,5 +1,6 @@
 import "./Products.css";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 // =========================================================
 // PRODUCT CATEGORY IMAGES
@@ -335,6 +336,48 @@ const galleryImages = [
 // =========================================================
 
 function Products() {
+  const [subscriberEmail, setSubscriberEmail] = useState("");
+  const [newsletterStatus, setNewsletterStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleNewsletterSubmit = async (event) => {
+    event.preventDefault();
+
+    const cleanEmail = subscriberEmail.trim();
+
+    if (!cleanEmail) {
+      setNewsletterStatus("Please enter your email address.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setNewsletterStatus("");
+
+    try {
+      const formData = new URLSearchParams();
+      formData.append("email", cleanEmail);
+
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbxa309ntjJOW35CNsfSd2lTBve6l1v-df954xGoYmF0EyfV1GGcoYhiIDi-_XN3EtW6/exec",
+        {
+          method: "POST",
+          mode: "no-cors",
+          body: formData,
+        }
+      );
+
+      // With no-cors, the browser cannot read Google's response.
+      // This confirms the request was sent, not that the row was verified.
+      setNewsletterStatus("Thanks for joining SNM MotoVerse!");
+      setSubscriberEmail("");
+    } catch (error) {
+      console.error("Newsletter signup error:", error);
+      setNewsletterStatus("Unable to submit right now. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <section
       className="products-page"
@@ -1416,18 +1459,36 @@ function Products() {
         </div>
 
 
-        <div className="newsletter-box">
+        <form className="newsletter-box" onSubmit={handleNewsletterSubmit}>
 
           <input
             type="email"
             placeholder="Enter your email"
+            aria-label="Enter your email"
+            value={subscriberEmail}
+            onChange={(event) => {
+              setSubscriberEmail(event.target.value);
+              setNewsletterStatus("");
+            }}
+            required
           />
 
-          <button>
-            JOIN →
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "JOINING..." : "JOIN →"}
           </button>
 
-        </div>
+          {newsletterStatus && (
+            <p
+              className="newsletter-status"
+              role="status"
+              aria-live="polite"
+              style={{ width: "100%", margin: "8px 0 0" }}
+            >
+              {newsletterStatus}
+            </p>
+          )}
+
+        </form>
 
 
         <div className="whatsapp-action">

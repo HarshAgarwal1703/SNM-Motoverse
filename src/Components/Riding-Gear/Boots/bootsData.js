@@ -207,7 +207,7 @@ export const products = {
         available: ["8", "9", "10", "11"],
       },
       // No Black / Red photos yet – it will show the gallery above until you add some
-      { name: "BLACK / RED", images: [], available: ["9", "10"] },
+      { name: "BLACK / RED", images: [], available: ["9", "10","11"] },
     ],
     about:
       "A short riding boot with a sporty look, made for daily rides and weekend fun in two colourways.",
