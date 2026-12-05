@@ -134,7 +134,8 @@
 
 .snm-nav-links > li > a,
 
-.snm-dropdown-trigger > a {
+.snm-dropdown-trigger > a,
+.snm-dropdown-trigger > .snm-nav-menu-button {
 
   color: #eeeeee;
 
@@ -158,7 +159,8 @@
 
 .snm-nav-links > li > a:hover,
 
-.snm-dropdown-trigger > a:hover {
+.snm-dropdown-trigger > a,
+.snm-dropdown-trigger > .snm-nav-menu-button:hover {
 
   color: #ff3b00;
 
@@ -274,7 +276,7 @@
 
   display: grid;
 
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 
   gap: 38px;
 
@@ -828,7 +830,8 @@
 
   .snm-nav-links > li > a,
 
-  .snm-dropdown-trigger > a {
+  .snm-dropdown-trigger > a,
+.snm-dropdown-trigger > .snm-nav-menu-button {
 
     font-size: 10px;
 
@@ -940,7 +943,8 @@
 
   .snm-nav-links > li > a,
 
-  .snm-dropdown-trigger > a {
+  .snm-dropdown-trigger > a,
+.snm-dropdown-trigger > .snm-nav-menu-button {
 
     font-size: 10px;
 
@@ -1048,7 +1052,8 @@
 
   .snm-nav-links > li > a,
 
-  .snm-dropdown-trigger > a {
+  .snm-dropdown-trigger > a,
+.snm-dropdown-trigger > .snm-nav-menu-button {
 
     font-size: 9px;
 
@@ -1226,7 +1231,8 @@
 
   .snm-nav-links > li > a,
 
-  .snm-dropdown-trigger > a {
+  .snm-dropdown-trigger > a,
+.snm-dropdown-trigger > .snm-nav-menu-button {
 
     font-size: 8.5px;
 
@@ -1312,7 +1318,8 @@
 
   .snm-nav-links > li > a,
 
-  .snm-dropdown-trigger > a {
+  .snm-dropdown-trigger > a,
+.snm-dropdown-trigger > .snm-nav-menu-button {
 
     font-size: 8px;
 
@@ -1414,4 +1421,113 @@ html {
   outline: 2px solid #ff3b00;
   outline-offset: 4px;
   transition: outline-color 0.3s ease;
+}
+
+
+/* =========================================================
+   DROPDOWN TRIGGER BUTTON (RIDING GEAR)
+   ========================================================= */
+
+.snm-dropdown-trigger > .snm-nav-menu-button {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #eeeeee;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.snm-dropdown-trigger > .snm-nav-menu-button:hover,
+.snm-dropdown-trigger > .snm-nav-menu-button:focus-visible {
+  color: #ff3b00;
+}
+
+.snm-dropdown-trigger > .snm-nav-menu-button:focus-visible,
+.snm-arrow-button:focus-visible {
+  outline: 2px solid #ff3b00;
+  outline-offset: 4px;
+}
+
+.snm-arrow-button {
+  flex-shrink: 0;
+}
+
+/* Search result image and text layout */
+.snm-result-image {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: #080a0b;
+}
+
+.snm-result-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.snm-result-name {
+  overflow: hidden;
+  color: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.snm-result-meta {
+  overflow: hidden;
+  color: #999999;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Responsive typography for the button-based dropdown trigger */
+@media (max-width: 1200px) and (min-width: 1001px) {
+  .snm-dropdown-trigger > .snm-nav-menu-button {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 1000px) and (min-width: 769px) {
+  .snm-dropdown-trigger > .snm-nav-menu-button {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .snm-dropdown-trigger > .snm-nav-menu-button {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .snm-dropdown-trigger > .snm-nav-menu-button {
+    font-size: 8.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .snm-dropdown-trigger > .snm-nav-menu-button {
+    font-size: 8px;
+  }
 }
