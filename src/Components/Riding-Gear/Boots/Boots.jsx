@@ -52,6 +52,14 @@ export default function Boots() {
                     <h3>{p.name}</h3>
                     <p>{p.colors.map((c) => c.name).join("  |  ")}</p>
 
+                    {p.badges && (
+                      <div className="boots-chips">
+                        {p.badges.slice(0, 2).map((t) => (
+                          <i key={t}>{t}</i>
+                        ))}
+                      </div>
+                    )}
+
                     <div className="boots-bottom">
                       <strong>{p.price}</strong>
                       {sold ? (

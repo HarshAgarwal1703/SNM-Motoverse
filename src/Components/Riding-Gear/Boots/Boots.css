@@ -254,3 +254,23 @@
     font-size:16px;
   }
 }
+
+/* ---------- Spec chips on cards ---------- */
+
+.boots-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:-6px 0 18px;
+}
+
+.boots-chips i{
+  padding:5px 9px;
+  border:1px solid #243445;
+  border-radius:20px;
+  color:#9fb0c1;
+  font-size:9px;
+  font-style:normal;
+  font-weight:800;
+  letter-spacing:.8px;
+}

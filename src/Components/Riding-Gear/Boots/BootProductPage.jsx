@@ -124,6 +124,7 @@ export default function BootProductPage({ product }) {
             <span className="boot-brand">{product.brand} BOOTS</span>
             <h1>{product.name}</h1>
             <h3>{color.name}</h3>
+            {product.tagline && <p className="boot-tagline">{product.tagline}</p>}
 
             <div className="boot-price">
               {product.price}
@@ -131,6 +132,15 @@ export default function BootProductPage({ product }) {
             </div>
 
             <div className="boot-divider"></div>
+
+            {/* Badges */}
+            {product.badges?.length > 0 && (
+              <div className="boot-badges">
+                {product.badges.map((b) => (
+                  <span key={b}>{b}</span>
+                ))}
+              </div>
+            )}
 
             {/* Specs */}
             <div className="boot-spec-grid">
@@ -211,7 +221,7 @@ export default function BootProductPage({ product }) {
             </div>
 
             <div className="boot-note">
-              <b>Note:</b> Verify your foot size before ordering.
+              <b>Note:</b> {product.note || "Verify your foot size before ordering."}
             </div>
 
             {/* Contact */}
@@ -237,6 +247,105 @@ export default function BootProductPage({ product }) {
             </Link>
           </div>
         </div>
+
+        {/* ================= FULL DETAILS ================= */}
+        <section className="boot-extra">
+          {product.protection && (
+            <div className="boot-protect">
+              <div className="boot-protect-main">
+                <span>CERTIFIED PROTECTION</span>
+                <h2>{product.protection.standard}</h2>
+                <strong>{product.protection.rating}</strong>
+                {product.protection.note && <p>{product.protection.note}</p>}
+              </div>
+
+              {product.protection.levels && (
+                <div className="boot-levels">
+                  {product.protection.levels.map((l) => (
+                    <div key={l.label}>
+                      <b>{l.level}</b>
+                      <small>{l.label}</small>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {product.sections?.length > 0 && (
+            <>
+              <div className="boot-extra-head">
+                <span>FULL SPECIFICATIONS</span>
+                <h2>Built in detail</h2>
+              </div>
+
+              <div className="boot-detail-grid">
+                {product.sections.map((sec) => (
+                  <div className="boot-detail" key={sec.title}>
+                    <h3>{sec.title}</h3>
+                    <ul>
+                      {sec.items.map((it) => (
+                        <li key={it}>{it}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+
+          {product.bestFor?.length > 0 && (
+            <div className="boot-bestfor">
+              <span>BEST FOR</span>
+              <div>
+                {product.bestFor.map((b) => (
+                  <em key={b}>{b}</em>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {(product.sizeChart?.length > 0 || product.care?.length > 0) && (
+            <div className="boot-accordions">
+              {product.sizeChart?.map((chart) => (
+                <details key={chart.title}>
+                  <summary>{chart.title}</summary>
+                  <div className="boot-table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          {chart.cols.map((c) => (
+                            <th key={c}>{c}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {chart.rows.map((r) => (
+                          <tr key={r.join("-")}>
+                            {r.map((cell, i) => (
+                              <td key={i}>{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              ))}
+
+              {product.care?.map((c) => (
+                <details key={c.title}>
+                  <summary>{c.title}</summary>
+                  <ul>
+                    {c.items.map((it) => (
+                      <li key={it}>{it}</li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
     </section>
   );
