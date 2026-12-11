@@ -3,6 +3,50 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 import logo from "../../assets/snm-logo.png";
+import { products as bootProducts } from "../Riding-Gear/Boots/bootsData";
+
+
+// Searchable catalogue for products that have dedicated React routes.
+// Keep these paths in sync with the product routes in App.jsx.
+const GLOBAL_PRODUCTS = [
+  // AGV helmets
+  { name: "AGV K1S LAP MATTE GREY", brand: "AGV", category: "Helmets", path: "/agv/k1s-lap-matte-grey", keywords: "lap matte grey black racing" },
+  { name: "AGV K1S LION", brand: "AGV", category: "Helmets", path: "/agv/k1s-lion", keywords: "lion red white" },
+  { name: "AGV K1S GLADIATOR", brand: "AGV", category: "Helmets", path: "/agv/k1s-gladiator", keywords: "gladiator gold red" },
+  { name: "AGV K1S LYZARD", brand: "AGV", category: "Helmets", path: "/agv/k1s-lyzard", keywords: "lyzard" },
+  { name: "AGV SOLELUNA 2018", brand: "AGV", category: "Helmets", path: "/agv/soleluna-2018", keywords: "rossi matte" },
+  { name: "AGV BEZZECCHI", brand: "AGV", category: "Helmets", path: "/agv/bezzecchi", keywords: "special edition" },
+  { name: "AGV FASTLAP BLACK", brand: "AGV", category: "Helmets", path: "/agv/fastlap-black", keywords: "fastlap grey red" },
+  { name: "AGV FASTLAP BLUE", brand: "AGV", category: "Helmets", path: "/agv/fastlap-blue", keywords: "fastlap red blue" },
+  { name: "AGV ROSSI WINTER TEST", brand: "AGV", category: "Helmets", path: "/agv/rossi-winter-test", keywords: "rossi limited edition" },
+  // LS2 helmets
+  { name: "LS2 STREAM II", brand: "LS2", category: "Helmets", path: "/ls2/stream-ii", keywords: "stream black yellow" },
+  { name: "LS2 MX436 PIONEER II", brand: "LS2", category: "Helmets", path: "/ls2/pioneer-ii", keywords: "pioneer ranghi yellow adventure" },
+  { name: "LS2 FF800 STORM II - SILVER", brand: "LS2", category: "Helmets", path: "/ls2/storm-ii-silver", keywords: "storm silver sprinter" },
+  { name: "LS2 FF800 STORM II - BLACK", brand: "LS2", category: "Helmets", path: "/ls2/storm-ii-black", keywords: "storm solid gloss black" },
+  { name: "LS2 FF811 VECTOR II", brand: "LS2", category: "Helmets", path: "/ls2/vector-ii", keywords: "vector white fluo red" },
+  { name: "LS2 FF800 STORM II - GREEN", brand: "LS2", category: "Helmets", path: "/ls2/storm-ii-green", keywords: "storm blue hi viz yellow" },
+  { name: "LS2 GODZILLA EVO", brand: "LS2", category: "Helmets", path: "/ls2/godzilla-evo", keywords: "godzilla red" },
+  { name: "LS2 FF901 ADVANT X", brand: "LS2", category: "Helmets", path: "/ls2/advant-x", keywords: "advant carbon black" },
+  // Riding pants
+  { name: "DAINESE DRAKE 2 AIR TEX PANT", brand: "DAINESE", category: "Riding Pants", path: "/pants/dainese-drake-2-air-tex", keywords: "drake air tex" },
+  { name: "DSG APEX AIR FLOW PANT", brand: "DSG", category: "Riding Pants", path: "/pants/dsg-apex-air-flow", keywords: "apex air flow" },
+  { name: "RYNOX RACE PRO V2 PANT", brand: "RYNOX", category: "Riding Pants", path: "/pants/dsg-race-pro-v2", keywords: "race pro v2" },
+  { name: "RYNOX AIR GT PANT", brand: "RYNOX", category: "Riding Pants", path: "/pants/rynox-air-gt", keywords: "air gt" },
+  { name: "RYNOX TORNADO PRO 4 PANT", brand: "RYNOX", category: "Riding Pants", path: "/pants/rynox-tornado-pro", keywords: "tornado pro" },
+  { name: "SOLACE ION AIR PANT V3", brand: "SOLACE", category: "Riding Pants", path: "/pants/solace-ion-air", keywords: "ion air" },
+  { name: "SOLACE COOLPRO PANT V3", brand: "SOLACE", category: "Riding Pants", path: "/pants/solace-coolpro", keywords: "coolpro cool pro" },
+  { name: "SOLACE S30 PANT V3", brand: "SOLACE", category: "Riding Pants", path: "/pants/solace-s30", keywords: "s30" },
+  // Boots are read directly from the existing bootsData.js source.
+  ...Object.values(bootProducts).map((product) => ({
+    name: product.name,
+    brand: product.brand,
+    category: "Boots",
+    path: product.path,
+    keywords: `${product.type || ""} ${product.tagline || ""} ${(product.badges || []).join(" ")}`,
+    image: product.colors?.[0]?.images?.[0] || "",
+  })),
+];
 
 function Navbar() {
   const [openMenu, setOpenMenu] = useState(null);
@@ -22,46 +66,48 @@ function Navbar() {
 
   const closeMenu = () => setOpenMenu(null);
 
-  // PRODUCT SEARCH
+  // PRODUCT SEARCH: combine the complete route catalogue with any
+  // product cards rendered on the current page (including homepage sections).
   const getProductCards = () => {
     const cards = Array.from(
-      document.querySelectorAll("[data-product-card], .product-card")
+      document.querySelectorAll("[data-product-card], .product-card, .featured-product-card, .small-product-card, .agv-card")
     );
 
-    return cards.map((card, index) => {
+    const pageProducts = cards.map((card, index) => {
       const titleElement = card.querySelector(
         "[data-product-name-display], .product-title, h2, h3, h4"
       );
-
       const name =
         card.getAttribute("data-product-name")?.trim() ||
-        titleElement?.textContent?.trim() ||
-        "";
-
+        titleElement?.textContent?.trim() || "";
       if (!name) return null;
 
       const brand =
         card.getAttribute("data-product-brand")?.trim() ||
-        card.querySelector("[data-product-brand], .product-brand")
-          ?.textContent?.trim() || "";
-
+        card.querySelector("[data-product-brand], .product-brand")?.textContent?.trim() || "";
       const category =
         card.getAttribute("data-product-category")?.trim() ||
-        card.querySelector("[data-product-category], .product-category")
-          ?.textContent?.trim() || "";
-
-      const keywords =
-        card.getAttribute("data-product-keywords") || "";
-
+        card.querySelector("[data-product-category], .product-category")?.textContent?.trim() || "";
+      const keywords = card.getAttribute("data-product-keywords") || "";
       const image = card.querySelector("img")?.getAttribute("src") || "";
-
-      const id =
-        card.id ||
-        card.getAttribute("data-product-id") ||
+      const link = card.querySelector('a[href^="/"]')?.getAttribute("href") || "";
+      const id = card.id || card.getAttribute("data-product-id") ||
         `product-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-
-      return { name, brand, category, keywords, image, id, card, index };
+      return { name, brand, category, keywords, image, id, card, index, path: link || undefined };
     }).filter(Boolean);
+
+    const combined = [...GLOBAL_PRODUCTS, ...pageProducts];
+    const unique = new Map();
+    combined.forEach((product) => {
+      const key = `${product.name.toLowerCase()}|${product.path || ""}`;
+      if (!unique.has(key)) {
+        unique.set(key, {
+          ...product,
+          id: product.id || product.path || `product-${product.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+        });
+      }
+    });
+    return Array.from(unique.values());
   };
 
   const updateProductSearch = (query) => {
@@ -72,12 +118,15 @@ function Navbar() {
       return;
     }
 
+    const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const normalizedQuery = normalize(cleanQuery);
+    const queryWords = cleanQuery.split(/\s+/).filter(Boolean).map(normalize);
     const results = getProductCards()
-      .filter((product) =>
-        `${product.name} ${product.brand} ${product.category} ${product.keywords}`
-          .toLowerCase()
-          .includes(cleanQuery)
-      )
+      .filter((product) => {
+        const searchableText = normalize(`${product.name} ${product.brand} ${product.category} ${product.keywords}`);
+        return searchableText.includes(normalizedQuery) ||
+          queryWords.every((word) => searchableText.includes(word));
+      })
       .slice(0, 8);
 
     setSearchResults(results);
@@ -209,6 +258,12 @@ function Navbar() {
     setSearchResults([]);
     setShowSearchResults(false);
     closeMenu();
+
+    // Products with dedicated pages should open their exact product URL.
+    if (product.path) {
+      navigate(product.path);
+      return;
+    }
 
     const scrollToProduct = (card) => {
       if (!card) return false;
