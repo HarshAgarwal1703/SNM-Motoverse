@@ -1,10 +1,62 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 import logo from "../../assets/snm-logo.png";
 import { products as bootProducts } from "../Riding-Gear/Boots/bootsData";
 
+// AGV helmet photos (first photo of each helmet, same files your AGV data uses)
+import agvLapMatt from "../../assets/AGV-Helmets/LapMattgrey1.png";
+import agvLion from "../../assets/AGV-Helmets/Lion1.jpg";
+import agvGladiator from "../../assets/AGV-Helmets/Gladiator1.jpg";
+import agvLyzard from "../../assets/AGV-Helmets/Lyzard1.png";
+import agvSoleluna from "../../assets/AGV-Helmets/Soleluna1.jpg";
+import agvBezzecchi from "../../assets/AGV-Helmets/Bezzecchi1.jpg";
+import agvFastlapBlack from "../../assets/AGV-Helmets/FastlapBlack1.jpg";
+import agvFastlapBlue from "../../assets/AGV-Helmets/FastlapBlue1.jpg";
+import agvRossiWinter from "../../assets/AGV-Helmets/RossiW1.jpg";
+
+/* =========================================================
+   SEARCH IMAGES
+   Key = product path, value = image shown in the search box.
+   >>> Replace these placeholder paths with your real image paths. <<<
+   - Images in the /public folder: use "/folder/file.jpg"
+   - Images in /src/assets: import them above and put the imported
+     variable here instead of a string.
+   If an image is missing or the path is wrong, the search box
+   shows the 🏍️ icon instead, so nothing breaks.
+========================================================= */
+const PRODUCT_IMAGES = {
+  // AGV helmets
+  "/agv/k1s-lap-matte-grey": agvLapMatt,
+  "/agv/k1s-lion": agvLion,
+  "/agv/k1s-gladiator": agvGladiator,
+  "/agv/k1s-lyzard": agvLyzard,
+  "/agv/soleluna-2018": agvSoleluna,
+  "/agv/bezzecchi": agvBezzecchi,
+  "/agv/fastlap-black": agvFastlapBlack,
+  "/agv/fastlap-blue": agvFastlapBlue,
+  "/agv/rossi-winter-test": agvRossiWinter,
+
+  // LS2 helmets
+  "/ls2/stream-ii": "/images/ls2/stream-ii.jpg",
+  "/ls2/pioneer-ii": "/images/ls2/pioneer-ii.jpg",
+  "/ls2/storm-ii-silver": "/images/ls2/storm-ii-silver.jpg",
+  "/ls2/storm-ii-black": "/images/ls2/storm-ii-black.jpg",
+  "/ls2/vector-ii": "/images/ls2/vector-ii.jpg",
+  "/ls2/storm-ii-green": "/images/ls2/storm-ii-green.jpg",
+  "/ls2/godzilla-evo": "/images/ls2/godzilla-evo.jpg",
+  "/ls2/advant-x": "/images/ls2/advant-x.jpg",
+
+  // Riding pants
+  "/pants/dainese-drake-2-air-tex": "/images/pants/dainese-drake-2-air-tex.jpg",
+  "/pants/dsg-apex-air-flow": "/images/pants/dsg-apex-air-flow.jpg",
+  "/pants/dsg-race-pro-v2": "/images/pants/rynox-race-pro-v2.jpg",
+  "/pants/rynox-air-gt": "/images/pants/rynox-air-gt.jpg",
+  "/pants/rynox-tornado-pro": "/images/pants/rynox-tornado-pro.jpg",
+  "/pants/solace-ion-air": "/images/pants/solace-ion-air.jpg",
+  "/pants/solace-coolpro": "/images/pants/solace-coolpro.jpg",
+  "/pants/solace-s30": "/images/pants/solace-s30.jpg",
+};
 
 // Searchable catalogue for products that have dedicated React routes.
 // Keep these paths in sync with the product routes in App.jsx.
@@ -46,13 +98,18 @@ const GLOBAL_PRODUCTS = [
     keywords: `${product.type || ""} ${product.tagline || ""} ${(product.badges || []).join(" ")}`,
     image: product.colors?.[0]?.images?.[0] || "",
   })),
-];
+].map((product) => ({
+  ...product,
+  // Use the product's own image if it has one, otherwise look it up by path.
+  image: product.image || PRODUCT_IMAGES[product.path] || "",
+}));
 
 function Navbar() {
   const [openMenu, setOpenMenu] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [searchResults, setSearchResults] = useState([]);
+  const [brokenImages, setBrokenImages] = useState({});
 
   const ridingGearRef = useRef(null);
   const partsRef = useRef(null);
@@ -100,11 +157,16 @@ function Navbar() {
     const unique = new Map();
     combined.forEach((product) => {
       const key = `${product.name.toLowerCase()}|${product.path || ""}`;
-      if (!unique.has(key)) {
+      const existing = unique.get(key);
+
+      if (!existing) {
         unique.set(key, {
           ...product,
           id: product.id || product.path || `product-${product.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
         });
+      } else if (!existing.image && product.image) {
+        // Borrow the image from the on-page card when the catalogue has none.
+        existing.image = product.image;
       }
     });
     return Array.from(unique.values());
@@ -798,11 +860,17 @@ function Navbar() {
                     key={`${item.id}-${item.index}`}
                     onClick={() => handleSearchSelect(item)}
                   >
-                    {item.image ? (
+                    {item.image && !brokenImages[item.image] ? (
                       <img
                         className="snm-result-image"
                         src={item.image}
                         alt=""
+                        onError={() =>
+                          setBrokenImages((prev) => ({
+                            ...prev,
+                            [item.image]: true
+                          }))
+                        }
                       />
                     ) : (
                       <span className="snm-result-search-icon">🏍️</span>
