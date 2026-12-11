@@ -10,9 +10,10 @@
   overflow:hidden;
   color:#fff;
 
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(255,90,31,.12), transparent 28%),
+    radial-gradient(circle at 85% 75%, rgba(0,105,180,.12), transparent 30%),
+    linear-gradient(145deg,#070b10,#101a27 52%,#05080c);
   background-attachment:fixed;
 }
 
@@ -266,4 +267,45 @@
   .agv-bottom strong{
     font-size:30px;
   }
+}
+
+.agv-card-image-link{
+  display:block;
+  text-decoration:none;
+}
+
+.agv-image{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at center,#1a2736 0%,#080d13 72%);
+}
+
+.agv-image img{
+  object-fit:contain;
+  padding:12px;
+  box-sizing:border-box;
+}
+
+.agv-content .brand{
+  margin-top:0;
+}
+
+.agv-bottom{
+  gap:14px;
+}
+
+.agv-bottom strong{
+  white-space:nowrap;
+}
+
+.view-btn{
+  white-space:nowrap;
+}
+
+@media(max-width:768px){
+  .agv-image{height:320px;}
+  .agv-content{padding:22px;}
+  .agv-bottom strong{font-size:26px;}
+  .view-btn{padding:10px 12px;font-size:11px;}
 }
