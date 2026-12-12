@@ -15,13 +15,22 @@ import agvFastlapBlack from "../../assets/AGV-Helmets/FastlapBlack1.jpg";
 import agvFastlapBlue from "../../assets/AGV-Helmets/FastlapBlue1.jpg";
 import agvRossiWinter from "../../assets/AGV-Helmets/RossiW1.jpg";
 
+// LS2 helmet photos (the main photo of each helmet, same files your LS2 data uses)
+import ls2Stream from "../../assets/LS2-Helmets/StreamBY2.jpg";
+import ls2Pioneer from "../../assets/LS2-Helmets/PioneerYellow2.jpg";
+import ls2StormSilver from "../../assets/LS2-Helmets/StormSilver2.jpg";
+import ls2StormBlack from "../../assets/LS2-Helmets/StormBlack2.jpg";
+import ls2Vector from "../../assets/LS2-Helmets/VectorWhite2.jpg";
+import ls2StormGreen from "../../assets/LS2-Helmets/StormGreen2.jpg";
+import ls2Godzilla from "../../assets/LS2-Helmets/Godzilla2.jpg";
+import ls2Advant from "../../assets/LS2-Helmets/AdvantX2.jpg";
+
 /* =========================================================
    SEARCH IMAGES
    Key = product path, value = image shown in the search box.
-   >>> Replace these placeholder paths with your real image paths. <<<
-   - Images in the /public folder: use "/folder/file.jpg"
    - Images in /src/assets: import them above and put the imported
-     variable here instead of a string.
+     variable here (this is what AGV and LS2 do now).
+   - Images in the /public folder: use "/folder/file.jpg"
    If an image is missing or the path is wrong, the search box
    shows the 🏍️ icon instead, so nothing breaks.
 ========================================================= */
@@ -38,14 +47,14 @@ const PRODUCT_IMAGES = {
   "/agv/rossi-winter-test": agvRossiWinter,
 
   // LS2 helmets
-  "/ls2/stream-ii": "/images/ls2/stream-ii.jpg",
-  "/ls2/pioneer-ii": "/images/ls2/pioneer-ii.jpg",
-  "/ls2/storm-ii-silver": "/images/ls2/storm-ii-silver.jpg",
-  "/ls2/storm-ii-black": "/images/ls2/storm-ii-black.jpg",
-  "/ls2/vector-ii": "/images/ls2/vector-ii.jpg",
-  "/ls2/storm-ii-green": "/images/ls2/storm-ii-green.jpg",
-  "/ls2/godzilla-evo": "/images/ls2/godzilla-evo.jpg",
-  "/ls2/advant-x": "/images/ls2/advant-x.jpg",
+  "/ls2/stream-ii": ls2Stream,
+  "/ls2/pioneer-ii": ls2Pioneer,
+  "/ls2/storm-ii-silver": ls2StormSilver,
+  "/ls2/storm-ii-black": ls2StormBlack,
+  "/ls2/vector-ii": ls2Vector,
+  "/ls2/storm-ii-green": ls2StormGreen,
+  "/ls2/godzilla-evo": ls2Godzilla,
+  "/ls2/advant-x": ls2Advant,
 
   // Riding pants
   "/pants/dainese-drake-2-air-tex": "/images/pants/dainese-drake-2-air-tex.jpg",
@@ -508,16 +517,6 @@ function Navbar() {
           </a>
         </li>
 
-        {/* PRODUCTS */}
-        <li>
-          <a
-            href="/#products"
-            onClick={(e) => goToHomeSection("products", e)}
-          >
-            PRODUCTS
-          </a>
-        </li>
-
         {/* RIDING GEAR */}
         <li
           ref={ridingGearRef}
@@ -535,7 +534,7 @@ function Navbar() {
         >
           <div className="snm-dropdown-trigger">
 
-            {/* RIDING GEAR IS NOW ONLY A DROPDOWN TRIGGER */}
+            {/* RIDING GEAR IS ONLY A DROPDOWN TRIGGER */}
             <button
               type="button"
               className="snm-nav-menu-button"
@@ -580,14 +579,7 @@ function Navbar() {
                 Riding Pants
               </a>
 
-              <a
-                href="/#gloves"
-                onClick={(e) => goToHomeSection("gloves", e)}
-              >
-                Riding Gloves
-              </a>
-
-              {/* BOOTS NOW OPENS ITS OWN PAGE */}
+              {/* BOOTS OPENS ITS OWN PAGE */}
               <a href="/boots" onClick={goToBoots}>
                 Riding Boots
               </a>
@@ -666,7 +658,7 @@ function Navbar() {
           </div>
         </li>
 
-        {/* PARTS */}
+        {/* PARTS  (GEAR PARTS first, then BIKE PARTS) */}
         <li
           ref={partsRef}
           className={`snm-nav-dropdown ${
@@ -703,6 +695,14 @@ function Navbar() {
           </div>
 
           <div className="snm-dropdown-menu" data-dropdown="parts">
+            <div className="snm-dropdown-column">
+              <h3>GEAR PARTS</h3>
+
+              <a href="/#bags" onClick={(e) => goToHomeSection("bags", e)}>Riding Bags</a>
+              <a href="/#gloves" onClick={(e) => goToHomeSection("gloves", e)}>Riding Gloves</a>
+              <a href="/#balaclava" onClick={(e) => goToHomeSection("balaclava", e)}>Balaclava</a>
+            </div>
+
             <div className="snm-dropdown-column">
               <h3>BIKE PARTS</h3>
 
@@ -763,9 +763,7 @@ function Navbar() {
             <div className="snm-dropdown-column">
               <h3>RIDING ACCESSORIES</h3>
 
-              <a href="/#bags" onClick={(e) => goToHomeSection("bags", e)}>Riding Bags</a>
               <a href="/#goggles" onClick={(e) => goToHomeSection("goggles", e)}>Riding Goggles</a>
-              <a href="/#balaclava" onClick={(e) => goToHomeSection("balaclava", e)}>Balaclava</a>
               <a href="/#neck-warmer" onClick={(e) => goToHomeSection("neck-warmer", e)}>Neck Warmers</a>
               <a href="/#ear-plugs" onClick={(e) => goToHomeSection("ear-plugs", e)}>Ear Plugs</a>
             </div>

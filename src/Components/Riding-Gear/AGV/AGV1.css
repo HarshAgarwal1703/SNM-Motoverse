@@ -267,6 +267,35 @@
   color:#fff;
 }
 
+/* ---- Unavailable sizes (cut / crossed out) ---- */
+
+.sizes button.unavailable,
+.sizes button:disabled{
+  position:relative;
+  overflow:hidden;
+  opacity:.5;
+  color:#6f7882;
+  background:#0a0e12;
+  border-color:#2a3138;
+  text-decoration:line-through;
+  cursor:not-allowed;
+  pointer-events:none;
+}
+
+.sizes button.unavailable::after,
+.sizes button:disabled::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    #6f7882 calc(50% - 1px),
+    #6f7882 calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+}
+
 .size-section p{
   margin-top:10px;
   color:#ff3b00;

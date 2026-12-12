@@ -1,0 +1,1110 @@
+/* =========================================================
+   LS2 HELMET PRODUCT PAGE  (common css for every LS2 helmet)
+   Same premium layout as the Boots page
+   (classes use the ls2p- prefix so nothing clashes with LS2.css)
+========================================================= */
+
+.ls2p-product-page{
+  width:100%;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,59,0,.08), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(0,80,160,.08), transparent 35%),
+    #090c10;
+  color:#fff;
+  padding:35px 35px 80px;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+.ls2p-container{
+  width:100%;
+  max-width:1450px;
+  margin:auto;
+}
+
+/* ================= Breadcrumb ================= */
+
+.ls2p-breadcrumb{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+  color:#9da5af;
+  font-size:13px;
+  font-weight:500;
+}
+
+.ls2p-breadcrumb a{
+  color:#fff;
+  text-decoration:none;
+  transition:.2s;
+}
+
+.ls2p-breadcrumb a:hover{
+  color:#ff3b00;
+}
+
+.ls2p-breadcrumb span{
+  color:#ff3b00;
+  font-weight:700;
+}
+
+.ls2p-breadcrumb em{
+  font-style:normal;
+}
+
+/* ================= Layout ================= */
+
+.ls2p-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(420px,.9fr);
+  gap:55px;
+  align-items:start;
+}
+
+/* ================= Gallery ================= */
+
+.ls2p-gallery{
+  display:grid;
+  grid-template-columns:90px 1fr;
+  gap:18px;
+  position:sticky;
+  top:25px;
+}
+
+.ls2p-thumbnails{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  max-height:640px;
+  overflow-y:auto;
+  scrollbar-width:none;
+}
+
+.ls2p-thumbnails::-webkit-scrollbar{
+  display:none;
+}
+
+.ls2p-thumbnails img{
+  width:90px;
+  height:90px;
+  flex-shrink:0;
+  object-fit:cover;
+  border-radius:4px;
+  border:1px solid #303841;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.ls2p-thumbnails img:hover{
+  border-color:#ff3b00;
+  transform:translateX(3px);
+}
+
+.ls2p-thumbnails img.active{
+  border-color:#fff;
+  box-shadow:0 0 0 2px #ff3b00;
+}
+
+/* ================= Main Image ================= */
+
+.ls2p-main-image{
+  width:100%;
+  min-height:620px;
+  background:
+    radial-gradient(circle at center,#17263b 0%,#091523 48%,#03070c 100%);
+  border:1px solid #303841;
+  border-radius:7px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:zoom-in;
+  box-shadow:0 25px 70px rgba(0,0,0,.45);
+}
+
+.ls2p-main-image > img{
+  width:100%;
+  height:100%;
+  min-height:620px;
+  object-fit:cover;
+  transition:transform .65s cubic-bezier(.2,.8,.2,1);
+}
+
+.ls2p-main-image:hover > img{
+  transform:scale(1.12);
+}
+
+.ls2p-zoom-tag{
+  position:absolute;
+  right:18px;
+  bottom:18px;
+  background:rgba(0,0,0,.75);
+  color:#fff;
+  padding:9px 13px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  border-radius:3px;
+  pointer-events:none;
+}
+
+.ls2p-counter{
+  position:absolute;
+  left:18px;
+  bottom:18px;
+  background:rgba(0,0,0,.6);
+  color:#cbd0d6;
+  padding:8px 12px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  border-radius:3px;
+  pointer-events:none;
+}
+
+/* ---------- Slide arrows (faint until hovered) ---------- */
+
+.ls2p-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:3;
+  width:54px;
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 0 6px;
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  border:none;
+  font-size:46px;
+  line-height:1;
+  cursor:pointer;
+  opacity:.22;
+  transition:opacity .25s, background .25s;
+}
+
+.ls2p-arrow.left{
+  left:0;
+  border-radius:0 6px 6px 0;
+}
+
+.ls2p-arrow.right{
+  right:0;
+  border-radius:6px 0 0 6px;
+}
+
+.ls2p-main-image:hover .ls2p-arrow{
+  opacity:.5;
+}
+
+.ls2p-arrow:hover{
+  opacity:1 !important;
+  background:#ff3b00;
+}
+
+.ls2p-arrow:focus-visible{
+  opacity:1;
+  outline:2px solid #fff;
+}
+
+/* ================= Product Info ================= */
+
+.ls2p-info{
+  padding-top:5px;
+  text-align:center;
+}
+
+.ls2p-status{
+  display:inline-flex;
+  align-items:center;
+  padding:8px 13px;
+  border-radius:20px;
+  background:rgba(35,150,70,.18);
+  border:1px solid rgba(70,190,100,.35);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.7px;
+  margin-bottom:18px;
+}
+
+.ls2p-status.out{
+  background:rgba(216,27,27,.15);
+  border-color:rgba(216,27,27,.5);
+  color:#ff8a8a;
+}
+
+.ls2p-brand{
+  display:block;
+  margin-bottom:9px;
+  color:#ff3b00;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.ls2p-info h1{
+  font-size:clamp(30px,3vw,48px);
+  line-height:1.08;
+  font-weight:900;
+}
+
+.ls2p-info h3{
+  margin-top:16px;
+  color:#aab2bc;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+
+.ls2p-price{
+  margin:25px 0;
+  color:#fff;
+  font-size:30px;
+  font-weight:900;
+}
+
+.ls2p-price span{
+  color:#9ca5af;
+  font-size:12px;
+  font-weight:500;
+  margin-left:8px;
+}
+
+.ls2p-divider{
+  height:1px;
+  margin-bottom:25px;
+  background:linear-gradient(to right,#ff3b00,rgba(255,59,0,.15),transparent);
+}
+
+/* ================= Specs ================= */
+
+.ls2p-spec-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-bottom:30px;
+}
+
+.ls2p-spec-box{
+  padding:15px;
+  background:#11161c;
+  border:1px solid #283039;
+  border-radius:4px;
+}
+
+.ls2p-spec-box small{
+  display:block;
+  margin-bottom:6px;
+  color:#ff3b00;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1.2px;
+}
+
+.ls2p-spec-box h4{
+  color:#d8dce1;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* ================= Colour ================= */
+
+.ls2p-color-section{
+  margin-bottom:30px;
+}
+
+.ls2p-color-section h2,
+.ls2p-size-section h2{
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.ls2p-colors{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+}
+
+.ls2p-colors button{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  padding:11px 18px;
+  background:#0d1217;
+  color:#cbd0d6;
+  border:1px solid #353d46;
+  border-radius:3px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.6px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.ls2p-colors button small{
+  color:#ff8a8a;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.8px;
+}
+
+.ls2p-colors button:hover{
+  border-color:#ff3b00;
+}
+
+.ls2p-colors button.sold{
+  color:#8d97a2;
+}
+
+.ls2p-colors button.active{
+  background:rgba(255,59,0,.08);
+  border-color:#ff3b00;
+  color:#fff;
+}
+
+/* ================= Sizes ================= */
+
+.ls2p-size-section{
+  margin-bottom:30px;
+}
+
+.ls2p-sizes{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+}
+
+.ls2p-sizes button{
+  position:relative;
+  min-width:62px;
+  padding:10px 13px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  background:#0d1217;
+  color:#cbd0d6;
+  border:1px solid #353d46;
+  border-radius:3px;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+  overflow:hidden;
+}
+
+.ls2p-sizes button b{
+  font-weight:800;
+}
+
+.ls2p-sizes button small{
+  color:#8d97a2;
+  font-size:9px;
+  font-weight:600;
+}
+
+.ls2p-sizes button:not(.sold):hover{
+  border-color:#ff3b00;
+}
+
+.ls2p-sizes button.active{
+  background:rgba(255,59,0,.08);
+  border-color:#ff3b00;
+  color:#fff;
+}
+
+/* Sold-out size: dimmed, struck-through and cut diagonally */
+.ls2p-sizes button.sold{
+  color:#59616b;
+  border-color:#232a32;
+  background:#0a0e12;
+  cursor:not-allowed;
+  text-decoration:line-through;
+}
+
+.ls2p-sizes button.sold small{
+  color:#454c55;
+  text-decoration:line-through;
+}
+
+.ls2p-sizes button.sold::after{
+  content:"";
+  position:absolute;
+  left:-10%;
+  top:50%;
+  width:120%;
+  height:1px;
+  background:#d81b1b;
+  transform:rotate(-24deg);
+  opacity:.85;
+}
+
+.ls2p-size-section p{
+  margin-top:12px;
+  color:#ff3b00;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.8px;
+}
+
+.ls2p-size-section p.ls2p-hint{
+  margin-top:6px;
+  color:#7d8793;
+  font-weight:600;
+  letter-spacing:.3px;
+}
+
+/* ================= About ================= */
+
+.ls2p-about{
+  margin-top:25px;
+}
+
+.ls2p-about h2{
+  font-size:20px;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+.ls2p-about p{
+  color:#aeb6bf;
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* ================= Features ================= */
+
+.ls2p-features-title{
+  margin:35px 0 20px;
+}
+
+.ls2p-features-title span{
+  display:block;
+  color:#ff3b00;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin-bottom:7px;
+}
+
+.ls2p-features-title h2{
+  font-size:25px;
+  font-weight:900;
+}
+
+.ls2p-feature-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.ls2p-feature{
+  padding:15px;
+  background:linear-gradient(145deg,#171d24,#10151b);
+  border:1px solid #2b333c;
+  border-radius:5px;
+  transition:.25s;
+}
+
+.ls2p-feature:hover{
+  transform:translateY(-3px);
+  border-color:#ff3b00;
+}
+
+.ls2p-feature h3{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin:0 0 7px;
+  color:#fff;
+  text-transform:none;
+}
+
+.ls2p-feature p{
+  color:#939da8;
+  font-size:10px;
+  line-height:1.55;
+}
+
+/* ================= Note ================= */
+
+.ls2p-note{
+  margin-top:30px;
+  padding:17px;
+  background:rgba(255,59,0,.05);
+  border-left:3px solid #ff3b00;
+  color:#aeb6bf;
+  font-size:11px;
+  line-height:1.65;
+  text-align:left;
+}
+
+.ls2p-note b{
+  color:#fff;
+}
+
+/* ================= Contact Dropdown ================= */
+
+.ls2p-contact-wrapper{
+  position:relative;
+  margin-top:28px;
+  margin-bottom:20px;
+}
+
+.ls2p-contact-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:5px;
+  background:#ff3b00;
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.ls2p-contact-btn:hover{
+  background:#ff541f;
+}
+
+.ls2p-contact-popup{
+  position:absolute;
+  left:0;
+  bottom:64px;
+  width:100%;
+  background:#11161c;
+  border:1px solid #ff3b00;
+  border-radius:5px;
+  overflow:hidden;
+  animation:ls2pSlideUp .25s ease;
+  z-index:5;
+}
+
+.ls2p-contact-popup a{
+  display:block;
+  padding:14px 16px;
+  color:#fff;
+  text-decoration:none;
+  border-bottom:1px solid #283039;
+  font-size:12px;
+  transition:.2s;
+}
+
+.ls2p-contact-popup a:last-child{
+  border-bottom:none;
+}
+
+.ls2p-contact-popup a:hover{
+  background:#ff3b00;
+}
+
+@keyframes ls2pSlideUp{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ================= Back Button ================= */
+
+.ls2p-back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:15px;
+  padding:11px 17px;
+  color:#ff3b00;
+  border:1px solid #ff3b00;
+  border-radius:3px;
+  text-decoration:none;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+.ls2p-back-btn:hover{
+  background:#ff3b00;
+  color:#fff;
+}
+
+/* ================= Tablet ================= */
+
+@media(max-width:1050px){
+
+  .ls2p-product-page{
+    padding-left:22px;
+    padding-right:22px;
+  }
+
+  .ls2p-layout{
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+
+  .ls2p-gallery{
+    position:relative;
+    top:auto;
+    max-width:850px;
+    margin:auto;
+  }
+
+  .ls2p-main-image,
+  .ls2p-main-image > img{
+    min-height:550px;
+  }
+
+}
+
+/* ================= Mobile ================= */
+
+@media(max-width:650px){
+
+  .ls2p-product-page{
+    padding:22px 12px 55px;
+  }
+
+  .ls2p-layout{
+    gap:28px;
+  }
+
+  .ls2p-gallery{
+    grid-template-columns:60px 1fr;
+    gap:10px;
+  }
+
+  .ls2p-thumbnails img{
+    width:60px;
+    height:60px;
+  }
+
+  .ls2p-main-image,
+  .ls2p-main-image > img{
+    min-height:380px;
+  }
+
+  .ls2p-main-image:hover > img{
+    transform:scale(1.06);
+  }
+
+  .ls2p-arrow{
+    width:40px;
+    height:60px;
+    font-size:36px;
+    opacity:.3;
+  }
+
+  .ls2p-zoom-tag{
+    right:10px;
+    bottom:10px;
+    padding:7px 9px;
+    font-size:8px;
+  }
+
+  .ls2p-counter{
+    left:10px;
+    bottom:10px;
+    padding:6px 8px;
+    font-size:9px;
+  }
+
+  .ls2p-info h1{
+    font-size:29px;
+  }
+
+  .ls2p-price{
+    font-size:25px;
+  }
+
+  .ls2p-spec-grid,
+  .ls2p-feature-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+/* ================= Small Phone ================= */
+
+@media(max-width:420px){
+
+  .ls2p-gallery{
+    grid-template-columns:1fr;
+  }
+
+  .ls2p-thumbnails{
+    flex-direction:row;
+    max-height:none;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding-bottom:4px;
+  }
+
+  .ls2p-main-image,
+  .ls2p-main-image > img{
+    min-height:330px;
+  }
+
+}
+
+/* =========================================================
+   EXTRA DATA BLOCKS (tagline, badges, protection, details)
+========================================================= */
+
+.ls2p-tagline{
+  max-width:520px;
+  margin:12px auto 0;
+  color:#c2ccd7;
+  font-size:13px;
+  line-height:1.6;
+}
+
+/* ---------- Badges ---------- */
+
+.ls2p-badges{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:26px;
+}
+
+.ls2p-badges span{
+  padding:7px 12px;
+  background:rgba(255,59,0,.08);
+  border:1px solid rgba(255,59,0,.35);
+  border-radius:20px;
+  color:#ffb59e;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+/* ---------- Full-width details section ---------- */
+
+.ls2p-extra{
+  margin-top:80px;
+  padding-top:50px;
+  border-top:1px solid #1d2630;
+}
+
+.ls2p-extra-head{
+  text-align:center;
+  margin:55px 0 28px;
+}
+
+.ls2p-extra-head span{
+  display:block;
+  color:#ff3b00;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:8px;
+}
+
+.ls2p-extra-head h2{
+  font-size:34px;
+  font-weight:900;
+}
+
+/* ---------- Protection panel ---------- */
+
+.ls2p-protect{
+  display:grid;
+  grid-template-columns:minmax(260px,.8fr) 1.2fr;
+  gap:30px;
+  align-items:center;
+  padding:30px;
+  background:
+    linear-gradient(135deg,rgba(255,59,0,.09),rgba(255,59,0,0) 55%),
+    #11161c;
+  border:1px solid #2b333c;
+  border-left:3px solid #ff3b00;
+  border-radius:6px;
+}
+
+.ls2p-protect:not(:has(.ls2p-levels)){
+  grid-template-columns:1fr;
+  text-align:center;
+}
+
+.ls2p-protect-main span{
+  display:block;
+  color:#ff3b00;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2.5px;
+  margin-bottom:10px;
+}
+
+.ls2p-protect-main strong{
+  display:block;
+  margin-top:6px;
+  color:#fff;
+  font-size:38px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.ls2p-protect-main p{
+  margin-top:10px;
+  color:#8f9aa6;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.ls2p-levels{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.ls2p-levels div{
+  padding:18px 10px;
+  text-align:center;
+  background:#0d1217;
+  border:1px solid #283039;
+  border-radius:5px;
+}
+
+.ls2p-levels b{
+  display:block;
+  color:#ff3b00;
+  font-size:24px;
+  font-weight:900;
+  overflow-wrap:anywhere;
+}
+
+.ls2p-levels small{
+  display:block;
+  margin-top:8px;
+  color:#aeb6bf;
+  font-size:10px;
+  line-height:1.4;
+}
+
+/* ---------- Detail cards ---------- */
+
+.ls2p-detail-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:14px;
+}
+
+.ls2p-detail{
+  padding:22px;
+  background:linear-gradient(145deg,#171d24,#10151b);
+  border:1px solid #2b333c;
+  border-radius:6px;
+  transition:.25s;
+}
+
+.ls2p-detail:hover{
+  transform:translateY(-3px);
+  border-color:#ff3b00;
+}
+
+.ls2p-detail h3{
+  margin:0 0 14px;
+  padding-bottom:12px;
+  border-bottom:1px solid #283039;
+  color:#fff;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.ls2p-detail ul,
+.ls2p-accordions ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+.ls2p-detail li,
+.ls2p-accordions li{
+  position:relative;
+  padding:0 0 9px 18px;
+  color:#aeb6bf;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.ls2p-detail li::before,
+.ls2p-accordions li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:7px;
+  width:6px;
+  height:6px;
+  background:#ff3b00;
+  transform:rotate(45deg);
+}
+
+/* ---------- Best for ---------- */
+
+.ls2p-bestfor{
+  margin-top:40px;
+  text-align:center;
+}
+
+.ls2p-bestfor > span{
+  display:block;
+  color:#ff3b00;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:14px;
+}
+
+.ls2p-bestfor div{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+.ls2p-bestfor em{
+  padding:10px 16px;
+  background:#11161c;
+  border:1px solid #283039;
+  border-radius:3px;
+  color:#d8dce1;
+  font-size:12px;
+  font-style:normal;
+  font-weight:700;
+}
+
+/* ---------- Accordions (size chart, care, safety) ---------- */
+
+.ls2p-accordions{
+  max-width:900px;
+  margin:45px auto 0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.ls2p-accordions details{
+  background:#11161c;
+  border:1px solid #283039;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.ls2p-accordions summary{
+  position:relative;
+  padding:16px 50px 16px 18px;
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.8px;
+  cursor:pointer;
+  list-style:none;
+}
+
+.ls2p-accordions summary::-webkit-details-marker{
+  display:none;
+}
+
+.ls2p-accordions summary::after{
+  content:"+";
+  position:absolute;
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#ff3b00;
+  font-size:22px;
+  font-weight:400;
+}
+
+.ls2p-accordions details[open] summary::after{
+  content:"–";
+}
+
+.ls2p-accordions details[open] summary{
+  border-bottom:1px solid #283039;
+}
+
+.ls2p-accordions details > ul{
+  padding:18px;
+}
+
+.ls2p-table-wrap{
+  padding:10px 18px 18px;
+  overflow-x:auto;
+}
+
+.ls2p-table-wrap table{
+  width:100%;
+  border-collapse:collapse;
+  text-align:center;
+  font-size:12px;
+}
+
+.ls2p-table-wrap th{
+  padding:10px;
+  color:#ff3b00;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  border-bottom:1px solid #283039;
+}
+
+.ls2p-table-wrap td{
+  padding:10px;
+  color:#cbd0d6;
+  border-bottom:1px solid #1d2630;
+}
+
+.ls2p-table-wrap tr:last-child td{
+  border-bottom:none;
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:900px){
+  .ls2p-protect{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+}
+
+@media(max-width:650px){
+  .ls2p-extra{
+    margin-top:55px;
+  }
+
+  .ls2p-extra-head h2{
+    font-size:26px;
+  }
+
+  .ls2p-protect{
+    padding:22px 16px;
+  }
+
+  .ls2p-protect-main strong{
+    font-size:30px;
+  }
+
+  .ls2p-levels{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
