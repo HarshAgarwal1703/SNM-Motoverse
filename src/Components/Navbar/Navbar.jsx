@@ -115,6 +115,7 @@ const GLOBAL_PRODUCTS = [
 
 function Navbar() {
   const [openMenu, setOpenMenu] = useState(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [searchResults, setSearchResults] = useState([]);
@@ -131,6 +132,7 @@ function Navbar() {
   const navigate = useNavigate();
 
   const closeMenu = () => setOpenMenu(null);
+  const closeNavigation = () => { setOpenMenu(null); setMobileOpen(false); };
 
   // PRODUCT SEARCH: combine the complete route catalogue with any
   // product cards rendered on the current page (including homepage sections).
@@ -207,28 +209,28 @@ function Navbar() {
 
   const goHome = (e) => {
     e?.preventDefault();
-    closeMenu();
+    closeNavigation();
     setShowSearchResults(false);
     navigate("/");
   };
 
   const goToAbout = (e) => {
     e?.preventDefault();
-    closeMenu();
+    closeNavigation();
     setShowSearchResults(false);
     navigate("/about");
   };
 
   const goToHelmets = (e) => {
     e?.preventDefault();
-    closeMenu();
+    closeNavigation();
     setShowSearchResults(false);
     navigate("/helmets");
   };
 
   const goToPants = (e) => {
     e?.preventDefault();
-    closeMenu();
+    closeNavigation();
     setShowSearchResults(false);
     navigate("/pants");
   };
@@ -236,7 +238,7 @@ function Navbar() {
   // BOOTS PAGE
   const goToBoots = (e) => {
     e?.preventDefault();
-    closeMenu();
+    closeNavigation();
     setShowSearchResults(false);
     navigate("/boots");
   };
@@ -244,7 +246,7 @@ function Navbar() {
   // HOMEPAGE SECTIONS
   const goToHomeSection = (section, e) => {
     e?.preventDefault();
-    closeMenu();
+    closeNavigation();
     setShowSearchResults(false);
 
     if (location.pathname === "/") {
@@ -304,6 +306,7 @@ function Navbar() {
   };
 
   const openMenuAt = (menu, ref) => {
+    setShowSearchResults(false);
     setOpenMenu(menu);
 
     requestAnimationFrame(() => {
@@ -328,7 +331,7 @@ function Navbar() {
     setSearchQuery("");
     setSearchResults([]);
     setShowSearchResults(false);
-    closeMenu();
+    closeNavigation();
 
     // Products with dedicated pages should open their exact product URL.
     if (product.path) {
@@ -384,6 +387,7 @@ function Navbar() {
   // RESIZE HANDLING
   useEffect(() => {
     const handleResize = () => {
+      if (window.innerWidth > 768) setMobileOpen(false);
       if (!openMenu) return;
 
       const refs = {
@@ -407,6 +411,7 @@ function Navbar() {
   // CLOSE DROPDOWN WHEN PAGE CHANGES
   useEffect(() => {
     setOpenMenu(null);
+    setMobileOpen(false);
     setShowSearchResults(false);
   }, [location.pathname]);
 
@@ -459,6 +464,10 @@ function Navbar() {
   // CLOSE SEARCH WHEN CLICKING OUTSIDE
   useEffect(() => {
     const handleOutsideClick = (e) => {
+      if (navbarRef.current && !navbarRef.current.contains(e.target)) {
+        setMobileOpen(false);
+        setOpenMenu(null);
+      }
       if (searchRef.current && !searchRef.current.contains(e.target)) {
         setShowSearchResults(false);
       }
@@ -474,7 +483,7 @@ function Navbar() {
   useEffect(() => {
     const handleEscape = (e) => {
       if (e.key === "Escape") {
-        closeMenu();
+        closeNavigation();
         setShowSearchResults(false);
       }
     };
@@ -497,7 +506,14 @@ function Navbar() {
       </a>
 
       {/* NAVIGATION */}
-      <ul className="snm-nav-links">
+      <button type="button" className="snm-mobile-toggle"
+        aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+        aria-expanded={mobileOpen} aria-controls="snm-main-navigation"
+        onClick={() => { setMobileOpen(!mobileOpen); setOpenMenu(null); setShowSearchResults(false); }}>
+        <span aria-hidden="true">{mobileOpen ? "×" : "☰"}</span>
+        <span>MENU</span>
+      </button>
+      <ul id="snm-main-navigation" className={`snm-nav-links ${mobileOpen ? "snm-mobile-open" : ""}`}>
 
         {/* HOME */}
         <li>
@@ -524,12 +540,12 @@ function Navbar() {
             openMenu === "ridingGear" ? "menu-open" : ""
           }`}
           onMouseEnter={() => {
-            if (window.innerWidth > 768) {
+            if (window.innerWidth > 768 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
               openMenuAt("ridingGear", ridingGearRef);
             }
           }}
           onMouseLeave={() => {
-            if (window.innerWidth > 768) closeMenu();
+            if (window.innerWidth > 768 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) closeMenu();
           }}
         >
           <div className="snm-dropdown-trigger">
@@ -665,12 +681,12 @@ function Navbar() {
             openMenu === "parts" ? "menu-open" : ""
           }`}
           onMouseEnter={() => {
-            if (window.innerWidth > 768) {
+            if (window.innerWidth > 768 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
               openMenuAt("parts", partsRef);
             }
           }}
           onMouseLeave={() => {
-            if (window.innerWidth > 768) closeMenu();
+            if (window.innerWidth > 768 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) closeMenu();
           }}
         >
           <div className="snm-dropdown-trigger">
@@ -723,12 +739,12 @@ function Navbar() {
             openMenu === "accessories" ? "menu-open" : ""
           }`}
           onMouseEnter={() => {
-            if (window.innerWidth > 768) {
+            if (window.innerWidth > 768 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
               openMenuAt("accessories", accessoriesRef);
             }
           }}
           onMouseLeave={() => {
-            if (window.innerWidth > 768) closeMenu();
+            if (window.innerWidth > 768 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) closeMenu();
           }}
         >
           <div className="snm-dropdown-trigger">
@@ -824,6 +840,7 @@ function Navbar() {
               updateProductSearch(value);
             }}
             onFocus={() => {
+              closeNavigation();
               setShowSearchResults(true);
               updateProductSearch(searchQuery);
             }}

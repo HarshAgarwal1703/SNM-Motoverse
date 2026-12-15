@@ -1,9 +1,11 @@
+
 /* =========================================================
    SNM TOP HEADER
 ========================================================= */
 
 .top-bar {
   width: 100%;
+  min-width: 0;
   height: 67px;
 
   background: #000000;
@@ -17,46 +19,33 @@
   box-sizing: border-box;
 
   position: relative;
-  z-index: 100000;
-
-  overflow: hidden;
+  z-index: 100;
 }
 
-
 /* =========================================================
-   LEFT BUTTONS
+   BUTTON CONTAINERS
 ========================================================= */
 
-.left-buttons {
+.top-bar .left-buttons {
   display: flex;
   align-items: center;
-
   gap: 8px;
-
   min-width: 0;
 }
 
-
-/* =========================================================
-   RIGHT BUTTON
-========================================================= */
-
-.right-buttons {
+.top-bar .right-buttons {
   display: flex;
   align-items: center;
-
   margin-left: auto;
-
   min-width: 0;
 }
-
 
 /* =========================================================
    COMMON BUTTON STYLE
 ========================================================= */
 
-.social-box,
-.phone-box {
+.top-bar .social-box,
+.top-bar .phone-box {
   height: 54px;
 
   display: flex;
@@ -66,110 +55,101 @@
   gap: 12px;
 
   border: 2px solid #ff3b00;
-
   border-radius: 28px;
 
-  color: white;
-
+  color: #ffffff;
+  background: transparent;
   text-decoration: none;
 
   font-family: Arial, Helvetica, sans-serif;
-
   font-size: 16px;
-
   font-weight: 700;
 
   white-space: nowrap;
-
   box-sizing: border-box;
 
   transition:
     transform 0.2s ease,
-    background-color 0.2s ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
-
 /* =========================================================
-   INSTAGRAM
+   DESKTOP BUTTON WIDTHS
 ========================================================= */
 
-.instagram {
+.top-bar .instagram {
   width: 345px;
 }
 
-
-/* =========================================================
-   WHATSAPP
-========================================================= */
-
-.whatsapp {
+.top-bar .whatsapp {
   width: 250px;
 }
 
-
-/* =========================================================
-   PHONE
-========================================================= */
-
-.phone-box {
+.top-bar .phone-box {
   width: 320px;
 }
 
-
 /* =========================================================
-   FONT AWESOME ICONS
+   ICONS
 ========================================================= */
 
-.social-box i {
+.top-bar .social-box i {
   font-size: 28px;
+  flex-shrink: 0;
 }
 
-.phone-box i {
+.top-bar .phone-box i {
   font-size: 25px;
+  flex-shrink: 0;
 }
 
-
-/* =========================================================
-   INSTAGRAM COLOR
-========================================================= */
-
-.instagram i {
+.top-bar .instagram i {
   color: #ff2d95;
 }
 
-
-/* =========================================================
-   WHATSAPP COLOR
-========================================================= */
-
-.whatsapp i {
+.top-bar .whatsapp i {
   color: #00e676;
 }
 
-
-/* =========================================================
-   PHONE COLOR
-========================================================= */
-
-.phone-box i {
-  color: white;
+.top-bar .phone-box i {
+  color: #ffffff;
 }
 
-
 /* =========================================================
-   HOVER
+   RESPONSIVE TEXT
 ========================================================= */
 
-.social-box:hover,
-.phone-box:hover {
-  transform: translateY(-2px);
-
-  background: rgba(0, 0, 0, 0.15);
+.top-bar .header-desktop-text {
+  display: inline;
 }
 
+.top-bar .header-mobile-text {
+  display: none;
+}
 
 /* =========================================================
-   1200px
+   HOVER AND FOCUS
+========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .top-bar .social-box:hover,
+  .top-bar .phone-box:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 59, 0, 0.08);
+  }
+}
+
+.top-bar a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   LARGE LAPTOP
 ========================================================= */
 
 @media (max-width: 1200px) {
@@ -178,28 +158,26 @@
     padding: 0 25px;
   }
 
-  .instagram {
+  .top-bar .instagram {
     width: 280px;
   }
 
-  .whatsapp {
+  .top-bar .whatsapp {
     width: 210px;
   }
 
-  .phone-box {
+  .top-bar .phone-box {
     width: 270px;
   }
 
-  .social-box,
-  .phone-box {
+  .top-bar .social-box,
+  .top-bar .phone-box {
     font-size: 14px;
   }
-
 }
 
-
 /* =========================================================
-   1000px
+   SMALL LAPTOP
 ========================================================= */
 
 @media (max-width: 1000px) {
@@ -208,205 +186,195 @@
     padding: 0 15px;
   }
 
-  .left-buttons {
+  .top-bar .left-buttons {
     gap: 5px;
   }
 
-  .instagram {
+  .top-bar .instagram {
     width: 230px;
   }
 
-  .whatsapp {
+  .top-bar .whatsapp {
     width: 175px;
   }
 
-  .phone-box {
+  .top-bar .phone-box {
     width: 225px;
   }
 
-  .social-box,
-  .phone-box {
+  .top-bar .social-box,
+  .top-bar .phone-box {
     height: 48px;
-
     font-size: 12px;
-
     gap: 8px;
   }
 
-  .social-box i {
+  .top-bar .social-box i {
     font-size: 23px;
   }
 
-  .phone-box i {
+  .top-bar .phone-box i {
     font-size: 21px;
   }
-
 }
 
-
 /* =========================================================
-   850px
+   TABLET
 ========================================================= */
 
 @media (max-width: 850px) {
 
   .top-bar {
     height: 60px;
-
     padding: 0 10px;
   }
 
-  .instagram {
+  .top-bar .instagram {
     width: 200px;
   }
 
-  .whatsapp {
+  .top-bar .whatsapp {
     width: 155px;
   }
 
-  .phone-box {
+  .top-bar .phone-box {
     width: 200px;
   }
 
-  .social-box,
-  .phone-box {
+  .top-bar .social-box,
+  .top-bar .phone-box {
     height: 46px;
-
     font-size: 11px;
-
     border-radius: 24px;
   }
-
 }
 
-
 /* =========================================================
-   MOBILE
+   MOBILE — COMPLETE RESPONSIVE LAYOUT
 ========================================================= */
 
 @media (max-width: 768px) {
 
   .top-bar {
-
+    width: 100%;
     height: auto;
+    min-height: 68px;
 
-    min-height: 100px;
+    padding: 7px 10px;
 
-    padding: 10px 15px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: 7px;
+
+    background: #000000;
+  }
+
+  /* Make all three buttons direct grid items */
+
+  .top-bar .left-buttons,
+  .top-bar .right-buttons {
+    display: contents;
+  }
+
+  /* Equal-width mobile buttons */
+
+  .top-bar .social-box,
+  .top-bar .phone-box {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+
+    height: 54px;
+
+    padding: 5px 3px;
 
     flex-direction: column;
-
     justify-content: center;
+    align-items: center;
 
-    gap: 8px;
+    gap: 4px;
 
-    overflow: visible;
+    border: 1px solid #ff3b00;
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    white-space: nowrap;
   }
 
-
-  /* LEFT */
-
-  .left-buttons {
-
-    width: 100%;
-
-    display: flex;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-
-    gap: 8px;
-  }
-
-
-  /* RIGHT */
-
-  .right-buttons {
-
-    width: 100%;
-
-    display: flex;
-
-    justify-content: center;
-
-    margin: 0;
-  }
-
-
-  /* BUTTONS */
-
-  .social-box,
-  .phone-box {
-
-    width: auto;
-
-    min-width: 0;
-
-    height: 44px;
-
-    padding: 0 18px;
-
-    font-size: 12px;
-
-    border-radius: 23px;
-  }
-
-
-  .social-box i {
-
-    font-size: 22px;
-
-  }
-
-
-  .phone-box i {
-
+  .top-bar .social-box i,
+  .top-bar .phone-box i {
     font-size: 21px;
-
+    line-height: 1;
   }
 
+  .top-bar .header-desktop-text {
+    display: none;
+  }
+
+  .top-bar .header-mobile-text {
+    display: inline;
+  }
+
+  .top-bar .social-box:active,
+  .top-bar .phone-box:active {
+    background: rgba(255, 59, 0, 0.15);
+  }
 }
 
-
 /* =========================================================
-   SMALL MOBILE
+   SMALL PHONES
 ========================================================= */
 
 @media (max-width: 480px) {
 
   .top-bar {
-
-    padding: 10px;
-
+    padding: 7px 8px;
+    gap: 6px;
   }
 
-
-  .left-buttons {
-
-    flex-direction: column;
-
-    width: 100%;
-
+  .top-bar .social-box,
+  .top-bar .phone-box {
+    font-size: 10px;
+    border-radius: 8px;
   }
 
+  .top-bar .social-box i,
+  .top-bar .phone-box i {
+    font-size: 20px;
+  }
+}
 
-  .social-box,
-  .phone-box {
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
 
-    width: 100%;
+@media (max-width: 360px) {
 
-    max-width: 320px;
-
-    height: 43px;
-
+  .top-bar {
+    padding: 6px;
+    gap: 5px;
   }
 
-
-  .right-buttons {
-
-    width: 100%;
-
+  .top-bar .social-box,
+  .top-bar .phone-box {
+    font-size: 10px;
+    padding: 4px 2px;
   }
+}
 
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .top-bar .social-box,
+  .top-bar .phone-box {
+    transition: none;
+  }
 }

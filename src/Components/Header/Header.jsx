@@ -1,3 +1,4 @@
+
 import "./Header.css";
 
 function Header() {
@@ -13,12 +14,18 @@ function Header() {
           className="social-box instagram"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Follow SNM Motoverse on Instagram"
         >
-          <i className="fab fa-instagram"></i>
+          <i className="fab fa-instagram" aria-hidden="true"></i>
 
-          <span>@snm_motoverse</span>
+          <span className="header-desktop-text">
+            @snm_motoverse
+          </span>
+
+          <span className="header-mobile-text">
+            Instagram
+          </span>
         </a>
-
 
         {/* WHATSAPP */}
         <a
@@ -26,25 +33,32 @@ function Header() {
           className="social-box whatsapp"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Contact SNM Motoverse on WhatsApp"
         >
-          <i className="fab fa-whatsapp"></i>
+          <i className="fab fa-whatsapp" aria-hidden="true"></i>
 
           <span>WhatsApp</span>
         </a>
 
       </div>
 
-
-      {/* RIGHT PHONE */}
+      {/* PHONE */}
       <div className="right-buttons">
 
         <a
           href="tel:+917003982332"
           className="phone-box"
+          aria-label="Call SNM Motoverse at +91 70039 82332"
         >
-          <i className="fas fa-phone-alt"></i>
+          <i className="fas fa-phone-alt" aria-hidden="true"></i>
 
-          <span>+91 70039 82332</span>
+          <span className="header-desktop-text">
+            +91 70039 82332
+          </span>
+
+          <span className="header-mobile-text">
+            Call Us
+          </span>
         </a>
 
       </div>
