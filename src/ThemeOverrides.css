@@ -1,0 +1,211 @@
+
+/* =====================================================
+   SNM MOTOVERSE — GLOBAL THEME OVERRIDES
+   This file must be imported AFTER the other CSS files.
+===================================================== */
+
+:root {
+  --snm-orange: #ff3b00;
+}
+
+/* =====================================================
+   LIGHT MODE
+===================================================== */
+
+html[data-theme="light"] body,
+html[data-theme="light"] #root {
+  background: #ffffff !important;
+  color: #222222 !important;
+}
+
+/* Main navigation */
+
+html[data-theme="light"] .snm-navbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #dddddd !important;
+}
+
+html[data-theme="light"] .snm-nav-links > li > a,
+html[data-theme="light"] .snm-dropdown-trigger > a,
+html[data-theme="light"] .snm-dropdown-trigger > .snm-nav-menu-button,
+html[data-theme="light"] .snm-arrow-button {
+  color: #222222 !important;
+}
+
+/* Main category page backgrounds */
+
+html[data-theme="light"] .boots-page,
+html[data-theme="light"] .pants-page,
+html[data-theme="light"] .pant-page,
+html[data-theme="light"] .helmets-page,
+html[data-theme="light"] .agv-page,
+html[data-theme="light"] .ls2-page,
+html[data-theme="light"] .ridinggear-page,
+html[data-theme="light"] .products-page,
+html[data-theme="light"] .about-page,
+html[data-theme="light"] .contact-page {
+  background: #ffffff !important;
+  color: #222222 !important;
+}
+
+/* Hero sections */
+
+html[data-theme="light"] .boots-hero,
+html[data-theme="light"] .pants-hero,
+html[data-theme="light"] .helmets-hero,
+html[data-theme="light"] .agv-hero,
+html[data-theme="light"] .ls2-hero {
+  background: #f2f2f2 !important;
+  color: #222222 !important;
+}
+
+/* Product cards */
+
+html[data-theme="light"] .boots-card,
+html[data-theme="light"] .pant-card,
+html[data-theme="light"] .helmet-card,
+html[data-theme="light"] .agv-card,
+html[data-theme="light"] .ls2-card,
+html[data-theme="light"] .product-card,
+html[data-theme="light"] .product-item,
+html[data-theme="light"] .category-card {
+  background: #ffffff !important;
+  color: #222222 !important;
+  border: 1px solid #dddddd !important;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.07) !important;
+}
+
+/* Product information panels */
+
+html[data-theme="light"] .info,
+html[data-theme="light"] .product-info,
+html[data-theme="light"] .pant-content,
+html[data-theme="light"] .boots-content,
+html[data-theme="light"] .agv-content,
+html[data-theme="light"] .ls2-content {
+  background: #ffffff !important;
+  color: #222222 !important;
+}
+
+/* Product details and feature boxes */
+
+html[data-theme="light"] .spec,
+html[data-theme="light"] .feature,
+html[data-theme="light"] .feature-grid > div,
+html[data-theme="light"] .spec-grid > div {
+  background: #f5f5f5 !important;
+  color: #222222 !important;
+  border-color: #dddddd !important;
+}
+
+/* Product headings */
+
+html[data-theme="light"] .boots-heading h2,
+html[data-theme="light"] .boots-content h3,
+html[data-theme="light"] .title-row h2,
+html[data-theme="light"] .brand-title h3,
+html[data-theme="light"] .pant-content h4,
+html[data-theme="light"] .info h1,
+html[data-theme="light"] .info h2,
+html[data-theme="light"] .info h3,
+html[data-theme="light"] .feature-title h2,
+html[data-theme="light"] .section-heading h2,
+html[data-theme="light"] .agv-content h3,
+html[data-theme="light"] .ls2-content h3 {
+  color: #171717 !important;
+}
+
+/* Descriptions and secondary text */
+
+html[data-theme="light"] .boots-hero p,
+html[data-theme="light"] .boots-heading p,
+html[data-theme="light"] .boots-content p,
+html[data-theme="light"] .pant-content p,
+html[data-theme="light"] .pants-heading p,
+html[data-theme="light"] .info h3,
+html[data-theme="light"] .about p,
+html[data-theme="light"] .feature p,
+html[data-theme="light"] .agv-content p,
+html[data-theme="light"] .ls2-content p {
+  color: #555555 !important;
+}
+
+/* Product selectors */
+
+html[data-theme="light"] .boot-colors button,
+html[data-theme="light"] .boot-sizes button,
+html[data-theme="light"] .sizes button,
+html[data-theme="light"] .sizes-section button {
+  background: #f4f4f4 !important;
+  color: #222222 !important;
+  border-color: #cccccc !important;
+}
+
+/* Forms */
+
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  background: #ffffff !important;
+  color: #222222 !important;
+  border-color: #cccccc !important;
+}
+
+/* Footer */
+
+html[data-theme="light"] footer {
+  background: #f1f1f1 !important;
+  color: #222222 !important;
+}
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] #root {
+  background: #080b0f !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .snm-navbar {
+  background: #050607 !important;
+}
+
+html[data-theme="dark"] .snm-nav-links > li > a,
+html[data-theme="dark"] .snm-dropdown-trigger > a,
+html[data-theme="dark"] .snm-dropdown-trigger > .snm-nav-menu-button {
+  color: #eeeeee !important;
+}
+
+/* =====================================================
+   SHARED ACCENT COLOUR
+===================================================== */
+
+html[data-theme] .boots-tag,
+html[data-theme] .boots-heading span,
+html[data-theme] .boots-content > span,
+html[data-theme] .boots-view,
+html[data-theme] .pant-brand,
+html[data-theme] .pant-btn,
+html[data-theme] .pants-label,
+html[data-theme] .brand,
+html[data-theme] .price {
+  color: var(--snm-orange) !important;
+}
+
+/* Smooth theme changes */
+
+html[data-theme] body,
+html[data-theme] #root,
+html[data-theme] .snm-navbar,
+html[data-theme] .boots-page,
+html[data-theme] .pants-page,
+html[data-theme] .pant-page,
+html[data-theme] .boots-card,
+html[data-theme] .pant-card {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease !important;
+}

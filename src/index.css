@@ -11,6 +11,54 @@
   box-sizing: border-box;
 }
 
+/* ================================
+   CENTRAL THEME COLOURS
+================================ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #eeeeee;
+
+  --text-primary: #222222;
+  --text-secondary: #555555;
+  --text-muted: #777777;
+
+  --border-color: #dddddd;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.10);
+
+  --theme-transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-primary: #080808;
+  --bg-secondary: #141414;
+  --bg-tertiary: #202020;
+
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-muted: #999999;
+
+  --border-color: #333333;
+  --card-bg: #141414;
+  --input-bg: #202020;
+  --shadow-color: rgba(0, 0, 0, 0.35);
+}
+
+/* ================================
+   GLOBAL PAGE STYLING
+================================ */
+
 html,
 body,
 #root {
@@ -18,6 +66,8 @@ body,
   max-width: 100%;
   min-width: 0;
   min-height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 html {
@@ -27,53 +77,105 @@ html {
 }
 
 body {
-  margin: 0;
-  padding: 0;
   font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-  background: #ffffff;
-  color: #222222;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: var(--theme-transition);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ================================
-   ROOT REACT CONTAINER
-================================ */
-
 #root {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-
   min-height: 100vh;
   min-height: 100dvh;
-
   display: flex;
   flex-direction: column;
-
-  border: none;
+  background: var(--bg-primary);
+  color: var(--text-primary);
   text-align: center;
 }
 
 /* ================================
-   LINKS
+   SHARED PAGE SURFACES
 ================================ */
 
-a {
-  color: inherit;
+main,
+.page,
+.page-container,
+.product-page,
+.product-details,
+.product-section,
+.products-section,
+.collection-page,
+.collection-section {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: var(--theme-transition);
+}
+
+/* Common cards and content panels */
+
+.product-card,
+.featured-product-card,
+.small-product-card,
+.agv-card,
+.product-info,
+.product-details-card,
+.info-card,
+.content-card {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+  transition: var(--theme-transition);
 }
 
 /* ================================
-   BUTTONS AND INPUTS
+   TEXT COLOURS
 ================================ */
 
-button,
+body,
+#root,
+main,
+section,
+article,
+.product-card,
+.featured-product-card,
+.small-product-card,
+.agv-card {
+  color: var(--text-primary);
+}
+
+p,
+small,
+.description,
+.product-description {
+  color: var(--text-secondary);
+}
+
+/* ================================
+   INPUTS
+================================ */
+
 input,
 textarea,
 select {
   font-family: inherit;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* ================================
+   LINKS AND BUTTONS
+================================ */
+
+a {
+  color: inherit;
 }
 
 button,
@@ -83,17 +185,14 @@ a,
   -webkit-tap-highlight-color: transparent;
 }
 
-input,
-textarea {
-  cursor: text;
-}
-
-select {
-  cursor: pointer;
+img,
+video {
+  max-width: 100%;
+  display: block;
 }
 
 /* ================================
-   HEADINGS
+   HEADINGS AND PARAGRAPHS
 ================================ */
 
 h1,
@@ -106,32 +205,10 @@ h6 {
 }
 
 /* ================================
-   PARAGRAPHS
-================================ */
-
-p {
-  margin: 0;
-}
-
-/* ================================
-   RESPONSIVE MEDIA
-================================ */
-
-img,
-video {
-  max-width: 100%;
-  display: block;
-}
-
-/* ================================
-   MOBILE OPTIMISATION
+   MOBILE
 ================================ */
 
 @media (max-width: 768px) {
-  #root {
-    min-width: 0;
-  }
-
   input,
   textarea,
   select {
@@ -148,21 +225,381 @@ video {
 }
 
 /* ================================
-   TOUCHSCREEN CURSOR
-================================ */
-
-@media (pointer: coarse) {
-  * {
-    cursor: auto;
-  }
-}
-
-/* ================================
    ACCESSIBILITY
 ================================ */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================================
+   SNM MOTOVERSE — CENTRAL WEBSITE THEME OVERRIDES
+   Add this at the BOTTOM of index.css
+===================================================== */
+
+/* ---------- EXTRA THEME VARIABLES ---------- */
+
+:root,
+[data-theme="light"] {
+  --page-bg: #ffffff;
+  --section-bg: #f5f5f5;
+  --surface-bg: #ffffff;
+  --surface-hover: #eeeeee;
+
+  --heading-color: #171717;
+  --body-color: #333333;
+  --muted-color: #707070;
+
+  --line-color: #dedede;
+  --field-bg: #ffffff;
+  --field-text: #222222;
+
+  --brand-color: #ff3b00;
+  --brand-hover: #e63200;
+
+  --overlay-bg: rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="dark"] {
+  --page-bg: #080b0f;
+  --section-bg: #10151b;
+  --surface-bg: #151b22;
+  --surface-hover: #202832;
+
+  --heading-color: #ffffff;
+  --body-color: #d6dce3;
+  --muted-color: #9ca6b1;
+
+  --line-color: #2b3540;
+  --field-bg: #111820;
+  --field-text: #ffffff;
+
+  --brand-color: #ff3b00;
+  --brand-hover: #ff5728;
+
+  --overlay-bg: rgba(0, 0, 0, 0.75);
+}
+
+/* ---------- PAGE BACKGROUNDS ---------- */
+
+html,
+body,
+#root {
+  background: var(--page-bg) !important;
+  color: var(--body-color);
+}
+
+main,
+.page,
+.page-container,
+.home,
+.home-page,
+.about-page,
+.contact-page,
+.product-page,
+.product-details-page,
+.products-page,
+.collection-page,
+.riding-gear-page {
+  background-color: var(--page-bg);
+  color: var(--body-color);
+}
+
+/* ---------- COMMON SECTIONS ---------- */
+
+section,
+article,
+.content-section,
+.product-section,
+.products-section,
+.category-section,
+.feature-section,
+.about-section,
+.contact-section {
+  color: var(--body-color);
+}
+
+/* ---------- HEADINGS ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.title,
+.section-title,
+.product-title,
+.category-title {
+  color: var(--heading-color);
+}
+
+/* ---------- PARAGRAPHS AND DESCRIPTIONS ---------- */
+
+p,
+.description,
+.subtitle,
+.product-description,
+.category-description,
+small,
+.muted,
+.secondary-text {
+  color: var(--body-color);
+}
+
+/* ---------- PRODUCT CARDS ---------- */
+
+.product-card,
+.product-item,
+.product-box,
+.product-container,
+.product-info,
+.product-details,
+.product-content,
+.product-description-box,
+.product-listing-card,
+.featured-product,
+.featured-product-card,
+.category-card,
+.gear-card,
+.brand-card {
+  background-color: var(--surface-bg);
+  color: var(--body-color);
+  border-color: var(--line-color);
+}
+
+/* ---------- CARD TEXT ---------- */
+
+.product-card h1,
+.product-card h2,
+.product-card h3,
+.product-card h4,
+.product-item h2,
+.product-item h3,
+.product-info h2,
+.product-info h3,
+.product-title {
+  color: var(--heading-color);
+}
+
+.product-card p,
+.product-item p,
+.product-info p,
+.product-description {
+  color: var(--muted-color);
+}
+
+/* ---------- NAVIGATION AND DROPDOWNS ---------- */
+
+nav,
+.nav-menu,
+.dropdown,
+.dropdown-menu,
+.mega-menu,
+.mobile-menu,
+.mobile-nav,
+.menu-panel {
+  color: var(--body-color);
+  border-color: var(--line-color);
+}
+
+.dropdown,
+.dropdown-menu,
+.mega-menu,
+.mobile-menu,
+.mobile-nav,
+.menu-panel {
+  background-color: var(--surface-bg);
+}
+
+.dropdown a,
+.dropdown-menu a,
+.mega-menu a,
+.mobile-menu a,
+.mobile-nav a {
+  color: var(--body-color);
+}
+
+.dropdown a:hover,
+.dropdown-menu a:hover,
+.mega-menu a:hover,
+.mobile-menu a:hover,
+.mobile-nav a:hover {
+  color: var(--brand-color);
+}
+
+/* ---------- FORMS AND INPUTS ---------- */
+
+input,
+textarea,
+select,
+.form-control,
+.search-input {
+  background-color: var(--field-bg);
+  color: var(--field-text);
+  border-color: var(--line-color);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted-color);
+  opacity: 1;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--brand-color);
+  outline-color: var(--brand-color);
+}
+
+/* ---------- TABLES ---------- */
+
+table,
+thead,
+tbody,
+tr,
+td,
+th {
+  border-color: var(--line-color);
+}
+
+table {
+  color: var(--body-color);
+}
+
+th {
+  color: var(--heading-color);
+  background-color: var(--section-bg);
+}
+
+/* ---------- FOOTER ---------- */
+
+footer {
+  color: var(--body-color);
+  border-color: var(--line-color);
+}
+
+footer p,
+footer li {
+  color: var(--muted-color);
+}
+
+/* ---------- BORDERS AND DIVIDERS ---------- */
+
+hr,
+.divider,
+.border,
+.product-card,
+.category-card {
+  border-color: var(--line-color);
+}
+
+/* ---------- HOVER SURFACES ---------- */
+
+.product-card:hover,
+.product-item:hover,
+.category-card:hover,
+.gear-card:hover,
+.brand-card:hover {
+  border-color: var(--brand-color);
+}
+
+/* ---------- BRAND ACCENT ---------- */
+
+.price,
+.product-price,
+.sale-price,
+.discount,
+.active,
+.active-link,
+.highlight,
+.accent {
+  color: var(--brand-color);
+}
+
+/* ---------- BUTTONS ---------- */
+
+button,
+.btn,
+.primary-button,
+.shop-button,
+.add-to-cart {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* ---------- IMAGE AND VIDEO ---------- */
+
+img,
+video {
+  max-width: 100%;
+}
+
+/* ---------- THEME TRANSITIONS ---------- */
+
+body,
+#root,
+main,
+section,
+article,
+header,
+footer,
+nav,
+.product-card,
+.product-item,
+.category-card,
+.dropdown,
+.mobile-menu,
+input,
+textarea,
+select {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* ---------- DARK MODE SCROLLBAR ---------- */
+
+[data-theme="dark"] {
+  scrollbar-color: #46515d #080b0f;
+}
+
+[data-theme="dark"] ::selection {
+  background: #ff3b00;
+  color: #ffffff;
+}
+
+/* ---------- LIGHT MODE SCROLLBAR ---------- */
+
+[data-theme="light"] {
+  scrollbar-color: #bbbbbb #f5f5f5;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 768px) {
+  .product-card,
+  .product-item,
+  .category-card,
+  .gear-card {
+    max-width: 100%;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
   }
 }

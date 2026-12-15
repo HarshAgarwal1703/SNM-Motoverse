@@ -283,3 +283,208 @@
     font-size:11px;
   }
 }
+
+/* =========================================================
+   SNM MOTOVERSE — AGV PAGE THEME SUPPORT
+   Add at the VERY END of AGV.css
+========================================================= */
+
+/* Smooth theme transition */
+.agv-section,
+.agv-card,
+.agv-content,
+.agv-image,
+.agv-overlay,
+.agv-heading,
+.agv-subtitle,
+.agv-content h3,
+.agv-variant,
+.agv-divider {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* =========================================================
+   DARK THEME — PRESERVE ORIGINAL DESIGN
+========================================================= */
+
+[data-theme="dark"] .agv-section {
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(255,90,31,.12), transparent 28%),
+    radial-gradient(circle at 85% 75%, rgba(0,105,180,.12), transparent 30%),
+    linear-gradient(145deg, #070b10, #101a27 52%, #05080c);
+}
+
+[data-theme="dark"] .agv-card {
+  background: rgba(9,20,34,.78);
+  border-color: rgba(255,255,255,.08);
+}
+
+[data-theme="dark"] .agv-heading h2,
+[data-theme="dark"] .agv-content h3,
+[data-theme="dark"] .agv-bottom strong {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .agv-subtitle {
+  color: #cdd8e5;
+}
+
+[data-theme="dark"] .agv-section .variant {
+  color: #a9b9cc;
+}
+
+[data-theme="dark"] .agv-section .divider {
+  background: #21344b;
+}
+
+[data-theme="dark"] .agv-image {
+  background: #000000;
+}
+
+/* =========================================================
+   LIGHT THEME
+========================================================= */
+
+[data-theme="light"] .agv-section {
+  color: #222222;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(255,90,31,.07), transparent 28%),
+    radial-gradient(circle at 85% 75%, rgba(0,105,180,.05), transparent 30%),
+    linear-gradient(145deg, #ffffff, #f3f5f8 52%, #e9edf2);
+}
+
+/* Light mode overlay */
+[data-theme="light"] .agv-section .agv-overlay {
+  background:
+    radial-gradient(circle at center,
+      rgba(255,255,255,.05),
+      rgba(255,255,255,.12) 40%,
+      rgba(255,255,255,.22) 100%),
+    linear-gradient(to bottom,
+      rgba(255,255,255,.10),
+      rgba(255,255,255,.08),
+      rgba(255,255,255,.18));
+}
+
+/* Heading */
+[data-theme="light"] .agv-heading h2 {
+  color: #171717;
+}
+
+[data-theme="light"] .agv-subtitle {
+  color: #555555;
+}
+
+/* Product cards */
+[data-theme="light"] .agv-card {
+  background: rgba(255,255,255,.96);
+  border: 1px solid #dddddd;
+  box-shadow: 0 8px 25px rgba(0,0,0,.07);
+}
+
+[data-theme="light"] .agv-card:hover {
+  border-color: #ff5a1f;
+  box-shadow: 0 22px 42px rgba(255,90,31,.15);
+}
+
+/* Product image */
+[data-theme="light"] .agv-image {
+  background: #eeeeee;
+}
+
+/* Product information */
+[data-theme="light"] .agv-content h3 {
+  color: #171717;
+}
+
+[data-theme="light"] .agv-section .variant {
+  color: #666666;
+}
+
+/* Divider */
+[data-theme="light"] .agv-section .divider {
+  background: #dddddd;
+}
+
+/* Price */
+[data-theme="light"] .agv-bottom strong {
+  color: #171717;
+}
+
+/* View button — preserve orange branding */
+[data-theme="light"] .agv-section .view-btn {
+  background: transparent;
+  color: #ff5a1f;
+  border: 1px solid #ff5a1f;
+}
+
+[data-theme="light"] .agv-section .view-btn:hover {
+  background: #ff5a1f;
+  color: #ffffff;
+}
+
+/* Orange brand label */
+[data-theme="light"] .agv-section .brand {
+  color: #ff5a1f;
+}
+
+/* =========================================================
+   SYSTEM THEME
+   Follows operating-system preference when System is selected
+========================================================= */
+
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] .agv-section {
+    color: #222222;
+    background:
+      radial-gradient(circle at 15% 12%, rgba(255,90,31,.07), transparent 28%),
+      radial-gradient(circle at 85% 75%, rgba(0,105,180,.05), transparent 30%),
+      linear-gradient(145deg, #ffffff, #f3f5f8 52%, #e9edf2);
+  }
+
+  [data-theme="system"] .agv-section .agv-overlay {
+    background: rgba(255,255,255,.12);
+  }
+
+  [data-theme="system"] .agv-card {
+    background: rgba(255,255,255,.96);
+    border-color: #dddddd;
+  }
+
+  [data-theme="system"] .agv-heading h2,
+  [data-theme="system"] .agv-content h3,
+  [data-theme="system"] .agv-bottom strong {
+    color: #171717;
+  }
+
+  [data-theme="system"] .agv-subtitle {
+    color: #555555;
+  }
+
+  [data-theme="system"] .agv-section .variant {
+    color: #666666;
+  }
+
+  [data-theme="system"] .agv-section .divider {
+    background: #dddddd;
+  }
+
+  [data-theme="system"] .agv-image {
+    background: #eeeeee;
+  }
+
+  [data-theme="system"] .agv-section .view-btn {
+    color: #ff5a1f;
+    border-color: #ff5a1f;
+  }
+
+  [data-theme="system"] .agv-section .view-btn:hover {
+    background: #ff5a1f;
+    color: #ffffff;
+  }
+}

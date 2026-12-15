@@ -3428,3 +3428,336 @@ html {
   .products-page .brand-marquee-heading { gap: 10px; padding: 0 12px; }
   .products-page .marquee-line { flex: 1; min-width: 0; }
 }
+
+/* =========================================================
+   SNM MOTOVERSE — PRODUCTS PAGE THEME SUPPORT
+   Add this block at the VERY END of Products.css
+========================================================= */
+
+/* Main page */
+.products-page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Main page sections */
+.products-page .product-categories,
+.products-page .featured-section,
+.products-page .brand-marquee-section,
+.products-page .brand-showcase,
+.products-page .why-snm-section,
+.products-page .product-list-section,
+.products-page .favourites-section,
+.products-page .reviews-section,
+.products-page .ride-gallery-section,
+.products-page .products-footer {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Section headings */
+.products-page .products-heading h2,
+.products-page .section-heading-center h2,
+.products-page .brand-marquee-heading h2,
+.products-page .brand-content h2,
+.products-page .product-list-heading h2,
+.products-page .gallery-heading h2,
+.products-page .visit-store-content h2,
+.products-page .footer-column h3 {
+  color: var(--text-primary);
+}
+
+.products-page .products-description,
+.products-page .section-heading-center p,
+.products-page .product-info p,
+.products-page .featured-product-info p,
+.products-page .small-product-info p,
+.products-page .why-card p,
+.products-page .review-card p,
+.products-page .visit-store-description,
+.products-page .store-detail p,
+.products-page .footer-description,
+.products-page .footer-tagline,
+.products-page .footer-store p,
+.products-page .footer-bottom p {
+  color: var(--text-secondary);
+}
+
+/* Category cards */
+.products-page .product-category {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+.products-page .product-info h3 {
+  color: var(--text-primary);
+}
+
+/* Keep product image areas neutral */
+.products-page .product-image,
+.products-page .featured-image,
+.products-page .small-product-image {
+  background: var(--bg-tertiary);
+}
+
+/* Featured product cards */
+.products-page .featured-product-card,
+.products-page .small-product-card {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+.products-page .featured-product-info h3,
+.products-page .small-product-info h3,
+.products-page .product-bottom-row strong,
+.products-page .small-product-info strong {
+  color: var(--text-primary);
+}
+
+/* Product buttons — preserve the orange brand colour */
+.products-page .view-all-button,
+.products-page .product-bottom-row button,
+.products-page .small-view-product,
+.products-page .brand-button,
+.products-page .road-button,
+.products-page .google-review-button,
+.products-page .instagram-button,
+.products-page .store-button,
+.products-page .whatsapp-button {
+  border-color: #ff3b00;
+}
+
+/* Brand cards and benefits */
+.products-page .moving-brand-card,
+.products-page .why-card {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+.products-page .why-card h3 {
+  color: var(--text-primary);
+}
+
+/* Reviews */
+.products-page .review-card {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+.products-page .review-top h3 {
+  color: var(--text-primary);
+}
+
+.products-page .review-top small,
+.products-page .review-date {
+  color: var(--text-muted);
+}
+
+/* Store information */
+.products-page .visit-store-section {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.products-page .store-detail strong,
+.products-page .store-map-header h3 {
+  color: var(--text-primary);
+}
+
+.products-page .store-map-wrapper {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+.products-page .store-map-header {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* Newsletter and WhatsApp area */
+.products-page .whatsapp-strip {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.products-page .whatsapp-message p,
+.products-page .whatsapp-action small {
+  color: var(--text-secondary);
+}
+
+.products-page .newsletter-box input {
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.products-page .newsletter-box input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Footer */
+.products-page .products-footer {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.products-page .footer-column a,
+.products-page .footer-bottom-links span {
+  color: var(--text-secondary);
+}
+
+.products-page .footer-column a:hover,
+.products-page .footer-bottom-links a:hover {
+  color: #ff3b00;
+}
+
+/* Borders and separators */
+.products-page .review-card,
+.products-page .why-card,
+.products-page .featured-product-card,
+.products-page .small-product-card,
+.products-page .product-category,
+.products-page .moving-brand-card,
+.products-page .store-map-wrapper {
+  border-color: var(--border-color);
+}
+
+/* Smooth theme changes */
+.products-page .product-category,
+.products-page .featured-product-card,
+.products-page .small-product-card,
+.products-page .why-card,
+.products-page .review-card,
+.products-page .moving-brand-card,
+.products-page .store-map-wrapper,
+.products-page .visit-store-section,
+.products-page .whatsapp-strip,
+.products-page .products-footer {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* =========================================================
+   LIGHT THEME — PRODUCTS PAGE
+========================================================= */
+
+[data-theme="light"] .products-page {
+  background: #ffffff;
+  color: #222222;
+}
+
+[data-theme="light"] .products-page .product-categories,
+[data-theme="light"] .products-page .featured-section,
+[data-theme="light"] .products-page .brand-marquee-section,
+[data-theme="light"] .products-page .brand-showcase,
+[data-theme="light"] .products-page .why-snm-section,
+[data-theme="light"] .products-page .product-list-section,
+[data-theme="light"] .products-page .favourites-section,
+[data-theme="light"] .products-page .reviews-section,
+[data-theme="light"] .products-page .ride-gallery-section {
+  background: var(--bg-primary);
+}
+
+[data-theme="light"] .products-page .products-heading h2,
+[data-theme="light"] .products-page .section-heading-center h2,
+[data-theme="light"] .products-page .brand-marquee-heading h2,
+[data-theme="light"] .products-page .brand-content h2,
+[data-theme="light"] .products-page .product-list-heading h2,
+[data-theme="light"] .products-page .gallery-heading h2,
+[data-theme="light"] .products-page .visit-store-content h2,
+[data-theme="light"] .products-page .product-info h3,
+[data-theme="light"] .products-page .featured-product-info h3,
+[data-theme="light"] .products-page .small-product-info h3,
+[data-theme="light"] .products-page .why-card h3,
+[data-theme="light"] .products-page .review-top h3,
+[data-theme="light"] .products-page .store-detail strong,
+[data-theme="light"] .products-page .footer-column h3 {
+  color: #222222;
+}
+
+[data-theme="light"] .products-page .product-category,
+[data-theme="light"] .products-page .featured-product-card,
+[data-theme="light"] .products-page .small-product-card,
+[data-theme="light"] .products-page .moving-brand-card,
+[data-theme="light"] .products-page .why-card,
+[data-theme="light"] .products-page .review-card,
+[data-theme="light"] .products-page .store-map-wrapper {
+  background: #ffffff;
+  border-color: #dddddd;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .products-page .product-image,
+[data-theme="light"] .products-page .featured-image,
+[data-theme="light"] .products-page .small-product-image {
+  background: #f1f1f1;
+}
+
+[data-theme="light"] .products-page .products-description,
+[data-theme="light"] .products-page .section-heading-center p,
+[data-theme="light"] .products-page .product-info p,
+[data-theme="light"] .products-page .featured-product-info p,
+[data-theme="light"] .products-page .small-product-info p,
+[data-theme="light"] .products-page .why-card p,
+[data-theme="light"] .products-page .review-card p,
+[data-theme="light"] .products-page .visit-store-description,
+[data-theme="light"] .products-page .store-detail p,
+[data-theme="light"] .products-page .footer-description,
+[data-theme="light"] .products-page .footer-tagline,
+[data-theme="light"] .products-page .footer-store p,
+[data-theme="light"] .products-page .footer-bottom p {
+  color: #555555;
+}
+
+[data-theme="light"] .products-page .product-bottom-row strong,
+[data-theme="light"] .products-page .small-product-info strong {
+  color: #222222;
+}
+
+[data-theme="light"] .products-page .visit-store-section,
+[data-theme="light"] .products-page .whatsapp-strip,
+[data-theme="light"] .products-page .products-footer {
+  background: #f5f5f5;
+  color: #222222;
+}
+
+[data-theme="light"] .products-page .store-map-header {
+  background: #eeeeee;
+  color: #222222;
+}
+
+[data-theme="light"] .products-page .store-map-header h3 {
+  color: #222222;
+}
+
+[data-theme="light"] .products-page .newsletter-box input {
+  background: #ffffff;
+  color: #222222;
+  border-color: #cccccc;
+}
+
+[data-theme="light"] .products-page .newsletter-box input::placeholder {
+  color: #777777;
+}
+
+[data-theme="light"] .products-page .footer-column a,
+[data-theme="light"] .products-page .footer-bottom-links span {
+  color: #555555;
+}
+
+/* Keep text readable on image overlays and orange buttons */
+[data-theme="light"] .products-page .brand-content,
+[data-theme="light"] .products-page .brand-content *,
+[data-theme="light"] .products-page .road-cta-overlay,
+[data-theme="light"] .products-page .road-cta-overlay *,
+[data-theme="light"] .products-page .product-badge,
+[data-theme="light"] .products-page .small-product-badge,
+[data-theme="light"] .products-page .store-button,
+[data-theme="light"] .products-page .whatsapp-button {
+  color: #ffffff;
+}

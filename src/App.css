@@ -1,3 +1,8 @@
+
+/* ================================
+   GLOBAL APPLICATION STYLING
+================================ */
+
 html {
   scroll-behavior: smooth;
 }
@@ -6,28 +11,72 @@ html {
   scroll-margin-top: 90px;
 }
 
+/* ================================
+   CUSTOM CURSOR
+================================ */
+
 * {
   cursor: var(--cursor);
 }
 
+/* ================================
+   THEME TRANSITIONS
+================================ */
 
-/* Shared responsive foundation */
-*, *::before, *::after {
+body,
+#root,
+main,
+section,
+header,
+footer,
+nav {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* ================================
+   THEME BASE COLORS
+================================ */
+
+body,
+#root {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* ================================
+   SHARED RESPONSIVE FOUNDATION
+================================ */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body, #root {
+html,
+body,
+#root {
   width: 100%;
   min-width: 0;
   margin: 0;
 }
 
+/* ================================
+   MOBILE OPTIMISATION
+================================ */
+
 @media (max-width: 768px) {
-  img, video {
+  img,
+  video {
     max-width: 100%;
   }
 
-  input, select, textarea {
+  input,
+  select,
+  textarea {
     font-size: 16px;
   }
 
@@ -36,14 +85,28 @@ html, body, #root {
   }
 }
 
+/* ================================
+   TOUCHSCREEN CURSOR
+================================ */
+
 @media (pointer: coarse) {
   * {
     cursor: auto;
   }
 }
 
+/* ================================
+   ACCESSIBILITY
+================================ */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }

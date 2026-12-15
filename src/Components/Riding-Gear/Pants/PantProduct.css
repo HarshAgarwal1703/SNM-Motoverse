@@ -532,3 +532,180 @@
   }
 
 }
+
+
+/* =======================================================
+   SNM MOTOVERSE — INDIVIDUAL PANTS PRODUCT THEME
+   ======================================================= */
+
+/* LIGHT MODE */
+
+html[data-theme="light"] .pant-page {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,77,0,.05), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(0,80,160,.04), transparent 35%),
+    #f5f6f8;
+  color: #20252b;
+}
+
+html[data-theme="light"] .breadcrumb {
+  color: #68717c;
+}
+
+html[data-theme="light"] .breadcrumb a {
+  color: #252a30;
+}
+
+html[data-theme="light"] .info h1,
+html[data-theme="light"] .info h2,
+html[data-theme="light"] .feature-title h2,
+html[data-theme="light"] .feature h3 {
+  color: #171b20;
+}
+
+html[data-theme="light"] .info h3 {
+  color: #68727e;
+}
+
+html[data-theme="light"] .price {
+  color: #171b20;
+}
+
+html[data-theme="light"] .price span {
+  color: #737d88;
+}
+
+html[data-theme="light"] .spec {
+  background: #ffffff;
+  border-color: #dce1e7;
+}
+
+html[data-theme="light"] .spec h4 {
+  color: #252a30;
+}
+
+html[data-theme="light"] .sizes button {
+  background: #ffffff;
+  color: #252a30;
+  border-color: #cbd2da;
+}
+
+html[data-theme="light"] .about p {
+  color: #59636e;
+}
+
+html[data-theme="light"] .feature {
+  background: linear-gradient(145deg, #ffffff, #f0f2f5);
+  border-color: #dce1e7;
+}
+
+html[data-theme="light"] .feature p {
+  color: #626c77;
+}
+
+html[data-theme="light"] .note {
+  background: rgba(255,77,0,.06);
+  color: #555e68;
+}
+
+html[data-theme="light"] .main-image {
+  border-color: #d5dce4;
+  box-shadow: 0 20px 50px rgba(0,0,0,.10);
+}
+
+
+/* DARK MODE */
+
+html[data-theme="dark"] .pant-page {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,77,0,.08), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(0,80,160,.08), transparent 35%),
+    #090c10;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .breadcrumb {
+  color: #9aa3ad;
+}
+
+html[data-theme="dark"] .breadcrumb a {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .info h1,
+html[data-theme="dark"] .info h2,
+html[data-theme="dark"] .feature-title h2,
+html[data-theme="dark"] .feature h3 {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .info h3 {
+  color: #aab3bc;
+}
+
+html[data-theme="dark"] .price {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .spec {
+  background: #11161c;
+  border-color: #283039;
+}
+
+html[data-theme="dark"] .spec h4 {
+  color: #dce2e8;
+}
+
+html[data-theme="dark"] .sizes button {
+  background: #0d1217;
+  color: #ffffff;
+  border-color: #39414a;
+}
+
+html[data-theme="dark"] .about p {
+  color: #b5bec8;
+}
+
+html[data-theme="dark"] .feature {
+  background: linear-gradient(145deg, #171d24, #10151b);
+  border-color: #2b333b;
+}
+
+html[data-theme="dark"] .feature p {
+  color: #9ca6b0;
+}
+
+html[data-theme="dark"] .note {
+  background: rgba(255,77,0,.06);
+  color: #b8c1cb;
+}
+
+html[data-theme="dark"] .main-image {
+  border-color: #2f3740;
+}
+
+
+/* SHARED ORANGE BRANDING */
+
+html[data-theme] .brand,
+html[data-theme] .spec small,
+html[data-theme] .sizes-section p,
+html[data-theme] .feature-title span {
+  color: #ff4d00;
+}
+
+
+/* SMOOTH TRANSITIONS */
+
+.pant-page,
+.spec,
+.feature,
+.sizes button,
+.main-image,
+.info,
+.breadcrumb {
+  transition:
+    background-color .3s ease,
+    color .3s ease,
+    border-color .3s ease;
+}

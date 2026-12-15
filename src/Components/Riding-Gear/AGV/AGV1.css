@@ -776,3 +776,409 @@
 @media(max-width:420px){
   .agv-thumbnails button{flex:0 0 60px;}
 }
+
+/* =========================================================
+   SNM MOTOVERSE — AGV PRODUCT DETAIL THEME
+   Add at the VERY END of AGV1.css
+========================================================= */
+
+/* ---------- DARK THEME ---------- */
+
+html[data-theme="dark"] .agv-product-page {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,59,0,.08), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(0,80,160,.08), transparent 35%),
+    #090c10;
+  color: #ffffff;
+}
+
+/* ---------- LIGHT THEME ---------- */
+
+html[data-theme="light"] .agv-product-page {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,59,0,.045), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(0,80,160,.035), transparent 35%),
+    #f5f6f8;
+  color: #222222;
+}
+
+/* ---------- BREADCRUMB ---------- */
+
+html[data-theme="light"] .agv-product-page .agv-breadcrumb {
+  color: #777777;
+}
+
+html[data-theme="light"] .agv-product-page .agv-breadcrumb a {
+  color: #333333;
+}
+
+html[data-theme="light"] .agv-product-page .agv-breadcrumb a:hover {
+  color: #ff3b00;
+}
+
+/* ---------- PRODUCT GALLERY ---------- */
+
+html[data-theme="light"] .agv-product-page .agv-thumbnails img {
+  border-color: #d5d9de;
+  background: #ffffff;
+}
+
+html[data-theme="light"] .agv-product-page .agv-thumbnails img.active {
+  border-color: #ff3b00;
+  box-shadow: 0 0 0 2px #ff3b00;
+}
+
+html[data-theme="light"] .agv-product-page .agv-thumbnails button {
+  background: #ffffff;
+  border-color: #d5d9de;
+}
+
+html[data-theme="light"] .agv-product-page .agv-thumbnails button.active {
+  border-color: #ff3b00;
+}
+
+/* Main product image background */
+html[data-theme="light"] .agv-product-page .agv-main-image {
+  background:
+    radial-gradient(circle at center, #ffffff 0%, #edf0f3 55%, #e2e6eb 100%);
+  border-color: #d9dde2;
+  box-shadow: 0 20px 55px rgba(0,0,0,.09);
+}
+
+/* ---------- IMAGE CONTROLS ---------- */
+
+html[data-theme="light"] .agv-product-page .agv-arrow {
+  background: rgba(255,255,255,.9);
+  color: #222222;
+  border-color: #cccccc;
+}
+
+html[data-theme="light"] .agv-product-page .agv-arrow:hover {
+  background: #ff3b00;
+  color: #ffffff;
+  border-color: #ff3b00;
+}
+
+html[data-theme="light"] .agv-product-page .agv-counter {
+  background: rgba(0,0,0,.72);
+  color: #ffffff;
+}
+
+/* Keep zoom label readable over product images */
+html[data-theme="light"] .agv-product-page .zoom-tag {
+  background: rgba(0,0,0,.75);
+  color: #ffffff;
+}
+
+/* ---------- PRODUCT INFORMATION ---------- */
+
+html[data-theme="light"] .agv-product-page .agv-info h1 {
+  color: #171717;
+}
+
+html[data-theme="light"] .agv-product-page .agv-info h3 {
+  color: #555555;
+}
+
+html[data-theme="light"] .agv-product-page .agv-info .brand {
+  color: #ff3b00;
+}
+
+html[data-theme="light"] .agv-product-page .price {
+  color: #171717;
+}
+
+html[data-theme="light"] .agv-product-page .price span {
+  color: #777777;
+}
+
+/* ---------- STATUS BADGE ---------- */
+
+html[data-theme="light"] .agv-product-page .status {
+  background: rgba(35,150,70,.09);
+  border-color: rgba(35,150,70,.35);
+  color: #218443;
+}
+
+/* ---------- SPECIFICATIONS ---------- */
+
+html[data-theme="light"] .agv-product-page .spec-box {
+  background: #ffffff;
+  border-color: #dfe2e6;
+  box-shadow: 0 3px 12px rgba(0,0,0,.035);
+}
+
+html[data-theme="light"] .agv-product-page .spec-box h4 {
+  color: #333333;
+}
+
+html[data-theme="light"] .agv-product-page .spec-box small {
+  color: #ff3b00;
+}
+
+/* ---------- SIZES ---------- */
+
+html[data-theme="light"] .agv-product-page .size-section h2 {
+  color: #222222;
+}
+
+html[data-theme="light"] .agv-product-page .sizes button {
+  background: #ffffff;
+  color: #333333;
+  border-color: #d0d5db;
+}
+
+html[data-theme="light"] .agv-product-page .sizes button:hover {
+  border-color: #ff3b00;
+}
+
+html[data-theme="light"] .agv-product-page .sizes button.active {
+  background: rgba(255,59,0,.08);
+  border-color: #ff3b00;
+  color: #ff3b00;
+}
+
+html[data-theme="light"] .agv-product-page .sizes button.unavailable,
+html[data-theme="light"] .agv-product-page .sizes button:disabled {
+  background: #eeeeee;
+  color: #999999;
+  border-color: #dddddd;
+}
+
+html[data-theme="light"] .agv-product-page .sizes button.unavailable::after,
+html[data-theme="light"] .agv-product-page .sizes button:disabled::after {
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    #999999 calc(50% - 1px),
+    #999999 calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+}
+
+html[data-theme="light"] .agv-product-page .size-section p {
+  color: #ff3b00;
+}
+
+/* ---------- ABOUT PRODUCT ---------- */
+
+html[data-theme="light"] .agv-product-page .about h2 {
+  color: #171717;
+}
+
+html[data-theme="light"] .agv-product-page .about p {
+  color: #555555;
+}
+
+/* ---------- FEATURES ---------- */
+
+html[data-theme="light"] .agv-product-page .features-title h2 {
+  color: #171717;
+}
+
+html[data-theme="light"] .agv-product-page .features-title span {
+  color: #ff3b00;
+}
+
+html[data-theme="light"] .agv-product-page .feature {
+  background: linear-gradient(145deg, #ffffff, #f0f2f5);
+  border-color: #dfe2e6;
+}
+
+html[data-theme="light"] .agv-product-page .feature h3 {
+  color: #222222;
+}
+
+html[data-theme="light"] .agv-product-page .feature p {
+  color: #666666;
+}
+
+html[data-theme="light"] .agv-product-page .feature:hover {
+  border-color: #ff3b00;
+}
+
+/* ---------- PRODUCT NOTE ---------- */
+
+html[data-theme="light"] .agv-product-page .note {
+  background: rgba(255,59,0,.055);
+  border-left-color: #ff3b00;
+  color: #555555;
+}
+
+/* ---------- CONTACT DROPDOWN ---------- */
+
+html[data-theme="light"] .agv-product-page .contact-popup {
+  background: #ffffff;
+  border-color: #ff3b00;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+html[data-theme="light"] .agv-product-page .contact-popup a {
+  color: #333333;
+  border-bottom-color: #e5e5e5;
+}
+
+html[data-theme="light"] .agv-product-page .contact-popup a:hover {
+  background: #ff3b00;
+  color: #ffffff;
+}
+
+/* ---------- BUTTONS ---------- */
+
+html[data-theme="light"] .agv-product-page .contact-btn {
+  background: #ff3b00;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .agv-product-page .contact-btn:hover {
+  background: #e63200;
+}
+
+html[data-theme="light"] .agv-product-page .back-btn {
+  color: #ff3b00;
+  border-color: #ff3b00;
+}
+
+html[data-theme="light"] .agv-product-page .back-btn:hover {
+  background: #ff3b00;
+  color: #ffffff;
+}
+
+/* ---------- EXTRA PRODUCT DETAILS ---------- */
+
+html[data-theme="light"] .agv-product-page .agv-extra {
+  border-top-color: #d9dde2;
+}
+
+html[data-theme="light"] .agv-product-page .agv-extra-heading h2 {
+  color: #171717;
+}
+
+html[data-theme="light"] .agv-product-page .agv-extra-heading p {
+  color: #555555;
+}
+
+html[data-theme="light"] .agv-product-page .agv-detail {
+  background: #ffffff;
+  border-color: #dfe2e6;
+  box-shadow: 0 4px 16px rgba(0,0,0,.04);
+}
+
+html[data-theme="light"] .agv-product-page .agv-detail h3 {
+  color: #ff3b00;
+}
+
+html[data-theme="light"] .agv-product-page .agv-detail ul {
+  color: #555555;
+}
+
+html[data-theme="light"] .agv-product-page .agv-source-note {
+  color: #777777;
+}
+
+html[data-theme="light"] .agv-product-page .agv-source-note a {
+  color: #ff3b00;
+}
+
+/* ---------- PRODUCT BADGES ---------- */
+
+html[data-theme="light"] .agv-product-page .agv-badges span {
+  color: #e63b0a;
+  background: rgba(255,59,0,.06);
+  border-color: rgba(255,59,0,.25);
+}
+
+/* ---------- SYSTEM LIGHT MODE ---------- */
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] .agv-product-page {
+    background: #f5f6f8;
+    color: #222222;
+  }
+
+  html[data-theme="system"] .agv-product-page .agv-info h1,
+  html[data-theme="system"] .agv-product-page .about h2,
+  html[data-theme="system"] .agv-product-page .features-title h2,
+  html[data-theme="system"] .agv-product-page .agv-extra-heading h2 {
+    color: #171717;
+  }
+
+  html[data-theme="system"] .agv-product-page .agv-info h3,
+  html[data-theme="system"] .agv-product-page .about p,
+  html[data-theme="system"] .agv-product-page .feature p,
+  html[data-theme="system"] .agv-product-page .agv-extra-heading p {
+    color: #555555;
+  }
+
+  html[data-theme="system"] .agv-product-page .price {
+    color: #171717;
+  }
+
+  html[data-theme="system"] .agv-product-page .price span {
+    color: #777777;
+  }
+
+  html[data-theme="system"] .agv-product-page .spec-box,
+  html[data-theme="system"] .agv-product-page .feature,
+  html[data-theme="system"] .agv-product-page .agv-detail {
+    background: #ffffff;
+    border-color: #dfe2e6;
+  }
+
+  html[data-theme="system"] .agv-product-page .spec-box h4,
+  html[data-theme="system"] .agv-product-page .feature h3,
+  html[data-theme="system"] .agv-product-page .agv-detail ul {
+    color: #333333;
+  }
+
+  html[data-theme="system"] .agv-product-page .sizes button {
+    background: #ffffff;
+    color: #333333;
+    border-color: #d0d5db;
+  }
+
+  html[data-theme="system"] .agv-product-page .sizes button.active {
+    color: #ff3b00;
+    border-color: #ff3b00;
+  }
+
+  html[data-theme="system"] .agv-product-page .agv-main-image {
+    background: #edf0f3;
+    border-color: #d9dde2;
+  }
+
+  html[data-theme="system"] .agv-product-page .contact-popup {
+    background: #ffffff;
+  }
+
+  html[data-theme="system"] .agv-product-page .contact-popup a {
+    color: #333333;
+    border-bottom-color: #e5e5e5;
+  }
+
+  html[data-theme="system"] .agv-product-page .agv-extra {
+    border-top-color: #d9dde2;
+  }
+
+  html[data-theme="system"] .agv-product-page .agv-source-note {
+    color: #777777;
+  }
+}
+
+/* ---------- SMOOTH THEME TRANSITIONS ---------- */
+
+.agv-product-page,
+.agv-product-page .agv-main-image,
+.agv-product-page .agv-thumbnails img,
+.agv-product-page .agv-thumbnails button,
+.agv-product-page .spec-box,
+.agv-product-page .sizes button,
+.agv-product-page .feature,
+.agv-product-page .agv-detail,
+.agv-product-page .contact-popup {
+  transition:
+    background-color .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}

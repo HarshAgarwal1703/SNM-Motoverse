@@ -274,3 +274,248 @@
   font-weight:800;
   letter-spacing:.8px;
 }
+
+/* =========================================================
+   SNM MOTOVERSE — BOOTS PAGE THEME SUPPORT
+   Add at the VERY END of Boots.css
+========================================================= */
+
+/* ---------- THEME TRANSITIONS ---------- */
+
+.boots-page,
+.boots-hero,
+.boots-jump a,
+.boots-section,
+.boots-card,
+.boots-content,
+.boots-chips i {
+  transition:
+    background-color .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+/* ---------- DARK MODE ---------- */
+
+html[data-theme="dark"] .boots-page {
+  background: #070b11;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .boots-hero {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,90,31,.14), transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(255,90,31,.08), transparent 35%),
+    linear-gradient(180deg,#111722 0%, #090d14 100%);
+}
+
+html[data-theme="dark"] .boots-hero h1,
+html[data-theme="dark"] .boots-heading h2,
+html[data-theme="dark"] .boots-content h3,
+html[data-theme="dark"] .boots-bottom strong {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .boots-hero p,
+html[data-theme="dark"] .boots-heading p {
+  color: #c2ccd7;
+}
+
+html[data-theme="dark"] .boots-jump a {
+  color: #d3dbe4;
+  border-color: #2a3948;
+}
+
+html[data-theme="dark"] .boots-section + .boots-section {
+  border-top-color: #141e29;
+}
+
+html[data-theme="dark"] .boots-card {
+  background: #0b1118;
+  border-color: #1f2d3c;
+}
+
+html[data-theme="dark"] .boots-content p {
+  color: #aab5c0;
+}
+
+html[data-theme="dark"] .boots-chips i {
+  background: transparent;
+  border-color: #243445;
+  color: #9fb0c1;
+}
+
+/* ---------- LIGHT MODE ---------- */
+
+html[data-theme="light"] .boots-page {
+  background: #f5f6f8;
+  color: #222222;
+}
+
+/* Hero */
+html[data-theme="light"] .boots-hero {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,90,31,.10), transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(255,90,31,.06), transparent 35%),
+    linear-gradient(180deg,#ffffff 0%, #edf0f4 100%);
+}
+
+html[data-theme="light"] .boots-hero h1 {
+  color: #171717;
+}
+
+html[data-theme="light"] .boots-hero p {
+  color: #555555;
+}
+
+/* Brand navigation */
+html[data-theme="light"] .boots-jump a {
+  color: #333333;
+  background: rgba(255,255,255,.85);
+  border-color: #d5d9df;
+}
+
+html[data-theme="light"] .boots-jump a:hover {
+  color: #ff5a1f;
+  background: #ffffff;
+  border-color: #ff5a1f;
+}
+
+/* Brand sections */
+html[data-theme="light"] .boots-section {
+  background: transparent;
+}
+
+html[data-theme="light"] .boots-section + .boots-section {
+  border-top-color: #dfe2e6;
+}
+
+/* Headings */
+html[data-theme="light"] .boots-heading h2 {
+  color: #171717;
+}
+
+html[data-theme="light"] .boots-heading p {
+  color: #666666;
+}
+
+html[data-theme="light"] .boots-heading span {
+  color: #ff5a1f;
+}
+
+/* Product cards */
+html[data-theme="light"] .boots-card {
+  background: #ffffff;
+  border: 1px solid #dfe2e6;
+  box-shadow: 0 5px 20px rgba(0,0,0,.055);
+}
+
+html[data-theme="light"] .boots-card:hover {
+  border-color: #ff5a1f;
+  box-shadow: 0 15px 35px rgba(0,0,0,.10);
+}
+
+/* Product images */
+html[data-theme="light"] .boots-img {
+  background: #eeeeee;
+}
+
+/* Product information */
+html[data-theme="light"] .boots-content h3 {
+  color: #222222;
+}
+
+html[data-theme="light"] .boots-content p {
+  color: #666666;
+}
+
+html[data-theme="light"] .boots-bottom strong {
+  color: #171717;
+}
+
+/* Product badges */
+html[data-theme="light"] .boots-chips i {
+  background: #f5f6f8;
+  border-color: #d9dfe5;
+  color: #555555;
+}
+
+/* Sold out badge */
+html[data-theme="light"] .boots-sold-badge {
+  background: #d81b1b;
+  color: #ffffff;
+}
+
+/* Brand colour */
+html[data-theme="light"] .boots-tag,
+html[data-theme="light"] .boots-heading span,
+html[data-theme="light"] .boots-content > span {
+  color: #ff5a1f;
+}
+
+/* View product link */
+html[data-theme="light"] .boots-view {
+  color: #ff5a1f;
+}
+
+html[data-theme="light"] .boots-view:hover {
+  color: #e63200;
+}
+
+html[data-theme="light"] .boots-view.off {
+  color: #888888;
+}
+
+/* ---------- SYSTEM LIGHT MODE ---------- */
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] .boots-page {
+    background: #f5f6f8;
+    color: #222222;
+  }
+
+  html[data-theme="system"] .boots-hero {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,90,31,.10), transparent 35%),
+      linear-gradient(180deg,#ffffff 0%, #edf0f4 100%);
+  }
+
+  html[data-theme="system"] .boots-hero h1,
+  html[data-theme="system"] .boots-heading h2,
+  html[data-theme="system"] .boots-content h3,
+  html[data-theme="system"] .boots-bottom strong {
+    color: #171717;
+  }
+
+  html[data-theme="system"] .boots-hero p,
+  html[data-theme="system"] .boots-heading p,
+  html[data-theme="system"] .boots-content p {
+    color: #555555;
+  }
+
+  html[data-theme="system"] .boots-jump a {
+    color: #333333;
+    background: #ffffff;
+    border-color: #d5d9df;
+  }
+
+  html[data-theme="system"] .boots-section + .boots-section {
+    border-top-color: #dfe2e6;
+  }
+
+  html[data-theme="system"] .boots-card {
+    background: #ffffff;
+    border-color: #dfe2e6;
+  }
+
+  html[data-theme="system"] .boots-chips i {
+    background: #f5f6f8;
+    border-color: #d9dfe5;
+    color: #555555;
+  }
+
+  html[data-theme="system"] .boots-view {
+    color: #ff5a1f;
+  }
+}

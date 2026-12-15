@@ -1087,3 +1087,208 @@
     grid-template-columns:repeat(2,1fr);
   }
 }
+
+/* =========================================
+   BOOTS PRODUCT PAGE — THEME SUPPORT
+   ========================================= */
+
+/* LIGHT THEME */
+html[data-theme="light"] .boot-product-page {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 59, 0, .06), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(0, 80, 160, .05), transparent 35%),
+    #f5f6f8;
+  color: #171b20;
+}
+
+html[data-theme="light"] .boot-breadcrumb {
+  color: #68717c;
+}
+
+html[data-theme="light"] .boot-breadcrumb a {
+  color: #252a30;
+}
+
+html[data-theme="light"] .boot-main-image {
+  background: radial-gradient(circle at center, #e8edf3 0%, #dce3eb 55%, #cbd4df 100%);
+  border-color: #d4dae2;
+}
+
+html[data-theme="light"] .boot-thumbnails img {
+  border-color: #d0d6de;
+}
+
+html[data-theme="light"] .boot-thumbnails img.active {
+  border-color: #ff3b00;
+}
+
+html[data-theme="light"] .boot-info h1,
+html[data-theme="light"] .boot-features-title h2,
+html[data-theme="light"] .boot-extra-head h2,
+html[data-theme="light"] .boot-protect-main h2,
+html[data-theme="light"] .boot-about h2,
+html[data-theme="light"] .boot-color-section h2,
+html[data-theme="light"] .boot-size-section h2 {
+  color: #171b20;
+}
+
+html[data-theme="light"] .boot-info h3,
+html[data-theme="light"] .boot-tagline,
+html[data-theme="light"] .boot-about p,
+html[data-theme="light"] .boot-feature p,
+html[data-theme="light"] .boot-protect-main p,
+html[data-theme="light"] .boot-detail li,
+html[data-theme="light"] .boot-accordions li {
+  color: #5d6671;
+}
+
+html[data-theme="light"] .boot-price {
+  color: #171b20;
+}
+
+html[data-theme="light"] .boot-spec-box,
+html[data-theme="light"] .boot-feature,
+html[data-theme="light"] .boot-detail,
+html[data-theme="light"] .boot-bestfor em,
+html[data-theme="light"] .boot-accordions details {
+  background: #ffffff;
+  border-color: #dce1e7;
+  color: #252a30;
+}
+
+html[data-theme="light"] .boot-spec-box small,
+html[data-theme="light"] .boot-spec-box h4,
+html[data-theme="light"] .boot-feature h3,
+html[data-theme="light"] .boot-detail h3,
+html[data-theme="light"] .boot-bestfor em {
+  color: #252a30;
+}
+
+html[data-theme="light"] .boot-colors button,
+html[data-theme="light"] .boot-sizes button {
+  background: #ffffff;
+  border-color: #d0d6de;
+  color: #252a30;
+}
+
+html[data-theme="light"] .boot-sizes button small {
+  color: #68717c;
+}
+
+html[data-theme="light"] .boot-sizes button.active,
+html[data-theme="light"] .boot-colors button.active {
+  border-color: #ff3b00;
+}
+
+html[data-theme="light"] .boot-note {
+  background: #fff7f3;
+  color: #5d4035;
+  border-color: #ffd2c2;
+}
+
+html[data-theme="light"] .boot-protect {
+  background: #ffffff;
+  border-color: #dce1e7;
+}
+
+html[data-theme="light"] .boot-levels div {
+  background: #f2f4f7;
+  border-color: #dce1e7;
+}
+
+html[data-theme="light"] .boot-levels b,
+html[data-theme="light"] .boot-levels small {
+  color: #252a30;
+}
+
+html[data-theme="light"] .boot-accordions summary {
+  color: #252a30;
+}
+
+html[data-theme="light"] .boot-accordions details[open] summary {
+  border-bottom-color: #dce1e7;
+}
+
+html[data-theme="light"] .boot-table-wrap th {
+  border-bottom-color: #dce1e7;
+}
+
+html[data-theme="light"] .boot-table-wrap td {
+  color: #505a65;
+  border-bottom-color: #e5e8ed;
+}
+
+html[data-theme="light"] .boot-divider {
+  border-color: #dce1e7;
+}
+
+
+/* DARK THEME */
+html[data-theme="dark"] .boot-product-page {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 59, 0, .08), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(0, 80, 160, .08), transparent 35%),
+    #090c10;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .boot-info h1,
+html[data-theme="dark"] .boot-features-title h2,
+html[data-theme="dark"] .boot-extra-head h2,
+html[data-theme="dark"] .boot-protect-main h2,
+html[data-theme="dark"] .boot-about h2,
+html[data-theme="dark"] .boot-color-section h2,
+html[data-theme="dark"] .boot-size-section h2,
+html[data-theme="dark"] .boot-accordions summary {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .boot-spec-box,
+html[data-theme="dark"] .boot-feature,
+html[data-theme="dark"] .boot-detail,
+html[data-theme="dark"] .boot-bestfor em,
+html[data-theme="dark"] .boot-accordions details {
+  background: #11161c;
+  border-color: #283039;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .boot-colors button,
+html[data-theme="dark"] .boot-sizes button {
+  background: #11161c;
+  border-color: #303841;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .boot-note {
+  background: rgba(255, 59, 0, .08);
+  color: #e4e8ed;
+  border-color: rgba(255, 59, 0, .25);
+}
+
+html[data-theme="dark"] .boot-protect {
+  background: #11161c;
+  border-color: #283039;
+}
+
+html[data-theme="dark"] .boot-levels div {
+  background: #090d12;
+  border-color: #283039;
+}
+
+html[data-theme="dark"] .boot-table-wrap td {
+  color: #cbd0d6;
+  border-bottom-color: #1d2630;
+}
+
+
+/* SYSTEM THEME
+   ThemeContext resolves system preference
+   and sets data-theme to light or dark.
+   These rules are a fallback for browsers. */
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] .boot-product-page {
+    background: #f5f6f8;
+    color: #171b20;
+  }
+}

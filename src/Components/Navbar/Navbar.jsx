@@ -1,10 +1,12 @@
+
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useTheme } from "../../ThemeContext";
 import "./Navbar.css";
 import logo from "../../assets/snm-logo.png";
 import { products as bootProducts } from "../Riding-Gear/Boots/bootsData";
 
-// AGV helmet photos (first photo of each helmet, same files your AGV data uses)
+// AGV helmet photos
 import agvLapMatt from "../../assets/AGV-Helmets/LapMattgrey1.png";
 import agvLion from "../../assets/AGV-Helmets/Lion1.jpg";
 import agvGladiator from "../../assets/AGV-Helmets/Gladiator1.jpg";
@@ -15,7 +17,7 @@ import agvFastlapBlack from "../../assets/AGV-Helmets/FastlapBlack1.jpg";
 import agvFastlapBlue from "../../assets/AGV-Helmets/FastlapBlue1.jpg";
 import agvRossiWinter from "../../assets/AGV-Helmets/RossiW1.jpg";
 
-// LS2 helmet photos (the main photo of each helmet, same files your LS2 data uses)
+// LS2 helmet photos
 import ls2Stream from "../../assets/LS2-Helmets/StreamBY2.jpg";
 import ls2Pioneer from "../../assets/LS2-Helmets/PioneerYellow2.jpg";
 import ls2StormSilver from "../../assets/LS2-Helmets/StormSilver2.jpg";
@@ -27,13 +29,8 @@ import ls2Advant from "../../assets/LS2-Helmets/AdvantX2.jpg";
 
 /* =========================================================
    SEARCH IMAGES
-   Key = product path, value = image shown in the search box.
-   - Images in /src/assets: import them above and put the imported
-     variable here (this is what AGV and LS2 do now).
-   - Images in the /public folder: use "/folder/file.jpg"
-   If an image is missing or the path is wrong, the search box
-   shows the 🏍️ icon instead, so nothing breaks.
 ========================================================= */
+
 const PRODUCT_IMAGES = {
   // AGV helmets
   "/agv/k1s-lap-matte-grey": agvLapMatt,
@@ -67,8 +64,7 @@ const PRODUCT_IMAGES = {
   "/pants/solace-s30": "/images/pants/solace-s30.jpg",
 };
 
-// Searchable catalogue for products that have dedicated React routes.
-// Keep these paths in sync with the product routes in App.jsx.
+// Searchable catalogue for products with dedicated React routes.
 const GLOBAL_PRODUCTS = [
   // AGV helmets
   { name: "AGV K1S LAP MATTE GREY", brand: "AGV", category: "Helmets", path: "/agv/k1s-lap-matte-grey", keywords: "lap matte grey black racing" },
@@ -80,6 +76,7 @@ const GLOBAL_PRODUCTS = [
   { name: "AGV FASTLAP BLACK", brand: "AGV", category: "Helmets", path: "/agv/fastlap-black", keywords: "fastlap grey red" },
   { name: "AGV FASTLAP BLUE", brand: "AGV", category: "Helmets", path: "/agv/fastlap-blue", keywords: "fastlap red blue" },
   { name: "AGV ROSSI WINTER TEST", brand: "AGV", category: "Helmets", path: "/agv/rossi-winter-test", keywords: "rossi limited edition" },
+
   // LS2 helmets
   { name: "LS2 STREAM II", brand: "LS2", category: "Helmets", path: "/ls2/stream-ii", keywords: "stream black yellow" },
   { name: "LS2 MX436 PIONEER II", brand: "LS2", category: "Helmets", path: "/ls2/pioneer-ii", keywords: "pioneer ranghi yellow adventure" },
@@ -89,6 +86,7 @@ const GLOBAL_PRODUCTS = [
   { name: "LS2 FF800 STORM II - GREEN", brand: "LS2", category: "Helmets", path: "/ls2/storm-ii-green", keywords: "storm blue hi viz yellow" },
   { name: "LS2 GODZILLA EVO", brand: "LS2", category: "Helmets", path: "/ls2/godzilla-evo", keywords: "godzilla red" },
   { name: "LS2 FF901 ADVANT X", brand: "LS2", category: "Helmets", path: "/ls2/advant-x", keywords: "advant carbon black" },
+
   // Riding pants
   { name: "DAINESE DRAKE 2 AIR TEX PANT", brand: "DAINESE", category: "Riding Pants", path: "/pants/dainese-drake-2-air-tex", keywords: "drake air tex" },
   { name: "DSG APEX AIR FLOW PANT", brand: "DSG", category: "Riding Pants", path: "/pants/dsg-apex-air-flow", keywords: "apex air flow" },
@@ -98,7 +96,8 @@ const GLOBAL_PRODUCTS = [
   { name: "SOLACE ION AIR PANT V3", brand: "SOLACE", category: "Riding Pants", path: "/pants/solace-ion-air", keywords: "ion air" },
   { name: "SOLACE COOLPRO PANT V3", brand: "SOLACE", category: "Riding Pants", path: "/pants/solace-coolpro", keywords: "coolpro cool pro" },
   { name: "SOLACE S30 PANT V3", brand: "SOLACE", category: "Riding Pants", path: "/pants/solace-s30", keywords: "s30" },
-  // Boots are read directly from the existing bootsData.js source.
+
+  // Boots from bootsData.js
   ...Object.values(bootProducts).map((product) => ({
     name: product.name,
     brand: product.brand,
@@ -109,11 +108,12 @@ const GLOBAL_PRODUCTS = [
   })),
 ].map((product) => ({
   ...product,
-  // Use the product's own image if it has one, otherwise look it up by path.
   image: product.image || PRODUCT_IMAGES[product.path] || "",
 }));
 
 function Navbar() {
+  const { theme, setTheme } = useTheme();
+
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -132,40 +132,64 @@ function Navbar() {
   const navigate = useNavigate();
 
   const closeMenu = () => setOpenMenu(null);
-  const closeNavigation = () => { setOpenMenu(null); setMobileOpen(false); };
 
-  // PRODUCT SEARCH: combine the complete route catalogue with any
-  // product cards rendered on the current page (including homepage sections).
+  const closeNavigation = () => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+  };
+
+  // PRODUCT SEARCH
   const getProductCards = () => {
     const cards = Array.from(
-      document.querySelectorAll("[data-product-card], .product-card, .featured-product-card, .small-product-card, .agv-card")
+      document.querySelectorAll(
+        "[data-product-card], .product-card, .featured-product-card, .small-product-card, .agv-card"
+      )
     );
 
     const pageProducts = cards.map((card, index) => {
       const titleElement = card.querySelector(
         "[data-product-name-display], .product-title, h2, h3, h4"
       );
+
       const name =
         card.getAttribute("data-product-name")?.trim() ||
         titleElement?.textContent?.trim() || "";
+
       if (!name) return null;
 
       const brand =
         card.getAttribute("data-product-brand")?.trim() ||
         card.querySelector("[data-product-brand], .product-brand")?.textContent?.trim() || "";
+
       const category =
         card.getAttribute("data-product-category")?.trim() ||
         card.querySelector("[data-product-category], .product-category")?.textContent?.trim() || "";
+
       const keywords = card.getAttribute("data-product-keywords") || "";
       const image = card.querySelector("img")?.getAttribute("src") || "";
       const link = card.querySelector('a[href^="/"]')?.getAttribute("href") || "";
-      const id = card.id || card.getAttribute("data-product-id") ||
+
+      const id =
+        card.id ||
+        card.getAttribute("data-product-id") ||
         `product-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-      return { name, brand, category, keywords, image, id, card, index, path: link || undefined };
+
+      return {
+        name,
+        brand,
+        category,
+        keywords,
+        image,
+        id,
+        card,
+        index,
+        path: link || undefined,
+      };
     }).filter(Boolean);
 
     const combined = [...GLOBAL_PRODUCTS, ...pageProducts];
     const unique = new Map();
+
     combined.forEach((product) => {
       const key = `${product.name.toLowerCase()}|${product.path || ""}`;
       const existing = unique.get(key);
@@ -173,13 +197,16 @@ function Navbar() {
       if (!existing) {
         unique.set(key, {
           ...product,
-          id: product.id || product.path || `product-${product.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+          id:
+            product.id ||
+            product.path ||
+            `product-${product.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
         });
       } else if (!existing.image && product.image) {
-        // Borrow the image from the on-page card when the catalogue has none.
         existing.image = product.image;
       }
     });
+
     return Array.from(unique.values());
   };
 
@@ -191,14 +218,25 @@ function Navbar() {
       return;
     }
 
-    const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const normalize = (value) =>
+      value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
     const normalizedQuery = normalize(cleanQuery);
-    const queryWords = cleanQuery.split(/\s+/).filter(Boolean).map(normalize);
+    const queryWords = cleanQuery
+      .split(/\s+/)
+      .filter(Boolean)
+      .map(normalize);
+
     const results = getProductCards()
       .filter((product) => {
-        const searchableText = normalize(`${product.name} ${product.brand} ${product.category} ${product.keywords}`);
-        return searchableText.includes(normalizedQuery) ||
-          queryWords.every((word) => searchableText.includes(word));
+        const searchableText = normalize(
+          `${product.name} ${product.brand} ${product.category} ${product.keywords}`
+        );
+
+        return (
+          searchableText.includes(normalizedQuery) ||
+          queryWords.every((word) => searchableText.includes(word))
+        );
       })
       .slice(0, 8);
 
@@ -235,7 +273,6 @@ function Navbar() {
     navigate("/pants");
   };
 
-  // BOOTS PAGE
   const goToBoots = (e) => {
     e?.preventDefault();
     closeNavigation();
@@ -244,6 +281,7 @@ function Navbar() {
   };
 
   // HOMEPAGE SECTIONS
+
   const goToHomeSection = (section, e) => {
     e?.preventDefault();
     closeNavigation();
@@ -257,6 +295,7 @@ function Navbar() {
   };
 
   // DROPDOWN POSITIONING
+
   const positionDropdown = (menu, element) => {
     if (!element || window.innerWidth <= 768) return;
 
@@ -327,13 +366,13 @@ function Navbar() {
   };
 
   // SEARCH PRODUCT SELECTION
+
   const handleSearchSelect = (product) => {
     setSearchQuery("");
     setSearchResults([]);
     setShowSearchResults(false);
     closeNavigation();
 
-    // Products with dedicated pages should open their exact product URL.
     if (product.path) {
       navigate(product.path);
       return;
@@ -346,7 +385,7 @@ function Navbar() {
 
       card.scrollIntoView({
         behavior: "smooth",
-        block: "center"
+        block: "center",
       });
 
       card.classList.add("snm-search-highlight");
@@ -385,6 +424,7 @@ function Navbar() {
   };
 
   // RESIZE HANDLING
+
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 768) setMobileOpen(false);
@@ -393,7 +433,7 @@ function Navbar() {
       const refs = {
         ridingGear: ridingGearRef,
         parts: partsRef,
-        accessories: accessoriesRef
+        accessories: accessoriesRef,
       };
 
       const activeRef = refs[openMenu];
@@ -409,6 +449,7 @@ function Navbar() {
   }, [openMenu]);
 
   // CLOSE DROPDOWN WHEN PAGE CHANGES
+
   useEffect(() => {
     setOpenMenu(null);
     setMobileOpen(false);
@@ -416,6 +457,7 @@ function Navbar() {
   }, [location.pathname]);
 
   // SEARCH RESULT SCROLL AFTER HOMEPAGE LOADS
+
   useEffect(() => {
     if (location.pathname !== "/" || !pendingProductRef.current) return;
 
@@ -433,7 +475,7 @@ function Navbar() {
 
         product.card.scrollIntoView({
           behavior: "smooth",
-          block: "center"
+          block: "center",
         });
 
         product.card.classList.add("snm-search-highlight");
@@ -462,12 +504,14 @@ function Navbar() {
   }, [location.pathname]);
 
   // CLOSE SEARCH WHEN CLICKING OUTSIDE
+
   useEffect(() => {
     const handleOutsideClick = (e) => {
       if (navbarRef.current && !navbarRef.current.contains(e.target)) {
         setMobileOpen(false);
         setOpenMenu(null);
       }
+
       if (searchRef.current && !searchRef.current.contains(e.target)) {
         setShowSearchResults(false);
       }
@@ -480,6 +524,7 @@ function Navbar() {
   }, []);
 
   // CLOSE DROPDOWN WITH ESCAPE
+
   useEffect(() => {
     const handleEscape = (e) => {
       if (e.key === "Escape") {
@@ -505,15 +550,28 @@ function Navbar() {
         />
       </a>
 
-      {/* NAVIGATION */}
-      <button type="button" className="snm-mobile-toggle"
+      {/* MOBILE MENU BUTTON */}
+      <button
+        type="button"
+        className="snm-mobile-toggle"
         aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
-        aria-expanded={mobileOpen} aria-controls="snm-main-navigation"
-        onClick={() => { setMobileOpen(!mobileOpen); setOpenMenu(null); setShowSearchResults(false); }}>
+        aria-expanded={mobileOpen}
+        aria-controls="snm-main-navigation"
+        onClick={() => {
+          setMobileOpen(!mobileOpen);
+          setOpenMenu(null);
+          setShowSearchResults(false);
+        }}
+      >
         <span aria-hidden="true">{mobileOpen ? "×" : "☰"}</span>
         <span>MENU</span>
       </button>
-      <ul id="snm-main-navigation" className={`snm-nav-links ${mobileOpen ? "snm-mobile-open" : ""}`}>
+
+      {/* NAVIGATION */}
+      <ul
+        id="snm-main-navigation"
+        className={`snm-nav-links ${mobileOpen ? "snm-mobile-open" : ""}`}
+      >
 
         {/* HOME */}
         <li>
@@ -540,24 +598,28 @@ function Navbar() {
             openMenu === "ridingGear" ? "menu-open" : ""
           }`}
           onMouseEnter={() => {
-            if (window.innerWidth > 768 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            if (
+              window.innerWidth > 768 &&
+              window.matchMedia("(hover: hover) and (pointer: fine)").matches
+            ) {
               openMenuAt("ridingGear", ridingGearRef);
             }
           }}
           onMouseLeave={() => {
-            if (window.innerWidth > 768 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) closeMenu();
+            if (
+              window.innerWidth > 768 &&
+              window.matchMedia("(hover: hover) and (pointer: fine)").matches
+            ) {
+              closeMenu();
+            }
           }}
         >
           <div className="snm-dropdown-trigger">
-
-            {/* RIDING GEAR IS ONLY A DROPDOWN TRIGGER */}
             <button
               type="button"
               className="snm-nav-menu-button"
               aria-expanded={openMenu === "ridingGear"}
-              onClick={(e) =>
-                toggleMenu("ridingGear", ridingGearRef, e)
-              }
+              onClick={(e) => toggleMenu("ridingGear", ridingGearRef, e)}
             >
               RIDING GEAR
             </button>
@@ -567,126 +629,61 @@ function Navbar() {
               className="snm-arrow-button"
               aria-label="Toggle riding gear menu"
               aria-expanded={openMenu === "ridingGear"}
-              onClick={(e) =>
-                toggleMenu("ridingGear", ridingGearRef, e)
-              }
+              onClick={(e) => toggleMenu("ridingGear", ridingGearRef, e)}
             >
               <span className="snm-arrow">⌄</span>
             </button>
           </div>
 
-          <div
-            className="snm-dropdown-menu"
-            data-dropdown="ridingGear"
-          >
+          <div className="snm-dropdown-menu" data-dropdown="ridingGear">
             <div className="snm-dropdown-column">
               <h3>RIDING GEAR</h3>
-
               <a href="/helmets" onClick={goToHelmets}>Helmets</a>
-
-              <a
-                href="/#jackets"
-                onClick={(e) => goToHomeSection("jackets", e)}
-              >
-                Jackets
-              </a>
-
-              <a href="/pants" onClick={goToPants}>
-                Riding Pants
-              </a>
-
-              {/* BOOTS OPENS ITS OWN PAGE */}
-              <a href="/boots" onClick={goToBoots}>
-                Riding Boots
-              </a>
-
-              <a
-                href="/#suits"
-                onClick={(e) => goToHomeSection("suits", e)}
-              >
-                Riding Suits
-              </a>
+              <a href="/#jackets" onClick={(e) => goToHomeSection("jackets", e)}>Jackets</a>
+              <a href="/pants" onClick={goToPants}>Riding Pants</a>
+              <a href="/boots" onClick={goToBoots}>Riding Boots</a>
+              <a href="/#suits" onClick={(e) => goToHomeSection("suits", e)}>Riding Suits</a>
             </div>
 
             <div className="snm-dropdown-column">
               <h3>PROTECTION</h3>
-
-              <a
-                href="/#knee-protection"
-                onClick={(e) => goToHomeSection("knee-protection", e)}
-              >
-                Knee Protection
-              </a>
-
-              <a
-                href="/#elbow-protection"
-                onClick={(e) => goToHomeSection("elbow-protection", e)}
-              >
-                Elbow Protection
-              </a>
-
-              <a
-                href="/#back-protection"
-                onClick={(e) => goToHomeSection("back-protection", e)}
-              >
-                Back Protection
-              </a>
-
-              <a
-                href="/#chest-protection"
-                onClick={(e) => goToHomeSection("chest-protection", e)}
-              >
-                Chest Protection
-              </a>
-
-              <a
-                href="/#body-armour"
-                onClick={(e) => goToHomeSection("body-armour", e)}
-              >
-                Body Armour
-              </a>
+              <a href="/#knee-protection" onClick={(e) => goToHomeSection("knee-protection", e)}>Knee Protection</a>
+              <a href="/#elbow-protection" onClick={(e) => goToHomeSection("elbow-protection", e)}>Elbow Protection</a>
+              <a href="/#back-protection" onClick={(e) => goToHomeSection("back-protection", e)}>Back Protection</a>
+              <a href="/#chest-protection" onClick={(e) => goToHomeSection("chest-protection", e)}>Chest Protection</a>
+              <a href="/#body-armour" onClick={(e) => goToHomeSection("body-armour", e)}>Body Armour</a>
             </div>
 
             <div className="snm-dropdown-column">
               <h3>FEATURED</h3>
-
-              <a
-                href="/#premium-gear"
-                onClick={(e) => goToHomeSection("premium-gear", e)}
-              >
-                Premium Gear
-              </a>
-
-              <a
-                href="/#new-arrivals"
-                onClick={(e) => goToHomeSection("new-arrivals", e)}
-              >
-                New Arrivals
-              </a>
-
-              <a
-                href="/#best-sellers"
-                onClick={(e) => goToHomeSection("best-sellers", e)}
-              >
-                Best Sellers
-              </a>
+              <a href="/#premium-gear" onClick={(e) => goToHomeSection("premium-gear", e)}>Premium Gear</a>
+              <a href="/#new-arrivals" onClick={(e) => goToHomeSection("new-arrivals", e)}>New Arrivals</a>
+              <a href="/#best-sellers" onClick={(e) => goToHomeSection("best-sellers", e)}>Best Sellers</a>
             </div>
           </div>
         </li>
 
-        {/* PARTS  (GEAR PARTS first, then BIKE PARTS) */}
+        {/* PARTS */}
         <li
           ref={partsRef}
           className={`snm-nav-dropdown ${
             openMenu === "parts" ? "menu-open" : ""
           }`}
           onMouseEnter={() => {
-            if (window.innerWidth > 768 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            if (
+              window.innerWidth > 768 &&
+              window.matchMedia("(hover: hover) and (pointer: fine)").matches
+            ) {
               openMenuAt("parts", partsRef);
             }
           }}
           onMouseLeave={() => {
-            if (window.innerWidth > 768 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) closeMenu();
+            if (
+              window.innerWidth > 768 &&
+              window.matchMedia("(hover: hover) and (pointer: fine)").matches
+            ) {
+              closeMenu();
+            }
           }}
         >
           <div className="snm-dropdown-trigger">
@@ -713,7 +710,6 @@ function Navbar() {
           <div className="snm-dropdown-menu" data-dropdown="parts">
             <div className="snm-dropdown-column">
               <h3>GEAR PARTS</h3>
-
               <a href="/#bags" onClick={(e) => goToHomeSection("bags", e)}>Riding Bags</a>
               <a href="/#gloves" onClick={(e) => goToHomeSection("gloves", e)}>Riding Gloves</a>
               <a href="/#balaclava" onClick={(e) => goToHomeSection("balaclava", e)}>Balaclava</a>
@@ -721,7 +717,6 @@ function Navbar() {
 
             <div className="snm-dropdown-column">
               <h3>BIKE PARTS</h3>
-
               <a href="/#exhaust" onClick={(e) => goToHomeSection("exhaust", e)}>Exhaust</a>
               <a href="/#backseat" onClick={(e) => goToHomeSection("backseat", e)}>Backseat</a>
               <a href="/#mirrors" onClick={(e) => goToHomeSection("mirrors", e)}>Bike Mirrors</a>
@@ -739,12 +734,20 @@ function Navbar() {
             openMenu === "accessories" ? "menu-open" : ""
           }`}
           onMouseEnter={() => {
-            if (window.innerWidth > 768 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            if (
+              window.innerWidth > 768 &&
+              window.matchMedia("(hover: hover) and (pointer: fine)").matches
+            ) {
               openMenuAt("accessories", accessoriesRef);
             }
           }}
           onMouseLeave={() => {
-            if (window.innerWidth > 768 && window.matchMedia("(hover: hover) and (pointer: fine)").matches) closeMenu();
+            if (
+              window.innerWidth > 768 &&
+              window.matchMedia("(hover: hover) and (pointer: fine)").matches
+            ) {
+              closeMenu();
+            }
           }}
         >
           <div className="snm-dropdown-trigger">
@@ -752,9 +755,7 @@ function Navbar() {
               type="button"
               className="snm-nav-menu-button"
               aria-expanded={openMenu === "accessories"}
-              onClick={(e) =>
-                toggleMenu("accessories", accessoriesRef, e)
-              }
+              onClick={(e) => toggleMenu("accessories", accessoriesRef, e)}
             >
               ACCESSORIES
             </button>
@@ -764,21 +765,15 @@ function Navbar() {
               className="snm-arrow-button"
               aria-label="Toggle accessories menu"
               aria-expanded={openMenu === "accessories"}
-              onClick={(e) =>
-                toggleMenu("accessories", accessoriesRef, e)
-              }
+              onClick={(e) => toggleMenu("accessories", accessoriesRef, e)}
             >
               <span className="snm-arrow">⌄</span>
             </button>
           </div>
 
-          <div
-            className="snm-dropdown-menu"
-            data-dropdown="accessories"
-          >
+          <div className="snm-dropdown-menu" data-dropdown="accessories">
             <div className="snm-dropdown-column">
               <h3>RIDING ACCESSORIES</h3>
-
               <a href="/#goggles" onClick={(e) => goToHomeSection("goggles", e)}>Riding Goggles</a>
               <a href="/#neck-warmer" onClick={(e) => goToHomeSection("neck-warmer", e)}>Neck Warmers</a>
               <a href="/#ear-plugs" onClick={(e) => goToHomeSection("ear-plugs", e)}>Ear Plugs</a>
@@ -799,10 +794,7 @@ function Navbar() {
 
       {/* SEARCH BOX */}
       <div className="snm-search-container" ref={searchRef}>
-        <form
-          className="snm-search-form"
-          onSubmit={handleSearchSubmit}
-        >
+        <form className="snm-search-form" onSubmit={handleSearchSubmit}>
           <button
             type="submit"
             className="snm-search-icon"
@@ -883,7 +875,7 @@ function Navbar() {
                         onError={() =>
                           setBrokenImages((prev) => ({
                             ...prev,
-                            [item.image]: true
+                            [item.image]: true,
                           }))
                         }
                       />
@@ -892,9 +884,7 @@ function Navbar() {
                     )}
 
                     <span className="snm-result-details">
-                      <span className="snm-result-name">
-                        {item.name}
-                      </span>
+                      <span className="snm-result-name">{item.name}</span>
 
                       {(item.brand || item.category) && (
                         <span className="snm-result-meta">
@@ -916,6 +906,42 @@ function Navbar() {
             )}
           </div>
         )}
+      </div>
+
+      {/* THEME SELECTOR */}
+      <div className="snm-theme-selector" role="group" aria-label="Website theme">
+        <button
+          type="button"
+          className={`snm-theme-option ${theme === "light" ? "active" : ""}`}
+          onClick={() => setTheme("light")}
+          aria-label="Light theme"
+          aria-pressed={theme === "light"}
+          title="Light mode"
+        >
+          <i className="fas fa-sun" />
+        </button>
+
+        <button
+          type="button"
+          className={`snm-theme-option ${theme === "dark" ? "active" : ""}`}
+          onClick={() => setTheme("dark")}
+          aria-label="Dark theme"
+          aria-pressed={theme === "dark"}
+          title="Dark mode"
+        >
+          <i className="fas fa-moon" />
+        </button>
+
+        <button
+          type="button"
+          className={`snm-theme-option ${theme === "system" ? "active" : ""}`}
+          onClick={() => setTheme("system")}
+          aria-label="System theme"
+          aria-pressed={theme === "system"}
+          title="System mode"
+        >
+          <i className="fas fa-desktop" />
+        </button>
       </div>
     </nav>
   );
