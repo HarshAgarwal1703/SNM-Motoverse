@@ -1,6 +1,6 @@
 import "./Products.css";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // =========================================================
 // PRODUCT CATEGORY IMAGES
@@ -335,6 +335,84 @@ const galleryImages = [
 // PRODUCTS COMPONENT
 // =========================================================
 
+function BrandMarquee() {
+  const track = useRef(null);
+  const offset = useRef(0);
+  const gesture = useRef(null);
+  const resumeAt = useRef(0);
+  const [paused, setPaused] = useState(false);
+
+  const paint = () => {
+    const el = track.current;
+    if (!el) return;
+    const period = el.children[brandPhotos.length]?.offsetLeft - el.children[0]?.offsetLeft;
+    if (!(period > 0)) return;
+    offset.current = ((offset.current % period) + period) % period;
+    el.style.transform = `translate3d(${-offset.current}px, 0, 0)`;
+  };
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame, last = 0;
+    const tick = (now) => {
+      const dt = last ? Math.min(now - last, 50) : 0;
+      last = now;
+      if (!paused && !motion.matches && !gesture.current && now >= resumeAt.current) {
+        offset.current += dt * 0.06;
+        paint();
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    const resize = new ResizeObserver(paint);
+    if (track.current) resize.observe(track.current);
+    return () => { cancelAnimationFrame(frame); resize.disconnect(); };
+  }, [paused]);
+
+  const finish = () => {
+    gesture.current = null;
+    resumeAt.current = performance.now() + 900;
+  };
+
+  return (
+    <>
+      <div className="brand-marquee-wrapper" tabIndex={0}
+        role="region" aria-label="Brand logos. Swipe or use left and right arrow keys."
+        onPointerDown={(e) => {
+          if (!e.isPrimary || e.button !== 0) return;
+          gesture.current = { id: e.pointerId, x: e.clientX };
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => {
+          const g = gesture.current;
+          if (!g || g.id !== e.pointerId) return;
+          offset.current += g.x - e.clientX;
+          g.x = e.clientX;
+          paint();
+        }}
+        onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}
+        onKeyDown={(e) => {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          offset.current += e.key === 'ArrowRight' ? 160 : -160;
+          paint();
+          resumeAt.current = performance.now() + 900;
+        }}>
+        <div className="brand-marquee-track" ref={track}>
+          {Array.from({ length: 4 }, () => brandPhotos).flat().map((brand, index) => (
+            <div className="moving-brand-card" key={index} aria-hidden={index >= brandPhotos.length}>
+              {brand.image && <img src={brand.image} alt={brand.name} draggable={false} />}
+            </div>
+          ))}
+        </div>
+      </div>
+      <button type="button" className="brand-motion-toggle" onClick={() => setPaused(p => !p)}>
+        {paused ? 'Resume logos' : 'Pause logos'}
+      </button>
+    </>
+  );
+}
+
 function Products() {
   const [subscriberEmail, setSubscriberEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState("");
@@ -641,35 +719,7 @@ function Products() {
         </div>
 
 
-        <div className="brand-marquee-wrapper">
-
-          <div className="brand-marquee-track">
-
-            {[...brandPhotos, ...brandPhotos].map(
-              (brand, index) => (
-
-                <div
-                  className="moving-brand-card"
-                  key={index}
-                >
-
-                  {brand.image && (
-
-                    <img
-                      src={brand.image}
-                      alt={brand.name}
-                    />
-
-                  )}
-
-                </div>
-
-              )
-            )}
-
-          </div>
-
-        </div>
+        <BrandMarquee />
 
       </section>
 

@@ -3393,3 +3393,38 @@ html {
   }
 
 }
+/* Swipeable continuous brand marquee */
+.products-page .brand-marquee-wrapper {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  direction: ltr;
+}
+.products-page .brand-marquee-wrapper:active { cursor: grabbing; }
+.products-page .brand-marquee-track {
+  position: relative;
+  animation: none;
+  will-change: transform;
+  transition: none;
+}
+.products-page .moving-brand-card img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.products-page .brand-motion-toggle {
+  display: block;
+  margin: 8px auto 0;
+  min-height: 44px;
+  padding: 6px 14px;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #ff3b00;
+  border-radius: 5px;
+  font-size: 12px;
+}
+@media (max-width: 768px) {
+  .products-page .moving-brand-card { width: clamp(120px, 38vw, 165px); height: 64px; }
+  .products-page .brand-marquee-heading { gap: 10px; padding: 0 12px; }
+  .products-page .marquee-line { flex: 1; min-width: 0; }
+}

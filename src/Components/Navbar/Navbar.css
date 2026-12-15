@@ -1539,8 +1539,9 @@ html {
 .snm-mobile-toggle { display: none; }
 @media (max-width: 768px) {
   .snm-navbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 8px 14px 12px; align-items: center; }
-  .snm-navbar-logo { grid-column: 1; grid-row: 1; width: 140px; max-width: 100%; height: 58px; justify-content: flex-start; }
-  .snm-navbar-logo img { width: 140px; height: 58px; }
+  .snm-navbar-logo { grid-column: 1; grid-row: 1; width: 180px; max-width: 100%; min-width: 0; height: 90px; justify-content: center; overflow: hidden; }
+  .snm-navbar-logo img { width: 100%; height: 90px; max-width: 100%; object-fit: contain; transform: scale(1.5); transform-origin: center; }
+  .snm-navbar-logo img:hover { transform: scale(1.5); }
   .snm-mobile-toggle { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid #555; border-radius: 6px; background: #111416; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
   .snm-mobile-toggle span:first-child { font-size: 24px; line-height: 1; color: #ff3b00; }
   .snm-search-container { grid-column: 1 / -1; grid-row: 2; width: 100%; max-width: none; margin: 0; min-width: 0; }
