@@ -1,3 +1,4 @@
+
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import About from "./pages/About";
@@ -161,38 +162,139 @@ function App() {
 
         {/* ================= AGV PRODUCTS ================= */}
 
-        <Route path="/agv/k1s-lap-matte-grey" element={<><Header /><Navbar /><K1SLAPMATT /></>} />
-        <Route path="/agv/k1s-lion" element={<><Header /><Navbar /><K1SLION /></>} />
-        <Route path="/agv/k1s-gladiator" element={<><Header /><Navbar /><K1SGLADIATOR /></>} />
-        <Route path="/agv/k1s-lyzard" element={<><Header /><Navbar /><K1SLYZARD /></>} />
-        <Route path="/agv/soleluna-2018" element={<><Header /><Navbar /><K1SOLELUNA /></>} />
-        <Route path="/agv/bezzecchi" element={<><Header /><Navbar /><K1SBEZZECCHI /></>} />
-        <Route path="/agv/fastlap-black" element={<><Header /><Navbar /><K1SFASTLAPBLACK /></>} />
-        <Route path="/agv/fastlap-blue" element={<><Header /><Navbar /><K1SFASTLAPBLUE /></>} />
-        <Route path="/agv/rossi-winter-test" element={<><Header /><Navbar /><K1SROSSIWINTER /></>} />
+        <Route
+          path="/agv/k1s-lap-matte-grey"
+          element={<><Header /><Navbar /><K1SLAPMATT /></>}
+        />
+
+        <Route
+          path="/agv/k1s-lion"
+          element={<><Header /><Navbar /><K1SLION /></>}
+        />
+
+        <Route
+          path="/agv/k1s-gladiator"
+          element={<><Header /><Navbar /><K1SGLADIATOR /></>}
+        />
+
+        <Route
+          path="/agv/k1s-lyzard"
+          element={<><Header /><Navbar /><K1SLYZARD /></>}
+        />
+
+        <Route
+          path="/agv/soleluna-2018"
+          element={<><Header /><Navbar /><K1SOLELUNA /></>}
+        />
+
+        <Route
+          path="/agv/bezzecchi"
+          element={<><Header /><Navbar /><K1SBEZZECCHI /></>}
+        />
+
+        <Route
+          path="/agv/fastlap-black"
+          element={<><Header /><Navbar /><K1SFASTLAPBLACK /></>}
+        />
+
+        <Route
+          path="/agv/fastlap-blue"
+          element={<><Header /><Navbar /><K1SFASTLAPBLUE /></>}
+        />
+
+        <Route
+          path="/agv/rossi-winter-test"
+          element={<><Header /><Navbar /><K1SROSSIWINTER /></>}
+        />
 
         {/* ================= LS2 PRODUCTS ================= */}
 
-        <Route path="/ls2/stream-ii" element={<><Header /><Navbar /><LS2BY /></>} />
-        <Route path="/ls2/pioneer-ii" element={<><Header /><Navbar /><LS2PY /></>} />
-        <Route path="/ls2/storm-ii-silver" element={<><Header /><Navbar /><LS2SS /></>} />
-        <Route path="/ls2/storm-ii-black" element={<><Header /><Navbar /><LS2SB /></>} />
-        <Route path="/ls2/vector-ii" element={<><Header /><Navbar /><LS2VW /></>} />
-        <Route path="/ls2/storm-ii-green" element={<><Header /><Navbar /><LS2SG /></>} />
-        <Route path="/ls2/godzilla-evo" element={<><Header /><Navbar /><LS2Godzilla /></>} />
-        <Route path="/ls2/advant-x" element={<><Header /><Navbar /><LS2Advant /></>} />
+        <Route
+          path="/ls2/stream-ii"
+          element={<><Header /><Navbar /><LS2BY /></>}
+        />
+
+        <Route
+          path="/ls2/pioneer-ii"
+          element={<><Header /><Navbar /><LS2PY /></>}
+        />
+
+        <Route
+          path="/ls2/storm-ii-silver"
+          element={<><Header /><Navbar /><LS2SS /></>}
+        />
+
+        <Route
+          path="/ls2/storm-ii-black"
+          element={<><Header /><Navbar /><LS2SB /></>}
+        />
+
+        <Route
+          path="/ls2/vector-ii"
+          element={<><Header /><Navbar /><LS2VW /></>}
+        />
+
+        <Route
+          path="/ls2/storm-ii-green"
+          element={<><Header /><Navbar /><LS2SG /></>}
+        />
+
+        <Route
+          path="/ls2/godzilla-evo"
+          element={<><Header /><Navbar /><LS2Godzilla /></>}
+        />
+
+        <Route
+          path="/ls2/advant-x"
+          element={<><Header /><Navbar /><LS2Advant /></>}
+        />
 
         {/* ================= BOOT PRODUCTS ================= */}
 
-        <Route path="/boots/bbg-ankle" element={<><Header /><Navbar /><BBGAnkle /></>} />
-        <Route path="/boots/bbg-calf" element={<><Header /><Navbar /><BBGCalf /></>} />
-        <Route path="/boots/raida-discover-evo" element={<><Header /><Navbar /><RaidaDiscoverEvo /></>} />
-        <Route path="/boots/raida-trailcraft" element={<><Header /><Navbar /><RaidaTrailCraft /></>} />
-        <Route path="/boots/dsg-gp1" element={<><Header /><Navbar /><DSGGP1 /></>} />
-        <Route path="/boots/dsg-gpx" element={<><Header /><Navbar /><DSGGPX /></>} />
-        <Route path="/boots/tiger-x1-pro" element={<><Header /><Navbar /><TigerX1Pro /></>} />
-        <Route path="/boots/tiger-x2-pro" element={<><Header /><Navbar /><TigerX2Pro /></>} />
-        <Route path="/boots/hanleh-urbano" element={<><Header /><Navbar /><HanlehUrbano /></>} />
+        <Route
+          path="/boots/bbg-ankle"
+          element={<><Header /><Navbar /><BBGAnkle /></>}
+        />
+
+        <Route
+          path="/boots/bbg-calf"
+          element={<><Header /><Navbar /><BBGCalf /></>}
+        />
+
+        <Route
+          path="/boots/raida-discover-evo"
+          element={<><Header /><Navbar /><RaidaDiscoverEvo /></>}
+        />
+
+        <Route
+          path="/boots/raida-trailcraft"
+          element={<><Header /><Navbar /><RaidaTrailCraft /></>}
+        />
+
+        <Route
+          path="/boots/dsg-gp1"
+          element={<><Header /><Navbar /><DSGGP1 /></>}
+        />
+
+        <Route
+          path="/boots/dsg-gpx"
+          element={<><Header /><Navbar /><DSGGPX /></>}
+        />
+
+        <Route
+          path="/boots/tiger-x1-pro"
+          element={<><Header /><Navbar /><TigerX1Pro /></>}
+        />
+
+        <Route
+          path="/boots/tiger-x2-pro"
+          element={<><Header /><Navbar /><TigerX2Pro /></>}
+        />
+
+        <Route
+          path="/boots/hanleh-urbano"
+          element={<><Header /><Navbar /><HanlehUrbano /></>}
+        />
 
         {/* ================= PANT PRODUCTS ================= */}
 

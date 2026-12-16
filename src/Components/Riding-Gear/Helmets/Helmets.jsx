@@ -1,3 +1,4 @@
+
 import "./Helmets.css";
 import { Link } from "react-router-dom";
 
@@ -24,27 +25,137 @@ import RossiW2 from "../../../assets/AGV-Helmets/RossiW2.jpg";
 
 // ================= AGV DATA =================
 const agvProducts = [
-  { name:"K1S LAP MATTE GREY", variant:"BLACK / GREY / RED", price:"₹25,500", image:LapMattgrey2, path:"/agv/k1s-lap-matte-grey"},
-  { name:"K1S LION", variant:"BLACK / RED / WHITE", price:"₹25,500", image:Lion2, path:"/agv/k1s-lion"},
-  { name:"K1S GLADIATOR", variant:"BLACK / GOLD / RED", price:"₹25,500", image:Gladiator2, path:"/agv/k1s-gladiator"},
-  { name:"K1S LYZARD", variant:"BLACK / GREY / RED", price:"₹25,500", image:Lyzard2, path:"/agv/k1s-lyzard"},
-  { name:"SOLELUNA 2018", variant:"MATTE", price:"₹29,500", image:Soleluna2, path:"/agv/soleluna-2018"},
-  { name:"BEZZECCHI", variant:"SPECIAL EDITION", price:"₹25,500", image:Bezzecchi2, path:"/agv/bezzecchi"},
-  { name:"FASTLAP", variant:"BLACK / GREY / RED", price:"₹25,500", image:FastlapBlack2, path:"/agv/fastlap-black"},
-  { name:"FASTLAP", variant:"BLACK / RED / BLUE", price:"₹25,500", image:FastlapBlue2, path:"/agv/fastlap-blue"},
-  { name:"ROSSI WINTER TEST", variant:"LIMITED EDITION", price:"₹29,500", image:RossiW2, path:"/agv/rossi-winter-test"},
+  {
+    name: "K1S LAP MATTE GREY",
+    variant: "BLACK / GREY / RED",
+    price: "₹25,500",
+    image: LapMattgrey2,
+    path: "/agv/k1s-lap-matte-grey",
+  },
+  {
+    name: "K1S LION",
+    variant: "BLACK / RED / WHITE",
+    price: "₹25,500",
+    image: Lion2,
+    path: "/agv/k1s-lion",
+  },
+  {
+    name: "K1S GLADIATOR",
+    variant: "BLACK / GOLD / RED",
+    price: "₹25,500",
+    image: Gladiator2,
+    path: "/agv/k1s-gladiator",
+  },
+  {
+    name: "K1S LYZARD",
+    variant: "BLACK / GREY / RED",
+    price: "₹25,500",
+    image: Lyzard2,
+    path: "/agv/k1s-lyzard",
+  },
+  {
+    name: "SOLELUNA 2018",
+    variant: "MATTE",
+    price: "₹29,500",
+    image: Soleluna2,
+    path: "/agv/soleluna-2018",
+  },
+  {
+    name: "BEZZECCHI",
+    variant: "SPECIAL EDITION",
+    price: "₹25,500",
+    image: Bezzecchi2,
+    path: "/agv/bezzecchi",
+  },
+  {
+    name: "FASTLAP",
+    variant: "BLACK / GREY / RED",
+    price: "₹25,500",
+    image: FastlapBlack2,
+    path: "/agv/fastlap-black",
+  },
+  {
+    name: "FASTLAP",
+    variant: "BLACK / RED / BLUE",
+    price: "₹25,500",
+    image: FastlapBlue2,
+    path: "/agv/fastlap-blue",
+  },
+  {
+    name: "ROSSI WINTER TEST",
+    variant: "LIMITED EDITION",
+    price: "₹29,500",
+    image: RossiW2,
+    path: "/agv/rossi-winter-test",
+  },
 ];
 
 // ================= LS2 DATA =================
 const ls2Products = [
-  {name:"LS2 STREAM II",color:"BLACK / YELLOW",price:"₹7,300",image:StreamBY2,available:true,link:"/ls2/stream-ii"},
-  {name:"LS2 MX436 PIONEER II",color:"RANGIHI-V1S YELLOW",price:"₹9,850",image:PioneerYellow2,available:true,link:"/ls2/pioneer-ii"},
-  {name:"LS2 FF800 STORM II",color:"SPRINTER M SILVER",price:"₹11,300",image:StormSilver2,available:true,link:"/ls2/storm-ii-silver"},
-  {name:"LS2 FF800 STORM II",color:"SOLID GLOSS BLACK",price:"₹11,300",image:StormBlack2,available:true,link:"/ls2/storm-ii-black"},
-  {name:"LS2 FF811 VECTOR II",color:"WHITE FLUO RED",price:"₹19,500",image:VectorWhite2,available:true,link:"/ls2/vector-ii"},
-  {name:"LS2 FF800 STORM II",color:"BLUE / HI-VIZ YELLOW",price:"₹19,500",image:StormGreen2,available:false,link:"/ls2/storm-ii-green"},
-  {name:"LS2 GODZILLA EVO",color:"RED",price:"₹10,500",image:Godzilla3,available:true,link:"/ls2/godzilla-evo"},
-  {name:"LS2 FF901 ADVANT X",color:"CARBON BLACK",price:"₹41,000",image:AdvantX2,available:true,link:"/ls2/advant-x"},
+  {
+    name: "LS2 STREAM II",
+    color: "BLACK / YELLOW",
+    price: "₹7,300",
+    image: StreamBY2,
+    available: true,
+    link: "/ls2/stream-ii",
+  },
+  {
+    name: "LS2 MX436 PIONEER II",
+    color: "RANGIHI-V1S YELLOW",
+    price: "₹9,850",
+    image: PioneerYellow2,
+    available: true,
+    link: "/ls2/pioneer-ii",
+  },
+  {
+    name: "LS2 FF800 STORM II",
+    color: "SPRINTER M SILVER",
+    price: "₹11,300",
+    image: StormSilver2,
+    available: true,
+    link: "/ls2/storm-ii-silver",
+  },
+  {
+    name: "LS2 FF800 STORM II",
+    color: "SOLID GLOSS BLACK",
+    price: "₹11,300",
+    image: StormBlack2,
+    available: true,
+    link: "/ls2/storm-ii-black",
+  },
+  {
+    name: "LS2 FF811 VECTOR II",
+    color: "WHITE FLUO RED",
+    price: "₹19,500",
+    image: VectorWhite2,
+    available: true,
+    link: "/ls2/vector-ii",
+  },
+  {
+    name: "LS2 FF800 STORM II",
+    color: "BLUE / HI-VIZ YELLOW",
+    price: "₹19,500",
+    image: StormGreen2,
+    available: false,
+    link: "/ls2/storm-ii-green",
+  },
+  {
+    name: "LS2 GODZILLA EVO",
+    color: "RED",
+    price: "₹10,500",
+    image: Godzilla3,
+    available: true,
+    link: "/ls2/godzilla-evo",
+  },
+  {
+    name: "LS2 FF901 ADVANT X",
+    color: "CARBON BLACK",
+    price: "₹41,000",
+    image: AdvantX2,
+    available: true,
+    link: "/ls2/advant-x",
+  },
 ];
 
 export default function Helmets() {
@@ -63,10 +174,16 @@ export default function Helmets() {
           Discover the finest selection of AGV and LS2 helmets engineered for
           maximum safety, everyday comfort and racing performance.
         </p>
+
+        {/* Jump to brand */}
+        <div className="helmets-jump">
+          <a href="#agv">AGV</a>
+          <a href="#ls2">LS2</a>
+        </div>
       </section>
 
       {/* ================= AGV ================= */}
-      <section className="helmets-section">
+      <section className="helmets-section" id="agv">
 
         <div className="section-heading">
           <span>AGV HELMETS</span>
@@ -102,7 +219,7 @@ export default function Helmets() {
       </section>
 
       {/* ================= LS2 ================= */}
-      <section className="helmets-section">
+      <section className="helmets-section" id="ls2">
 
         <div className="section-heading">
           <span>LS2 HELMETS</span>
