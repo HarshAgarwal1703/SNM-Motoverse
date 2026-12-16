@@ -1,4 +1,3 @@
-
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import About from "./pages/About";
@@ -43,6 +42,11 @@ import LS2VW from "./Components/Riding-Gear/LS2/LS2VW";
 import LS2SG from "./Components/Riding-Gear/LS2/LS2SG";
 import LS2Godzilla from "./Components/Riding-Gear/LS2/LS2Godzilla";
 import LS2Advant from "./Components/Riding-Gear/LS2/LS2Advant";
+
+// =========================================================
+// NHK
+// =========================================================
+import { nhkRoutes } from "./Components/Riding-Gear/NHK/nhkRoutes";
 
 // =========================================================
 // PANTS
@@ -248,6 +252,16 @@ function App() {
           path="/ls2/advant-x"
           element={<><Header /><Navbar /><LS2Advant /></>}
         />
+
+        {/* ================= NHK (collection + 17 helmets) ================= */}
+
+        {nhkRoutes.map((r) => (
+          <Route
+            key={r.path}
+            path={r.path}
+            element={<><Header /><Navbar />{r.element}</>}
+          />
+        ))}
 
         {/* ================= BOOT PRODUCTS ================= */}
 

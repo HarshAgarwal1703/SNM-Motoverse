@@ -2,6 +2,9 @@
 import "./Helmets.css";
 import { Link } from "react-router-dom";
 
+// ================= NHK =================
+import { products as nhkProducts } from "../NHK/nhkData";
+
 // ================= LS2 =================
 import StreamBY2 from "../../../assets/LS2-Helmets/StreamBY2.jpg";
 import PioneerYellow2 from "../../../assets/LS2-Helmets/PioneerYellow2.jpg";
@@ -158,6 +161,8 @@ const ls2Products = [
   },
 ];
 
+const nhkList = Object.values(nhkProducts);
+
 export default function Helmets() {
   return (
     <section className="helmets-page">
@@ -171,7 +176,7 @@ export default function Helmets() {
         <div className="helmet-line"></div>
 
         <p>
-          Discover the finest selection of AGV and LS2 helmets engineered for
+          Discover the finest selection of AGV, LS2 and NHK helmets engineered for
           maximum safety, everyday comfort and racing performance.
         </p>
 
@@ -179,6 +184,7 @@ export default function Helmets() {
         <div className="helmets-jump">
           <a href="#agv">AGV</a>
           <a href="#ls2">LS2</a>
+          <a href="#nhk">NHK</a>
         </div>
       </section>
 
@@ -258,6 +264,48 @@ export default function Helmets() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* ================= NHK ================= */}
+      <section className="helmets-section" id="nhk">
+
+        <div className="section-heading">
+          <span>NHK HELMETS</span>
+          <h2>NHK HELMET COLLECTION</h2>
+          <p>Race-inspired graphics. Dual visor comfort. Made for the street.</p>
+        </div>
+
+        <div className="ls2-grid">
+          {nhkList.map((p) => {
+            const soldOut = p.colors.every((c) => c.available.length === 0);
+
+            return (
+              <article className="ls2-card" key={p.path}>
+                <div className="ls2-img">
+                  <img src={p.colors[0].images[0]} alt={p.name} loading="lazy" />
+
+                  {soldOut && <div className="sold-badge">SOLD OUT</div>}
+                </div>
+
+                <div className="ls2-content">
+                  <span>NHK HELMETS</span>
+
+                  <h3>{p.name}</h3>
+
+                  <p>{p.colors[0].name}</p>
+
+                  <div className="bottom">
+                    <strong>{p.price}</strong>
+
+                    <Link to={p.path} className="view">
+                      {soldOut ? "SOLD OUT" : "VIEW →"}
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
