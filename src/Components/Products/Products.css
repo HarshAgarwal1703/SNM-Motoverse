@@ -3761,3 +3761,763 @@ html {
 [data-theme="light"] .products-page .whatsapp-button {
   color: #ffffff;
 }
+
+/* =========================================================
+   SNM MOTOVERSE — PRODUCTS PAGE
+   GLOBAL LIGHT / DARK THEME OVERRIDE
+   Add at the VERY END of Products.css
+========================================================= */
+
+/* Default theme: DARK */
+.products-page {
+  --products-bg: #0e1116;
+  --products-section: #11151b;
+  --products-card: #191e25;
+  --products-card-hover: #20262e;
+  --products-image-bg: #090d12;
+
+  --products-heading: #f5f6f8;
+  --products-text: #c4cbd4;
+  --products-muted: #929ba7;
+
+  --products-border: #303741;
+  --products-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+
+  --products-input-bg: #171c23;
+
+  --products-accent: #ff3b00;
+
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+
+  background: var(--products-bg);
+  color: var(--products-heading);
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* LIGHT THEME */
+[data-theme="light"] .products-page {
+  --products-bg: #f4f5f7;
+  --products-section: #f8f9fb;
+  --products-card: #ffffff;
+  --products-card-hover: #f1f3f6;
+  --products-image-bg: #eef0f3;
+
+  --products-heading: #191d23;
+  --products-text: #626c78;
+  --products-muted: #818b97;
+
+  --products-border: #e0e4e9;
+  --products-shadow: 0 7px 22px rgba(25, 35, 45, 0.07);
+
+  --products-input-bg: #ffffff;
+}
+
+/* Main page sections */
+.products-page .product-categories,
+.products-page .featured-section,
+.products-page .brand-marquee-section,
+.products-page .brand-showcase,
+.products-page .why-snm-section,
+.products-page .product-list-section,
+.products-page .favourites-section,
+.products-page .reviews-section,
+.products-page .ride-gallery-section {
+  background: var(--products-bg);
+  color: var(--products-heading);
+}
+
+/* Section headings */
+.products-page .products-heading h2,
+.products-page .section-heading-center h2,
+.products-page .brand-marquee-heading h2,
+.products-page .brand-content h2,
+.products-page .product-list-heading h2,
+.products-page .gallery-heading h2,
+.products-page .visit-store-content h2,
+.products-page .footer-column h3 {
+  color: var(--products-heading);
+  text-shadow: none;
+}
+
+/* Descriptions and secondary text */
+.products-page .products-description,
+.products-page .section-heading-center p,
+.products-page .product-info p,
+.products-page .featured-product-info p,
+.products-page .small-product-info p,
+.products-page .why-card p,
+.products-page .review-card p,
+.products-page .visit-store-description,
+.products-page .store-detail p,
+.products-page .footer-description,
+.products-page .footer-tagline,
+.products-page .footer-store p,
+.products-page .footer-bottom p,
+.products-page .whatsapp-message p,
+.products-page .whatsapp-action small {
+  color: var(--products-text);
+}
+
+/* Category cards */
+.products-page .product-category {
+  background: var(--products-card);
+  border: 1px solid var(--products-border);
+  box-shadow: var(--products-shadow);
+}
+
+.products-page .product-category:hover {
+  background: var(--products-card-hover);
+  border-color: var(--products-accent);
+}
+
+.products-page .product-info h3 {
+  color: var(--products-heading);
+}
+
+.products-page .shop-now {
+  color: var(--products-accent);
+}
+
+/* Product image backgrounds */
+.products-page .product-image,
+.products-page .featured-image,
+.products-page .small-product-image {
+  background: var(--products-image-bg);
+}
+
+/* Featured and small product cards */
+.products-page .featured-product-card,
+.products-page .small-product-card {
+  background: var(--products-card);
+  border: 1px solid var(--products-border);
+  box-shadow: var(--products-shadow);
+}
+
+.products-page .featured-product-card:hover,
+.products-page .small-product-card:hover {
+  background: var(--products-card-hover);
+  border-color: var(--products-accent);
+}
+
+.products-page .featured-product-info h3,
+.products-page .small-product-info h3,
+.products-page .product-bottom-row strong,
+.products-page .small-product-info strong {
+  color: var(--products-heading);
+}
+
+/* Ratings */
+.products-page .rating-row small {
+  color: var(--products-muted);
+}
+
+.products-page .rating-row span {
+  color: #e9b900;
+}
+
+/* Wishlist icons */
+.products-page .wishlist-button,
+.products-page .small-heart {
+  color: var(--products-heading);
+}
+
+.products-page .wishlist-button:hover,
+.products-page .small-heart:hover {
+  color: var(--products-accent);
+}
+
+/* Buttons */
+.products-page .view-all-button,
+.products-page .product-bottom-row button,
+.products-page .small-view-product,
+.products-page .brand-motion-toggle,
+.products-page .road-button,
+.products-page .google-review-button,
+.products-page .instagram-button {
+  color: var(--products-heading);
+  background: transparent;
+  border: 1px solid var(--products-accent);
+}
+
+.products-page .view-all-button:hover,
+.products-page .product-bottom-row button:hover,
+.products-page .small-view-product:hover,
+.products-page .brand-motion-toggle:hover,
+.products-page .road-button:hover,
+.products-page .google-review-button:hover,
+.products-page .instagram-button:hover {
+  background: var(--products-accent);
+  color: #ffffff;
+}
+
+/* Orange-filled buttons */
+.products-page .brand-button,
+.products-page .store-button,
+.products-page .whatsapp-button {
+  background: var(--products-accent);
+  color: #ffffff;
+  border-color: var(--products-accent);
+}
+
+.products-page .brand-button:hover,
+.products-page .store-button:hover,
+.products-page .whatsapp-button:hover {
+  background: #df3300;
+  color: #ffffff;
+}
+
+/* Brand marquee */
+.products-page .moving-brand-card {
+  background: var(--products-card);
+  border: 1px solid var(--products-border);
+  box-shadow: var(--products-shadow);
+}
+
+.products-page .moving-brand-card:hover {
+  border-color: var(--products-accent);
+}
+
+/* Brand showcase image overlays
+   Keep white text because these sections use dark image overlays. */
+.products-page .brand-banner-overlay,
+.products-page .brand-banner-overlay * {
+  color: #ffffff;
+}
+
+.products-page .brand-banner-overlay .brand-label {
+  color: var(--products-accent);
+}
+
+.products-page .brand-banner-overlay .brand-button {
+  color: #ffffff;
+}
+
+/* Why SNM cards */
+.products-page .why-card {
+  background: var(--products-card);
+  border: 1px solid var(--products-border);
+  box-shadow: var(--products-shadow);
+}
+
+.products-page .why-card h3 {
+  color: var(--products-heading);
+}
+
+/* Reviews */
+.products-page .review-card {
+  background: var(--products-card);
+  border: 1px solid var(--products-border);
+  box-shadow: var(--products-shadow);
+}
+
+.products-page .review-top h3 {
+  color: var(--products-heading);
+}
+
+.products-page .review-top small,
+.products-page .review-date {
+  color: var(--products-muted);
+}
+
+/* Gallery */
+.products-page .gallery-photo {
+  background: var(--products-image-bg);
+}
+
+.products-page .gallery-photo img {
+  display: block;
+}
+
+/* Store section */
+.products-page .visit-store-section {
+  background: var(--products-section);
+  color: var(--products-heading);
+}
+
+.products-page .visit-store-content h2 {
+  color: var(--products-heading);
+}
+
+.products-page .store-detail strong {
+  color: var(--products-heading);
+}
+
+.products-page .store-detail p {
+  color: var(--products-text);
+}
+
+.products-page .store-map-wrapper {
+  background: var(--products-card);
+  border: 1px solid var(--products-border);
+  box-shadow: var(--products-shadow);
+}
+
+.products-page .store-map-header {
+  background: var(--products-card-hover);
+  color: var(--products-heading);
+}
+
+.products-page .store-map-header h3 {
+  color: var(--products-heading);
+}
+
+/* WhatsApp strip */
+.products-page .whatsapp-strip {
+  background: var(--products-section);
+  color: var(--products-heading);
+}
+
+.products-page .whatsapp-message h3,
+.products-page .whatsapp-action strong {
+  color: var(--products-heading);
+}
+
+/* Newsletter */
+.products-page .newsletter-box {
+  background: var(--products-card);
+  color: var(--products-heading);
+}
+
+.products-page .newsletter-box h2,
+.products-page .newsletter-box h3,
+.products-page .newsletter-box label {
+  color: var(--products-heading);
+}
+
+.products-page .newsletter-box input {
+  background: var(--products-input-bg);
+  color: var(--products-heading);
+  border: 1px solid var(--products-border);
+}
+
+.products-page .newsletter-box input::placeholder {
+  color: var(--products-muted);
+}
+
+.products-page .newsletter-box input:focus {
+  border-color: var(--products-accent);
+  outline: none;
+}
+
+/* Footer */
+.products-page .products-footer {
+  background: var(--products-section);
+  color: var(--products-heading);
+}
+
+.products-page .footer-column h3 {
+  color: var(--products-heading);
+}
+
+.products-page .footer-column a,
+.products-page .footer-bottom-links span,
+.products-page .footer-bottom-links a {
+  color: var(--products-text);
+}
+
+.products-page .footer-column a:hover,
+.products-page .footer-bottom-links a:hover {
+  color: var(--products-accent);
+}
+
+/* Accent elements */
+.products-page .section-kicker,
+.products-page .brand-small-title,
+.products-page .brand-label {
+  color: var(--products-accent);
+}
+
+/* Borders and separators */
+.products-page .product-category,
+.products-page .featured-product-card,
+.products-page .small-product-card,
+.products-page .moving-brand-card,
+.products-page .why-card,
+.products-page .review-card,
+.products-page .store-map-wrapper {
+  border-color: var(--products-border);
+}
+
+/* Keep orange badges readable in both themes */
+.products-page .product-badge,
+.products-page .small-product-badge {
+  background: var(--products-accent);
+  color: #ffffff;
+}
+
+/* Smooth theme switching */
+.products-page .product-category,
+.products-page .featured-product-card,
+.products-page .small-product-card,
+.products-page .moving-brand-card,
+.products-page .why-card,
+.products-page .review-card,
+.products-page .store-map-wrapper,
+.products-page .visit-store-section,
+.products-page .whatsapp-strip,
+.products-page .products-footer,
+.products-page .newsletter-box,
+.products-page .newsletter-box input {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Mobile safety */
+@media (max-width: 768px) {
+  .products-page {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .products-page .product-category-container,
+  .products-page .featured-products-grid,
+  .products-page .why-snm-grid,
+  .products-page .brand-showcase-container {
+    min-width: 0;
+  }
+
+  .products-page img {
+    max-width: 100%;
+  }
+
+  .products-page input,
+  .products-page button {
+    max-width: 100%;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .products-page *,
+  .products-page *::before,
+  .products-page *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================================
+   FIX: BRIGHT TEXT FOR THREE SECTIONS
+   VISIT STORE + ROAD CTA + GOOGLE REVIEWS
+   ===================================================== */
+
+/* 1. VISIT STORE SECTION */
+.products-page .visit-store-content {
+  background: linear-gradient(145deg, #191e25, #10151b) !important;
+  border: 1px solid #424a55 !important;
+}
+
+.products-page .visit-store-content h2 {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.products-page .visit-store-kicker {
+  color: #ff4b16 !important;
+  opacity: 1 !important;
+}
+
+.products-page .visit-store-description {
+  color: #e1e5eb !important;
+  opacity: 1 !important;
+}
+
+.products-page .store-detail strong {
+  color: #ffffff !important;
+}
+
+.products-page .store-detail p {
+  color: #e1e5eb !important;
+}
+
+.products-page .store-detail-icon {
+  color: #ff4b16 !important;
+}
+
+.products-page .store-button {
+  color: #ffffff !important;
+  background: #ff3b00 !important;
+}
+
+
+/* 2. ROAD IS WAITING SECTION */
+.products-page .road-cta {
+  background-color: #24150f !important;
+}
+
+.products-page .road-cta-overlay {
+  color: #ffffff !important;
+}
+
+.products-page .road-cta-overlay span {
+  color: #ff4b16 !important;
+  opacity: 1 !important;
+}
+
+.products-page .road-cta-overlay h2 {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+}
+
+.products-page .road-cta-overlay p {
+  color: #eeeeee !important;
+  opacity: 1 !important;
+}
+
+.products-page .road-button {
+  color: #ffffff !important;
+  border-color: #ff4b16 !important;
+}
+
+
+/* 3. GOOGLE REVIEWS SECTION */
+.products-page .reviews-section {
+  background: #101318 !important;
+  color: #ffffff !important;
+}
+
+.products-page .reviews-section h2 {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.products-page .reviews-section .google-kicker {
+  color: #6495ff !important;
+  opacity: 1 !important;
+}
+
+.products-page .reviews-section .products-description {
+  color: #e1e5eb !important;
+  opacity: 1 !important;
+}
+
+.products-page .google-rating strong {
+  color: #ffffff !important;
+}
+
+.products-page .google-rating small {
+  color: #cbd1da !important;
+}
+
+.products-page .review-card {
+  background: #191e25 !important;
+  border: 1px solid #39414c !important;
+}
+
+.products-page .review-card h3 {
+  color: #ffffff !important;
+}
+
+.products-page .review-card p {
+  color: #e1e5eb !important;
+  opacity: 1 !important;
+}
+
+.products-page .review-card small,
+.products-page .review-date {
+  color: #b9c2ce !important;
+}
+
+.products-page .review-stars {
+  color: #ffc400 !important;
+}
+
+.products-page .google-review-button {
+  color: #ffffff !important;
+  border-color: #4285f4 !important;
+}
+
+/* =====================================================
+   SNM MOTOVERSE — COMPLETE FOOTER LIGHT MODE FIX
+   Force white text to black in bright mode
+   ===================================================== */
+
+[data-theme="light"] .products-page .products-footer,
+[data-theme="light"] .products-page .whatsapp-strip {
+    color: #222222 !important;
+}
+
+/* All footer text elements */
+[data-theme="light"] .products-page .products-footer *,
+[data-theme="light"] .products-page .whatsapp-strip * {
+    text-shadow: none !important;
+}
+
+/* Headings and general text */
+[data-theme="light"] .products-page .products-footer h1,
+[data-theme="light"] .products-page .products-footer h2,
+[data-theme="light"] .products-page .products-footer h3,
+[data-theme="light"] .products-page .products-footer h4,
+[data-theme="light"] .products-page .products-footer p,
+[data-theme="light"] .products-page .products-footer span,
+[data-theme="light"] .products-page .products-footer strong,
+[data-theme="light"] .products-page .products-footer label,
+[data-theme="light"] .products-page .products-footer small,
+[data-theme="light"] .products-page .products-footer li,
+[data-theme="light"] .products-page .products-footer i,
+[data-theme="light"] .products-page .products-footer em {
+    color: #222222 !important;
+}
+
+/* Footer links */
+[data-theme="light"] .products-page .products-footer a {
+    color: #333333 !important;
+}
+
+[data-theme="light"] .products-page .products-footer a:hover {
+    color: #ff3b00 !important;
+}
+
+/* Brand logo */
+[data-theme="light"] .products-page .footer-logo {
+    color: #171717 !important;
+}
+
+[data-theme="light"] .products-page .footer-logo span {
+    color: #555555 !important;
+}
+
+/* Footer icons */
+[data-theme="light"] .products-page .products-footer svg,
+[data-theme="light"] .products-page .products-footer i {
+    color: #222222 !important;
+}
+
+/* Social icons */
+[data-theme="light"] .products-page .footer-socials a {
+    color: #222222 !important;
+    border-color: #777777 !important;
+    background: transparent !important;
+}
+
+[data-theme="light"] .products-page .footer-socials a:hover,
+[data-theme="light"] .products-page .footer-socials a:hover svg {
+    color: #ffffff !important;
+    background: #ff3b00 !important;
+    border-color: #ff3b00 !important;
+}
+
+/* Footer bottom */
+[data-theme="light"] .products-page .footer-bottom {
+    background: #eeeeee !important;
+    border-top: 1px solid #cccccc !important;
+}
+
+[data-theme="light"] .products-page .footer-bottom *,
+[data-theme="light"] .products-page .footer-bottom-links * {
+    color: #333333 !important;
+}
+
+/* WhatsApp strip */
+[data-theme="light"] .products-page .whatsapp-strip {
+    background: #f5f5f5 !important;
+    border-bottom: 1px solid #cccccc !important;
+}
+
+[data-theme="light"] .products-page .whatsapp-message *,
+[data-theme="light"] .products-page .whatsapp-action * {
+    color: #222222 !important;
+}
+
+/* Preserve WhatsApp button white text */
+[data-theme="light"] .products-page .whatsapp-button,
+[data-theme="light"] .products-page .whatsapp-button * {
+    color: #ffffff !important;
+    background-color: #25d366 !important;
+}
+
+/* Newsletter input */
+[data-theme="light"] .products-page .newsletter-box input {
+    background: #ffffff !important;
+    color: #222222 !important;
+    border: 1px solid #bbbbbb !important;
+}
+
+[data-theme="light"] .products-page .newsletter-box input::placeholder {
+    color: #777777 !important;
+}
+
+/* Newsletter button — preserve white text */
+[data-theme="light"] .products-page .newsletter-box button,
+[data-theme="light"] .products-page .newsletter-box button * {
+    color: #ffffff !important;
+    background-color: #ff3b00 !important;
+}
+
+/* Keep footer background light */
+[data-theme="light"] .products-page .products-footer {
+    background: #f1f1f1 !important;
+    border-top: 1px solid #cccccc !important;
+}
+
+/* =========================================================
+   GOOGLE REVIEWS — LIGHT THEME FIX
+   Uses the actual class names from Products.css
+========================================================= */
+
+[data-theme="light"] .products-page .reviews-section {
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+
+[data-theme="light"] .products-page .reviews-section h2,
+[data-theme="light"] .products-page .google-rating strong,
+[data-theme="light"] .products-page .review-card h3 {
+  color: #111111 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+
+[data-theme="light"] .products-page .reviews-section .products-description,
+[data-theme="light"] .products-page .review-card p {
+  color: #333333 !important;
+  opacity: 1 !important;
+}
+
+[data-theme="light"] .products-page .google-rating small,
+[data-theme="light"] .products-page .review-card small,
+[data-theme="light"] .products-page .review-date {
+  color: #555555 !important;
+}
+
+[data-theme="light"] .products-page .review-card {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 1px solid #dddddd !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="light"] .products-page .review-avatar {
+  background: #e8edf5 !important;
+  color: #222222 !important;
+}
+
+[data-theme="light"] .products-page .reviews-section .google-kicker,
+[data-theme="light"] .products-page .google-symbol {
+  color: #1967d2 !important;
+  opacity: 1 !important;
+}
+
+[data-theme="light"] .products-page .google-rating span,
+[data-theme="light"] .products-page .review-stars {
+  color: #e6a400 !important;
+}
+
+[data-theme="light"] .products-page .google-review-button {
+  background: transparent !important;
+  color: #1967d2 !important;
+  border-color: #1967d2 !important;
+}
+
+[data-theme="light"] .products-page .google-review-button:hover {
+  background: #1967d2 !important;
+  color: #ffffff !important;
+}

@@ -1,27 +1,66 @@
 
+/* =========================================================
+   HELMETS PAGE - CONNECTED TO GLOBAL THEME
+   Default: DARK
+   Global data-theme="light": LIGHT
+========================================================= */
+
 .helmets-page {
+  --helmet-bg: #080b0f;
+  --helmet-section-bg: #0b0f14;
+  --helmet-card-bg: #14191f;
+  --helmet-image-bg: #1c2229;
+  --helmet-text: #f2f2f2;
+  --helmet-heading: #ffffff;
+  --helmet-muted: #a5adb7;
+  --helmet-border: #303943;
+  --helmet-shadow: rgba(0, 0, 0, .3);
+  --helmet-hover-shadow: rgba(0, 0, 0, .5);
+  --helmet-jump-bg: #14191f;
+
+  --helmet-accent: #ff5a1f;
+  --helmet-accent-hover: #ff8b50;
+
   width: 100%;
   min-height: 100vh;
-  background: #070b11;
-  color: #fff;
+  background: var(--helmet-bg);
+  color: var(--helmet-text);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background .3s ease, color .3s ease;
 }
 
 /* =========================================================
-   HELMETS PAGE HEADER
+   LIGHT THEME - READS YOUR EXISTING GLOBAL THEME
 ========================================================= */
 
-/* Hero Section */
+[data-theme="light"] .helmets-page {
+  --helmet-bg: #ffffff;
+  --helmet-section-bg: #ffffff;
+  --helmet-card-bg: #ffffff;
+  --helmet-image-bg: #f5f5f5;
+  --helmet-text: #333333;
+  --helmet-heading: #171717;
+  --helmet-muted: #626b75;
+  --helmet-border: #e5e7eb;
+  --helmet-shadow: rgba(0, 0, 0, .05);
+  --helmet-hover-shadow: rgba(0, 0, 0, .10);
+  --helmet-jump-bg: #ffffff;
+}
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
 
 .helmet-hero {
   position: relative;
   padding: 110px 20px 90px;
   text-align: center;
   overflow: hidden;
+
   background:
-    radial-gradient(circle at 20% 20%, rgba(255, 90, 31, .14), transparent 35%),
-    radial-gradient(circle at 80% 80%, rgba(255, 90, 31, .08), transparent 35%),
-    linear-gradient(180deg, #111722 0%, #090d14 100%);
+    radial-gradient(circle at 20% 20%, rgba(255, 90, 31, .09), transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(255, 90, 31, .06), transparent 35%),
+    linear-gradient(180deg, var(--helmet-bg), var(--helmet-section-bg));
 }
 
 .helmet-hero::before {
@@ -31,7 +70,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, .03),
+    rgba(128, 128, 128, .04),
     transparent
   );
   pointer-events: none;
@@ -42,7 +81,7 @@
   padding: 8px 18px;
   border: 1px solid rgba(255, 90, 31, .45);
   border-radius: 30px;
-  color: #ff5a1f;
+  color: var(--helmet-accent);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 3px;
@@ -51,6 +90,7 @@
 }
 
 .helmet-hero h1 {
+  color: var(--helmet-heading);
   font-size: clamp(42px, 7vw, 72px);
   font-weight: 900;
   line-height: 1.05;
@@ -64,32 +104,15 @@
   height: 4px;
   margin: 0 auto 24px;
   border-radius: 20px;
-  background: linear-gradient(90deg, #ff5a1f, #ff8b50);
+  background: linear-gradient(90deg, var(--helmet-accent), var(--helmet-accent-hover));
 }
 
 .helmet-hero p {
   max-width: 760px;
   margin: auto;
-  color: #c2ccd7;
+  color: var(--helmet-muted);
   font-size: 17px;
   line-height: 1.8;
-}
-
-/* Responsive Hero */
-
-@media (max-width: 768px) {
-  .helmet-hero {
-    padding: 80px 16px 60px;
-  }
-
-  .helmet-tag {
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-
-  .helmet-hero p {
-    font-size: 15px;
-  }
 }
 
 /* =========================================================
@@ -99,23 +122,23 @@
 .helmets-section {
   padding: 80px 5%;
   scroll-margin-top: 20px;
+  background: var(--helmet-section-bg);
+  transition: background .3s ease;
 }
 
 .helmets-section + .helmets-section {
-  border-top: 1px solid #141e29;
+  border-top: 1px solid var(--helmet-border);
 }
 
 .agv-bg {
+  background: var(--helmet-section-bg);
   background-size: cover;
   background-position: center;
   position: relative;
 }
 
 .agv-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, .78);
+  display: none;
 }
 
 .agv-bg > * {
@@ -133,113 +156,78 @@
 }
 
 .section-heading span {
-  color: #ff5a1f;
+  color: var(--helmet-accent);
   letter-spacing: 4px;
   font-size: 12px;
   font-weight: 800;
 }
 
 .section-heading h2 {
+  color: var(--helmet-heading);
   font-size: 56px;
   margin: 12px 0;
   font-weight: 900;
 }
 
 .section-heading p {
-  color: #c3ccd6;
+  color: var(--helmet-muted);
   font-size: 20px;
 }
 
 /* =========================================================
-   LS2 CARDS
+   PRODUCT GRIDS
 ========================================================= */
 
-.ls2-grid {
+.ls2-grid,
+.agv-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: 28px;
+  align-items: stretch;
 }
 
+/* =========================================================
+   LS2 / NHK CARDS
+========================================================= */
+
 .ls2-card {
-  background: #0b1118;
-  border: 1px solid #1f2d3c;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--helmet-card-bg);
+  border: 1px solid var(--helmet-border);
   border-radius: 14px;
   overflow: hidden;
-  transition: .35s;
+  transition: .35s ease;
+  box-shadow: 0 4px 15px var(--helmet-shadow);
 }
 
 .ls2-card:hover {
   transform: translateY(-8px);
-  border-color: #ff5a1f;
+  border-color: var(--helmet-accent);
+  box-shadow: 0 12px 28px var(--helmet-hover-shadow);
 }
 
 .ls2-img {
   position: relative;
+  width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
+  background: var(--helmet-image-bg);
+  flex-shrink: 0;
 }
 
 .ls2-img img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: .4s;
+  object-position: center;
+  transition: .4s ease;
 }
 
-.ls2-card:hover img {
-  transform: scale(1.08);
-}
-
-.sold-badge {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  background: #d81b1b;
-  padding: 8px 12px;
-  border-radius: 30px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.ls2-content {
-  padding: 22px;
-}
-
-.ls2-content span {
-  color: #ff5a1f;
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 800;
-}
-
-.ls2-content h3 {
-  margin: 10px 0 6px;
-  font-size: 22px;
-}
-
-.ls2-content p {
-  color: #aab5c0;
-  margin-bottom: 18px;
-}
-
-/* =========================================================
-   PRODUCT PRICE AND VIEW LINK
-========================================================= */
-
-.bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.bottom strong {
-  font-size: 22px;
-}
-
-.view {
-  color: #ff5a1f;
-  text-decoration: none;
-  font-weight: 800;
+.ls2-card:hover .ls2-img img {
+  transform: scale(1.04);
 }
 
 /* =========================================================
@@ -250,60 +238,136 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: 28px;
+  align-items: stretch;
 }
 
 .agv-card {
-  background: #080d13;
-  border: 1px solid #223242;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--helmet-card-bg);
+  border: 1px solid var(--helmet-border);
   border-radius: 14px;
   overflow: hidden;
-  transition: .35s;
+  transition: .35s ease;
+  box-shadow: 0 4px 15px var(--helmet-shadow);
 }
 
 .agv-card:hover {
   transform: translateY(-8px);
-  border-color: #ff5a1f;
+  border-color: var(--helmet-accent);
+  box-shadow: 0 12px 28px var(--helmet-hover-shadow);
 }
+
+/* AGV IMAGE BOX */
 
 .agv-img {
+  position: relative;
+  width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
+  background: var(--helmet-image-bg);
+  flex-shrink: 0;
 }
 
+/* AGV IMAGE */
+
 .agv-img img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: .4s;
+  object-position: center;
+  transition: .4s ease;
 }
 
-.agv-card:hover img {
-  transform: scale(1.08);
+.agv-card:hover .agv-img img {
+  transform: scale(1.04);
 }
 
-.agv-content {
+/* =========================================================
+   SOLD OUT BADGE
+========================================================= */
+
+.sold-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  background: #d81b1b;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   PRODUCT CONTENT
+========================================================= */
+
+.agv-content,
+.ls2-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 22px;
+  background: var(--helmet-card-bg);
 }
 
-.agv-content span {
-  color: #ff5a1f;
+.agv-content span,
+.ls2-content span {
+  color: var(--helmet-accent);
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 800;
 }
 
-.agv-content h3 {
+.agv-content h3,
+.ls2-content h3 {
+  color: var(--helmet-heading);
   margin: 10px 0 6px;
   font-size: 22px;
 }
 
-.agv-content p {
-  color: #aab5c0;
+.agv-content p,
+.ls2-content p {
+  color: var(--helmet-muted);
   margin-bottom: 18px;
 }
 
 /* =========================================================
-   BRAND JUMP LINKS (AGV / LS2)
+   PRICE AND VIEW LINK
+========================================================= */
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.bottom strong {
+  color: var(--helmet-heading);
+  font-size: 22px;
+}
+
+.view {
+  color: var(--helmet-accent);
+  text-decoration: none;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: .25s;
+}
+
+.view:hover {
+  color: var(--helmet-accent-hover);
+}
+
+/* =========================================================
+   BRAND JUMP LINKS
 ========================================================= */
 
 .helmets-jump {
@@ -316,9 +380,10 @@
 
 .helmets-jump a {
   padding: 9px 22px;
-  border: 1px solid #2a3948;
+  border: 1px solid var(--helmet-border);
   border-radius: 30px;
-  color: #d3dbe4;
+  color: var(--helmet-text);
+  background: var(--helmet-jump-bg);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -327,15 +392,28 @@
 }
 
 .helmets-jump a:hover {
-  border-color: #ff5a1f;
-  color: #ff5a1f;
+  border-color: var(--helmet-accent);
+  color: var(--helmet-accent);
 }
 
 /* =========================================================
-   RESPONSIVE DESIGN
+   TABLET RESPONSIVE
 ========================================================= */
 
 @media (max-width: 768px) {
+  .helmet-hero {
+    padding: 80px 16px 60px;
+  }
+
+  .helmet-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .helmet-hero p {
+    font-size: 15px;
+  }
+
   .section-heading h2 {
     font-size: 36px;
   }
@@ -355,7 +433,19 @@
   }
 }
 
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
 @media (max-width: 480px) {
+  .helmet-hero {
+    padding: 65px 16px 50px;
+  }
+
+  .helmet-hero h1 {
+    font-size: 32px;
+  }
+
   .helmets-section {
     padding: 45px 16px;
   }
@@ -367,10 +457,20 @@
   .ls2-grid,
   .agv-grid {
     grid-template-columns: 1fr;
+    gap: 22px;
   }
 
   .ls2-content,
   .agv-content {
     padding: 18px;
+  }
+
+  .agv-content h3,
+  .ls2-content h3 {
+    font-size: 20px;
+  }
+
+  .bottom strong {
+    font-size: 20px;
   }
 }

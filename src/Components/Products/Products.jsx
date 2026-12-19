@@ -66,15 +66,10 @@ const brandPhotos = [
   },
 
   {
-    name: "BBG",
-    image: getBrandImage("BBG"),
-  },
-
-  {
     name: "DAINESE",
     image: getBrandImage("Dainese-3"),
   },
-
+  
   {
     name: "DSG",
     image: getBrandImage("DSG"),
@@ -108,12 +103,7 @@ const brandPhotos = [
   {
     name: "RYNOX",
     image: getBrandImage("Rynox"),
-  },
-
-  {
-    name: "VALETERRA",
-    image: getBrandImage("Valterra"),
-  },
+  }
 ];
 
 // =========================================================

@@ -169,7 +169,10 @@ export default function Helmets() {
 
       {/* HERO HEADING */}
       <section className="helmet-hero">
-        <span className="helmet-tag">SNM MOTOVERSE</span>
+
+        <span className="helmet-tag">
+          SNM MOTOVERSE
+        </span>
 
         <h1>PREMIUM HELMET COLLECTION</h1>
 
@@ -180,12 +183,12 @@ export default function Helmets() {
           maximum safety, everyday comfort and racing performance.
         </p>
 
-        {/* Jump to brand */}
         <div className="helmets-jump">
           <a href="#agv">AGV</a>
           <a href="#ls2">LS2</a>
           <a href="#nhk">NHK</a>
         </div>
+
       </section>
 
       {/* ================= AGV ================= */}
@@ -194,17 +197,26 @@ export default function Helmets() {
         <div className="section-heading">
           <span>AGV HELMETS</span>
           <h2>AGV HELMET COLLECTION</h2>
-          <p>Italian racing heritage. Premium protection. Built for every ride.</p>
+          <p>
+            Italian racing heritage. Premium protection. Built for every ride.
+          </p>
         </div>
 
         <div className="agv-grid">
+
           {agvProducts.map((h) => (
             <article className="agv-card" key={h.name + h.variant}>
+
               <div className="agv-img">
-                <img src={h.image} alt={h.name} />
+                <img
+                  src={h.image}
+                  alt={h.name}
+                  loading="lazy"
+                />
               </div>
 
               <div className="agv-content">
+
                 <span>AGV HELMETS</span>
 
                 <h3>{h.name}</h3>
@@ -218,9 +230,11 @@ export default function Helmets() {
                     VIEW →
                   </Link>
                 </div>
+
               </div>
             </article>
           ))}
+
         </div>
       </section>
 
@@ -230,24 +244,37 @@ export default function Helmets() {
         <div className="section-heading">
           <span>LS2 HELMETS</span>
           <h2>LS2 HELMET COLLECTION</h2>
-          <p>Premium protection. Racing performance. Everyday comfort.</p>
+          <p>
+            Premium protection. Racing performance. Everyday comfort.
+          </p>
         </div>
 
         <div className="ls2-grid">
+
           {ls2Products.map((p) => (
             <article
               className={`ls2-card ${!p.available ? "sold" : ""}`}
               key={p.name + p.color}
             >
+
               <div className="ls2-img">
-                <img src={p.image} alt={p.name} />
+
+                <img
+                  src={p.image}
+                  alt={p.name}
+                  loading="lazy"
+                />
 
                 {!p.available && (
-                  <div className="sold-badge">SOLD OUT</div>
+                  <div className="sold-badge">
+                    SOLD OUT
+                  </div>
                 )}
+
               </div>
 
               <div className="ls2-content">
+
                 <span>LS2 HELMETS</span>
 
                 <h3>{p.name}</h3>
@@ -261,9 +288,11 @@ export default function Helmets() {
                     {p.available ? "VIEW →" : "SOLD OUT"}
                   </Link>
                 </div>
+
               </div>
             </article>
           ))}
+
         </div>
       </section>
 
@@ -273,22 +302,40 @@ export default function Helmets() {
         <div className="section-heading">
           <span>NHK HELMETS</span>
           <h2>NHK HELMET COLLECTION</h2>
-          <p>Race-inspired graphics. Dual visor comfort. Made for the street.</p>
+          <p>
+            Race-inspired graphics. Dual visor comfort. Made for the street.
+          </p>
         </div>
 
         <div className="ls2-grid">
+
           {nhkList.map((p) => {
-            const soldOut = p.colors.every((c) => c.available.length === 0);
+
+            const soldOut = p.colors.every(
+              (c) => c.available.length === 0
+            );
 
             return (
               <article className="ls2-card" key={p.path}>
-                <div className="ls2-img">
-                  <img src={p.colors[0].images[0]} alt={p.name} loading="lazy" />
 
-                  {soldOut && <div className="sold-badge">SOLD OUT</div>}
+                <div className="ls2-img">
+
+                  <img
+                    src={p.colors[0].images[1] || p.colors[0].images[0]}
+                    alt={p.name}
+                    loading="lazy"
+                  />
+
+                  {soldOut && (
+                    <div className="sold-badge">
+                      SOLD OUT
+                    </div>
+                  )}
+
                 </div>
 
                 <div className="ls2-content">
+
                   <span>NHK HELMETS</span>
 
                   <h3>{p.name}</h3>
@@ -302,10 +349,13 @@ export default function Helmets() {
                       {soldOut ? "SOLD OUT" : "VIEW →"}
                     </Link>
                   </div>
+
                 </div>
+
               </article>
             );
           })}
+
         </div>
       </section>
 
