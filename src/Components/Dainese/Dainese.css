@@ -1,0 +1,20 @@
+/* DAINESE brand page (cards come from Jackets.css) */
+.dainese-hero{padding:90px 20px 60px;text-align:center;border-bottom:4px solid #d8001b;background:#000;color:#fff}
+.dainese-hero h1{margin:0;font-size:clamp(44px,12vw,120px);font-weight:900;letter-spacing:.14em}
+.dainese-hero p{margin:14px 0 28px;color:#c9c9c9;font-size:17px}
+.dainese-hero nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.dainese-hero nav a{min-width:120px;padding:12px 22px;border:1px solid #fff;color:#fff;text-decoration:none;font-weight:700}
+.dainese-hero nav a:hover,.dainese-hero nav a:focus-visible{background:#d8001b;border-color:#d8001b}
+
+.dainese-section{padding:60px 5% 20px;scroll-margin-top:90px}
+.dainese-section:last-child{padding-bottom:80px}
+.dainese-section h2{margin:0 0 30px;text-align:center;font-size:clamp(28px,5vw,44px);font-weight:900}
+
+.dainese-empty{max-width:560px;margin:auto;padding:28px;text-align:center;border:1px dashed #6b7280;border-radius:8px}
+.dainese-empty p{margin:0 0 18px;line-height:1.6}
+.dainese-empty a{display:inline-block;margin:6px 10px;color:#ff5a1f;font-weight:800}
+
+@media(max-width:600px){
+  .dainese-hero{padding:60px 16px 40px}
+  .dainese-section{padding:40px 16px 10px}
+}

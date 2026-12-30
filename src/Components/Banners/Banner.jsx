@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import "./Banner.css";
 
 import banner1 from "../../assets/banner1.png";
@@ -13,8 +14,8 @@ import banner3 from "../../assets/banner3.png";
 const banners = [
   {
     image: banner1,
-    link: "#products",
-    alt: "SNM Motoverse Products",
+    link: "/dainese",
+    alt: "Dainese at SNM Motoverse",
   },
   {
     image: banner2,
@@ -230,22 +231,31 @@ function Banner() {
               key={banner.image}
               aria-hidden={currentSlide !== index}
             >
-              <a
-                href={banner.link}
-                className="banner-link"
-                aria-label={banner.alt}
-                tabIndex={currentSlide === index ? 0 : -1}
-                onClick={handleBannerClick}
-              >
-                <img
-                  src={banner.image}
-                  className="no-zoom"
-                  alt={banner.alt}
-                  draggable={false}
-                  decoding="async"
-                  fetchPriority={index === 0 ? "high" : "auto"}
-                />
-              </a>
+              {(() => {
+                // "/page" links use the router, "#section" links stay normal anchors
+                const Tag = banner.link.startsWith("/") ? Link : "a";
+                const target = banner.link.startsWith("/")
+                  ? { to: banner.link }
+                  : { href: banner.link };
+                return (
+                  <Tag
+                    {...target}
+                    className="banner-link"
+                    aria-label={banner.alt}
+                    tabIndex={currentSlide === index ? 0 : -1}
+                    onClick={handleBannerClick}
+                  >
+                    <img
+                      src={banner.image}
+                      className="no-zoom"
+                      alt={banner.alt}
+                      draggable={false}
+                      decoding="async"
+                      fetchPriority={index === 0 ? "high" : "auto"}
+                    />
+                  </Tag>
+                );
+              })()}
             </div>
           ))}
         </div>

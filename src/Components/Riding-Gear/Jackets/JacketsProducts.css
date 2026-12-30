@@ -1,0 +1,1338 @@
+/* =========================================================
+   JACKETS PRODUCT PAGE  (common css for every jacket product)
+   Same premium layout as AGV / LS2
+========================================================= */
+
+.jacket-product-page{
+  width:100%;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,59,0,.08), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(0,80,160,.08), transparent 35%),
+    #090c10;
+  color:#fff;
+  padding:35px 35px 80px;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+.jacket-container{
+  width:100%;
+  max-width:1450px;
+  margin:auto;
+}
+
+/* ================= Breadcrumb ================= */
+
+.jacket-breadcrumb{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+  color:#9da5af;
+  font-size:13px;
+  font-weight:500;
+}
+
+.jacket-breadcrumb a{
+  color:#fff;
+  text-decoration:none;
+  transition:.2s;
+}
+
+.jacket-breadcrumb a:hover{
+  color:#ff3b00;
+}
+
+.jacket-breadcrumb span{
+  color:#ff3b00;
+  font-weight:700;
+}
+
+.jacket-breadcrumb em{
+  font-style:normal;
+}
+
+/* ================= Layout ================= */
+
+.jacket-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(420px,.9fr);
+  gap:55px;
+  align-items:start;
+}
+
+/* ================= Gallery ================= */
+
+.jacket-gallery{
+  display:grid;
+  grid-template-columns:90px 1fr;
+  gap:18px;
+  position:sticky;
+  top:25px;
+}
+
+.jacket-thumbnails{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  max-height:640px;
+  overflow-y:auto;
+  scrollbar-width:none;
+}
+
+.jacket-thumbnails::-webkit-scrollbar{
+  display:none;
+}
+
+.jacket-thumbnails img{
+  width:90px;
+  height:90px;
+  flex-shrink:0;
+  object-fit:cover;
+  border-radius:4px;
+  border:1px solid #303841;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.jacket-thumbnails img:hover{
+  border-color:#ff3b00;
+  transform:translateX(3px);
+}
+
+.jacket-thumbnails img.active{
+  border-color:#fff;
+  box-shadow:0 0 0 2px #ff3b00;
+}
+
+/* ================= Main Image ================= */
+
+.jacket-main-image{
+  width:100%;
+  min-height:620px;
+  background:
+    radial-gradient(circle at center,#17263b 0%,#091523 48%,#03070c 100%);
+  border:1px solid #303841;
+  border-radius:7px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:zoom-in;
+  box-shadow:0 25px 70px rgba(0,0,0,.45);
+}
+
+.jacket-main-image > img{
+  width:100%;
+  height:100%;
+  min-height:620px;
+  object-fit:cover;
+  transition:transform .65s cubic-bezier(.2,.8,.2,1);
+}
+
+.jacket-main-image:hover > img{
+  transform:scale(1.12);
+}
+
+.jacket-zoom-tag{
+  position:absolute;
+  right:18px;
+  bottom:18px;
+  background:rgba(0,0,0,.75);
+  color:#fff;
+  padding:9px 13px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  border-radius:3px;
+  pointer-events:none;
+}
+
+.jacket-counter{
+  position:absolute;
+  left:18px;
+  bottom:18px;
+  background:rgba(0,0,0,.6);
+  color:#cbd0d6;
+  padding:8px 12px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  border-radius:3px;
+  pointer-events:none;
+}
+
+/* ---------- Slide arrows (faint until hovered) ---------- */
+
+.jacket-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:3;
+  width:54px;
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 0 6px;
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  border:none;
+  font-size:46px;
+  line-height:1;
+  cursor:pointer;
+  opacity:.22;
+  transition:opacity .25s, background .25s;
+}
+
+.jacket-arrow.left{
+  left:0;
+  border-radius:0 6px 6px 0;
+}
+
+.jacket-arrow.right{
+  right:0;
+  border-radius:6px 0 0 6px;
+}
+
+.jacket-main-image:hover .jacket-arrow{
+  opacity:.5;
+}
+
+.jacket-arrow:hover{
+  opacity:1 !important;
+  background:#ff3b00;
+}
+
+.jacket-arrow:focus-visible{
+  opacity:1;
+  outline:2px solid #fff;
+}
+
+/* ================= Product Info ================= */
+
+.jacket-info{
+  padding-top:5px;
+  text-align:center;
+}
+
+.jacket-status{
+  display:inline-flex;
+  align-items:center;
+  padding:8px 13px;
+  border-radius:20px;
+  background:rgba(35,150,70,.18);
+  border:1px solid rgba(70,190,100,.35);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.7px;
+  margin-bottom:18px;
+}
+
+.jacket-status.out{
+  background:rgba(216,27,27,.15);
+  border-color:rgba(216,27,27,.5);
+  color:#ff8a8a;
+}
+
+.jacket-brand{
+  display:block;
+  margin-bottom:9px;
+  color:#ff3b00;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.jacket-info h1{
+  font-size:clamp(30px,3vw,48px);
+  line-height:1.08;
+  font-weight:900;
+}
+
+.jacket-info h3{
+  margin-top:16px;
+  color:#aab2bc;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+
+.jacket-price{
+  margin:25px 0;
+  color:#fff;
+  font-size:30px;
+  font-weight:900;
+}
+
+.jacket-price span{
+  color:#9ca5af;
+  font-size:12px;
+  font-weight:500;
+  margin-left:8px;
+}
+
+.jacket-divider{
+  height:1px;
+  margin-bottom:25px;
+  background:linear-gradient(to right,#ff3b00,rgba(255,59,0,.15),transparent);
+}
+
+/* ================= Specs ================= */
+
+.jacket-spec-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-bottom:30px;
+}
+
+.jacket-spec-box{
+  padding:15px;
+  background:#11161c;
+  border:1px solid #283039;
+  border-radius:4px;
+}
+
+.jacket-spec-box small{
+  display:block;
+  margin-bottom:6px;
+  color:#ff3b00;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1.2px;
+}
+
+.jacket-spec-box h4{
+  color:#d8dce1;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* ================= Colour ================= */
+
+.jacket-color-section{
+  margin-bottom:30px;
+}
+
+.jacket-color-section h2,
+.jacket-size-section h2{
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.jacket-colors{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+}
+
+.jacket-colors button{
+  padding:11px 18px;
+  background:#0d1217;
+  color:#cbd0d6;
+  border:1px solid #353d46;
+  border-radius:3px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.6px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.jacket-colors button:hover{
+  border-color:#ff3b00;
+}
+
+.jacket-colors button.active{
+  background:rgba(255,59,0,.08);
+  border-color:#ff3b00;
+  color:#fff;
+}
+
+/* ================= Sizes ================= */
+
+.jacket-size-section{
+  margin-bottom:30px;
+}
+
+.jacket-sizes{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+}
+
+.jacket-sizes button{
+  position:relative;
+  min-width:62px;
+  padding:10px 13px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  background:#0d1217;
+  color:#cbd0d6;
+  border:1px solid #353d46;
+  border-radius:3px;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+  overflow:hidden;
+}
+
+.jacket-sizes button b{
+  font-weight:800;
+}
+
+.jacket-sizes button small{
+  color:#8d97a2;
+  font-size:9px;
+  font-weight:600;
+}
+
+.jacket-sizes button:not(.sold):hover{
+  border-color:#ff3b00;
+}
+
+.jacket-sizes button.active{
+  background:rgba(255,59,0,.08);
+  border-color:#ff3b00;
+  color:#fff;
+}
+
+/* Sold-out size: dimmed, struck-through and cut diagonally */
+.jacket-sizes button.sold{
+  color:#59616b;
+  border-color:#232a32;
+  background:#0a0e12;
+  cursor:not-allowed;
+  text-decoration:line-through;
+}
+
+.jacket-sizes button.sold small{
+  color:#454c55;
+  text-decoration:line-through;
+}
+
+.jacket-sizes button.sold::after{
+  content:"";
+  position:absolute;
+  left:-10%;
+  top:50%;
+  width:120%;
+  height:1px;
+  background:#d81b1b;
+  transform:rotate(-24deg);
+  opacity:.85;
+}
+
+.jacket-size-section p{
+  margin-top:12px;
+  color:#ff3b00;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.8px;
+}
+
+/* ================= About ================= */
+
+.jacket-about{
+  margin-top:25px;
+}
+
+.jacket-about h2{
+  font-size:20px;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+.jacket-about p{
+  color:#aeb6bf;
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* ================= Features ================= */
+
+.jacket-features-title{
+  margin:35px 0 20px;
+}
+
+.jacket-features-title span{
+  display:block;
+  color:#ff3b00;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin-bottom:7px;
+}
+
+.jacket-features-title h2{
+  font-size:25px;
+  font-weight:900;
+}
+
+.jacket-feature-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.jacket-feature{
+  padding:15px;
+  background:linear-gradient(145deg,#171d24,#10151b);
+  border:1px solid #2b333c;
+  border-radius:5px;
+  transition:.25s;
+}
+
+.jacket-feature:hover{
+  transform:translateY(-3px);
+  border-color:#ff3b00;
+}
+
+.jacket-feature h3{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin:0 0 7px;
+  color:#fff;
+  text-transform:none;
+}
+
+.jacket-feature p{
+  color:#939da8;
+  font-size:10px;
+  line-height:1.55;
+}
+
+/* ================= Note ================= */
+
+.jacket-note{
+  margin-top:30px;
+  padding:17px;
+  background:rgba(255,59,0,.05);
+  border-left:3px solid #ff3b00;
+  color:#aeb6bf;
+  font-size:11px;
+  line-height:1.65;
+}
+
+.jacket-note b{
+  color:#fff;
+}
+
+/* ================= Contact Dropdown ================= */
+
+.jacket-contact-wrapper{
+  position:relative;
+  margin-top:28px;
+  margin-bottom:20px;
+}
+
+.jacket-contact-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:5px;
+  background:#ff3b00;
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.jacket-contact-btn:hover{
+  background:#ff541f;
+}
+
+.jacket-contact-popup{
+  position:absolute;
+  left:0;
+  bottom:64px;
+  width:100%;
+  background:#11161c;
+  border:1px solid #ff3b00;
+  border-radius:5px;
+  overflow:hidden;
+  animation:jacketSlideUp .25s ease;
+  z-index:5;
+}
+
+.jacket-contact-popup a{
+  display:block;
+  padding:14px 16px;
+  color:#fff;
+  text-decoration:none;
+  border-bottom:1px solid #283039;
+  font-size:12px;
+  transition:.2s;
+}
+
+.jacket-contact-popup a:last-child{
+  border-bottom:none;
+}
+
+.jacket-contact-popup a:hover{
+  background:#ff3b00;
+}
+
+@keyframes jacketSlideUp{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ================= Back Button ================= */
+
+.jacket-back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:15px;
+  padding:11px 17px;
+  color:#ff3b00;
+  border:1px solid #ff3b00;
+  border-radius:3px;
+  text-decoration:none;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+.jacket-back-btn:hover{
+  background:#ff3b00;
+  color:#fff;
+}
+
+/* ================= Tablet ================= */
+
+@media(max-width:1050px){
+
+  .jacket-product-page{
+    padding-left:22px;
+    padding-right:22px;
+  }
+
+  .jacket-layout{
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+
+  .jacket-gallery{
+    position:relative;
+    top:auto;
+    max-width:850px;
+    margin:auto;
+  }
+
+  .jacket-main-image,
+  .jacket-main-image > img{
+    min-height:550px;
+  }
+
+}
+
+/* ================= Mobile ================= */
+
+@media(max-width:650px){
+
+  .jacket-product-page{
+    padding:22px 12px 55px;
+  }
+
+  .jacket-layout{
+    gap:28px;
+  }
+
+  .jacket-gallery{
+    grid-template-columns:60px 1fr;
+    gap:10px;
+  }
+
+  .jacket-thumbnails img{
+    width:60px;
+    height:60px;
+  }
+
+  .jacket-main-image,
+  .jacket-main-image > img{
+    min-height:380px;
+  }
+
+  .jacket-main-image:hover > img{
+    transform:scale(1.06);
+  }
+
+  .jacket-arrow{
+    width:40px;
+    height:60px;
+    font-size:36px;
+    opacity:.3;
+  }
+
+  .jacket-zoom-tag{
+    right:10px;
+    bottom:10px;
+    padding:7px 9px;
+    font-size:8px;
+  }
+
+  .jacket-counter{
+    left:10px;
+    bottom:10px;
+    padding:6px 8px;
+    font-size:9px;
+  }
+
+  .jacket-info h1{
+    font-size:29px;
+  }
+
+  .jacket-price{
+    font-size:25px;
+  }
+
+  .jacket-spec-grid,
+  .jacket-feature-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+/* ================= Small Phone ================= */
+
+@media(max-width:420px){
+
+  .jacket-gallery{
+    grid-template-columns:1fr;
+  }
+
+  .jacket-thumbnails{
+    flex-direction:row;
+    max-height:none;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding-bottom:4px;
+  }
+
+  .jacket-main-image,
+  .jacket-main-image > img{
+    min-height:330px;
+  }
+
+}
+
+/* =========================================================
+   EXTRA DATA BLOCKS (tagline, badges, protection, details)
+========================================================= */
+
+.jacket-tagline{
+  max-width:520px;
+  margin:12px auto 0;
+  color:#c2ccd7;
+  font-size:13px;
+  line-height:1.6;
+}
+
+/* ---------- Badges ---------- */
+
+.jacket-badges{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:26px;
+}
+
+.jacket-badges span{
+  padding:7px 12px;
+  background:rgba(255,59,0,.08);
+  border:1px solid rgba(255,59,0,.35);
+  border-radius:20px;
+  color:#ffb59e;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+/* ---------- Full-width details section ---------- */
+
+.jacket-extra{
+  margin-top:80px;
+  padding-top:50px;
+  border-top:1px solid #1d2630;
+}
+
+.jacket-extra-head{
+  text-align:center;
+  margin:55px 0 28px;
+}
+
+.jacket-extra-head span{
+  display:block;
+  color:#ff3b00;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:8px;
+}
+
+.jacket-extra-head h2{
+  font-size:34px;
+  font-weight:900;
+}
+
+/* ---------- Protection panel ---------- */
+
+.jacket-protect{
+  display:grid;
+  grid-template-columns:minmax(260px,.8fr) 1.2fr;
+  gap:30px;
+  align-items:center;
+  padding:30px;
+  background:
+    linear-gradient(135deg,rgba(255,59,0,.09),rgba(255,59,0,0) 55%),
+    #11161c;
+  border:1px solid #2b333c;
+  border-left:3px solid #ff3b00;
+  border-radius:6px;
+}
+
+.jacket-protect:not(:has(.jacket-levels)){
+  grid-template-columns:1fr;
+  text-align:center;
+}
+
+.jacket-protect-main span{
+  display:block;
+  color:#ff3b00;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2.5px;
+  margin-bottom:10px;
+}
+
+.jacket-protect-main h2{
+  font-size:26px;
+  font-weight:900;
+}
+
+.jacket-protect-main strong{
+  display:block;
+  margin-top:6px;
+  color:#fff;
+  font-size:44px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.jacket-protect-main p{
+  margin-top:10px;
+  color:#8f9aa6;
+  font-size:11px;
+}
+
+.jacket-levels{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.jacket-levels div{
+  padding:18px 10px;
+  text-align:center;
+  background:#0d1217;
+  border:1px solid #283039;
+  border-radius:5px;
+}
+
+.jacket-levels b{
+  display:block;
+  color:#ff3b00;
+  font-size:30px;
+  font-weight:900;
+}
+
+.jacket-levels small{
+  display:block;
+  margin-top:8px;
+  color:#aeb6bf;
+  font-size:10px;
+  line-height:1.4;
+}
+
+/* ---------- Detail cards ---------- */
+
+.jacket-detail-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:14px;
+}
+
+.jacket-detail{
+  padding:22px;
+  background:linear-gradient(145deg,#171d24,#10151b);
+  border:1px solid #2b333c;
+  border-radius:6px;
+  transition:.25s;
+}
+
+.jacket-detail:hover{
+  transform:translateY(-3px);
+  border-color:#ff3b00;
+}
+
+.jacket-detail h3{
+  margin:0 0 14px;
+  padding-bottom:12px;
+  border-bottom:1px solid #283039;
+  color:#fff;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.jacket-detail ul,
+.jacket-accordions ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+.jacket-detail li,
+.jacket-accordions li{
+  position:relative;
+  padding:0 0 9px 18px;
+  color:#aeb6bf;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.jacket-detail li::before,
+.jacket-accordions li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:7px;
+  width:6px;
+  height:6px;
+  background:#ff3b00;
+  transform:rotate(45deg);
+}
+
+/* ---------- Best for ---------- */
+
+.jacket-bestfor{
+  margin-top:40px;
+  text-align:center;
+}
+
+.jacket-bestfor > span{
+  display:block;
+  color:#ff3b00;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:14px;
+}
+
+.jacket-bestfor div{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+.jacket-bestfor em{
+  padding:10px 16px;
+  background:#11161c;
+  border:1px solid #283039;
+  border-radius:3px;
+  color:#d8dce1;
+  font-size:12px;
+  font-style:normal;
+  font-weight:700;
+}
+
+/* ---------- Accordions (size chart, care, warranty) ---------- */
+
+.jacket-accordions{
+  max-width:900px;
+  margin:45px auto 0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.jacket-accordions details{
+  background:#11161c;
+  border:1px solid #283039;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.jacket-accordions summary{
+  position:relative;
+  padding:16px 50px 16px 18px;
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.8px;
+  cursor:pointer;
+  list-style:none;
+}
+
+.jacket-accordions summary::-webkit-details-marker{
+  display:none;
+}
+
+.jacket-accordions summary::after{
+  content:"+";
+  position:absolute;
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#ff3b00;
+  font-size:22px;
+  font-weight:400;
+}
+
+.jacket-accordions details[open] summary::after{
+  content:"–";
+}
+
+.jacket-accordions details[open] summary{
+  border-bottom:1px solid #283039;
+}
+
+.jacket-accordions details > ul{
+  padding:18px;
+}
+
+.jacket-table-wrap{
+  padding:10px 18px 18px;
+  overflow-x:auto;
+}
+
+.jacket-table-wrap table{
+  width:100%;
+  border-collapse:collapse;
+  text-align:center;
+  font-size:12px;
+}
+
+.jacket-table-wrap th{
+  padding:10px;
+  color:#ff3b00;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  border-bottom:1px solid #283039;
+}
+
+.jacket-table-wrap td{
+  padding:10px;
+  color:#cbd0d6;
+  border-bottom:1px solid #1d2630;
+}
+
+.jacket-table-wrap tr:last-child td{
+  border-bottom:none;
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:900px){
+  .jacket-protect{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+}
+
+@media(max-width:650px){
+  .jacket-extra{
+    margin-top:55px;
+  }
+
+  .jacket-extra-head h2{
+    font-size:26px;
+  }
+
+  .jacket-protect{
+    padding:22px 16px;
+  }
+
+  .jacket-protect-main strong{
+    font-size:34px;
+  }
+
+  .jacket-levels{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+/* =========================================
+   JACKETS PRODUCT PAGE — THEME SUPPORT
+   ========================================= */
+
+/* LIGHT THEME */
+html[data-theme="light"] .jacket-product-page {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 59, 0, .06), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(0, 80, 160, .05), transparent 35%),
+    #f5f6f8;
+  color: #171b20;
+}
+
+html[data-theme="light"] .jacket-breadcrumb {
+  color: #68717c;
+}
+
+html[data-theme="light"] .jacket-breadcrumb a {
+  color: #252a30;
+}
+
+html[data-theme="light"] .jacket-main-image {
+  background: radial-gradient(circle at center, #e8edf3 0%, #dce3eb 55%, #cbd4df 100%);
+  border-color: #d4dae2;
+}
+
+html[data-theme="light"] .jacket-thumbnails img {
+  border-color: #d0d6de;
+}
+
+html[data-theme="light"] .jacket-thumbnails img.active {
+  border-color: #ff3b00;
+}
+
+html[data-theme="light"] .jacket-info h1,
+html[data-theme="light"] .jacket-features-title h2,
+html[data-theme="light"] .jacket-extra-head h2,
+html[data-theme="light"] .jacket-protect-main h2,
+html[data-theme="light"] .jacket-about h2,
+html[data-theme="light"] .jacket-color-section h2,
+html[data-theme="light"] .jacket-size-section h2 {
+  color: #171b20;
+}
+
+html[data-theme="light"] .jacket-info h3,
+html[data-theme="light"] .jacket-tagline,
+html[data-theme="light"] .jacket-about p,
+html[data-theme="light"] .jacket-feature p,
+html[data-theme="light"] .jacket-protect-main p,
+html[data-theme="light"] .jacket-detail li,
+html[data-theme="light"] .jacket-accordions li {
+  color: #5d6671;
+}
+
+html[data-theme="light"] .jacket-price {
+  color: #171b20;
+}
+
+html[data-theme="light"] .jacket-spec-box,
+html[data-theme="light"] .jacket-feature,
+html[data-theme="light"] .jacket-detail,
+html[data-theme="light"] .jacket-bestfor em,
+html[data-theme="light"] .jacket-accordions details {
+  background: #ffffff;
+  border-color: #dce1e7;
+  color: #252a30;
+}
+
+html[data-theme="light"] .jacket-spec-box small,
+html[data-theme="light"] .jacket-spec-box h4,
+html[data-theme="light"] .jacket-feature h3,
+html[data-theme="light"] .jacket-detail h3,
+html[data-theme="light"] .jacket-bestfor em {
+  color: #252a30;
+}
+
+html[data-theme="light"] .jacket-colors button,
+html[data-theme="light"] .jacket-sizes button {
+  background: #ffffff;
+  border-color: #d0d6de;
+  color: #252a30;
+}
+
+html[data-theme="light"] .jacket-sizes button small {
+  color: #68717c;
+}
+
+html[data-theme="light"] .jacket-sizes button.active,
+html[data-theme="light"] .jacket-colors button.active {
+  border-color: #ff3b00;
+}
+
+html[data-theme="light"] .jacket-note {
+  background: #fff7f3;
+  color: #5d4035;
+  border-color: #ffd2c2;
+}
+
+html[data-theme="light"] .jacket-protect {
+  background: #ffffff;
+  border-color: #dce1e7;
+}
+
+html[data-theme="light"] .jacket-levels div {
+  background: #f2f4f7;
+  border-color: #dce1e7;
+}
+
+html[data-theme="light"] .jacket-levels b,
+html[data-theme="light"] .jacket-levels small {
+  color: #252a30;
+}
+
+html[data-theme="light"] .jacket-accordions summary {
+  color: #252a30;
+}
+
+html[data-theme="light"] .jacket-accordions details[open] summary {
+  border-bottom-color: #dce1e7;
+}
+
+html[data-theme="light"] .jacket-table-wrap th {
+  border-bottom-color: #dce1e7;
+}
+
+html[data-theme="light"] .jacket-table-wrap td {
+  color: #505a65;
+  border-bottom-color: #e5e8ed;
+}
+
+html[data-theme="light"] .jacket-divider {
+  border-color: #dce1e7;
+}
+
+
+/* DARK THEME */
+html[data-theme="dark"] .jacket-product-page {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 59, 0, .08), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(0, 80, 160, .08), transparent 35%),
+    #090c10;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .jacket-info h1,
+html[data-theme="dark"] .jacket-features-title h2,
+html[data-theme="dark"] .jacket-extra-head h2,
+html[data-theme="dark"] .jacket-protect-main h2,
+html[data-theme="dark"] .jacket-about h2,
+html[data-theme="dark"] .jacket-color-section h2,
+html[data-theme="dark"] .jacket-size-section h2,
+html[data-theme="dark"] .jacket-accordions summary {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .jacket-spec-box,
+html[data-theme="dark"] .jacket-feature,
+html[data-theme="dark"] .jacket-detail,
+html[data-theme="dark"] .jacket-bestfor em,
+html[data-theme="dark"] .jacket-accordions details {
+  background: #11161c;
+  border-color: #283039;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .jacket-colors button,
+html[data-theme="dark"] .jacket-sizes button {
+  background: #11161c;
+  border-color: #303841;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .jacket-note {
+  background: rgba(255, 59, 0, .08);
+  color: #e4e8ed;
+  border-color: rgba(255, 59, 0, .25);
+}
+
+html[data-theme="dark"] .jacket-protect {
+  background: #11161c;
+  border-color: #283039;
+}
+
+html[data-theme="dark"] .jacket-levels div {
+  background: #090d12;
+  border-color: #283039;
+}
+
+html[data-theme="dark"] .jacket-table-wrap td {
+  color: #cbd0d6;
+  border-bottom-color: #1d2630;
+}
+
+
+/* SYSTEM THEME
+   ThemeContext resolves system preference
+   and sets data-theme to light or dark.
+   These rules are a fallback for browsers. */
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] .jacket-product-page {
+    background: #f5f6f8;
+    color: #171b20;
+  }
+}
+
+/* =========================================================
+   JACKET ADDITIONS – bulleted info, portrait photos, phones
+========================================================= */
+.jacket-glance{margin-bottom:30px;text-align:left;padding:20px;border:1px solid #283039;border-radius:6px;background:#11161c}
+.jacket-glance h2{margin:0 0 14px;font-size:16px;font-weight:900}
+.jacket-glance ul{margin:0;padding-left:18px}
+.jacket-glance li{margin-bottom:9px;color:#d8dce1;font-size:14px;line-height:1.55}
+.jacket-glance li::marker{color:#ff3b00}
+.jacket-glance li b{color:#fff}
+.jacket-detail li,.jacket-accordions li{font-size:14px}
+.jacket-about p{font-size:14px}
+
+/* jacket photos are tall: show the whole jacket */
+.jacket-main-image,.jacket-main-image > img{min-height:0}
+.jacket-main-image{aspect-ratio:3/4;max-height:80vh}
+.jacket-main-image > img{position:absolute;inset:0;object-fit:contain}
+.jacket-no-photo{color:#9da5af}
+.jacket-info,.jacket-gallery{min-width:0}
+.jacket-sizes button{min-height:44px;justify-content:center}
+
+html[data-theme="light"] .jacket-glance{background:#fff;border-color:#dce1e7}
+html[data-theme="light"] .jacket-glance h2,
+html[data-theme="light"] .jacket-glance li,
+html[data-theme="light"] .jacket-glance li b{color:#252a30}
+
+@media(max-width:1050px){
+  .jacket-layout{grid-template-columns:minmax(0,1fr)}
+  .jacket-gallery{width:100%}
+  .jacket-main-image,.jacket-main-image > img{min-height:0}
+}
+@media(max-width:650px){
+  .jacket-gallery{grid-template-columns:60px minmax(0,1fr)}
+  .jacket-main-image,.jacket-main-image > img{min-height:0}
+}
+@media(max-width:420px){
+  .jacket-gallery{grid-template-columns:minmax(0,1fr)}
+  .jacket-thumbnails{order:2}
+  .jacket-main-image,.jacket-main-image > img{min-height:0}
+}
+@media(hover:none){
+  .jacket-main-image:hover > img{transform:none}
+  .jacket-zoom-tag{display:none}
+}

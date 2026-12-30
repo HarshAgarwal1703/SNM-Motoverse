@@ -78,6 +78,13 @@ import TigerX1Pro from "./Components/Riding-Gear/Boots/TigerX1Pro";
 import TigerX2Pro from "./Components/Riding-Gear/Boots/TigerX2Pro";
 
 // =========================================================
+// JACKETS + DAINESE
+// =========================================================
+import Jackets from "./Components/Riding-Gear/Jackets/Jackets";
+import { jacketRoutes } from "./Components/Riding-Gear/Jackets/jacketRoutes";
+import Dainese from "./Components/Dainese/Dainese";
+
+// =========================================================
 // CURSOR
 // =========================================================
 import cursor from "./assets/cursor.png";
@@ -350,6 +357,28 @@ function App() {
         <Route
           path="/pants/solace-s30"
           element={<><Header /><Navbar /><SolaceS30Pant /></>}
+        />
+
+        {/* ================= JACKETS (collection + products) ================= */}
+
+        <Route
+          path="/jackets"
+          element={<><Header /><Navbar /><Jackets /></>}
+        />
+
+        {jacketRoutes.map((r) => (
+          <Route
+            key={r.path}
+            path={r.path}
+            element={<><Header /><Navbar />{r.element}</>}
+          />
+        ))}
+
+        {/* ================= DAINESE ================= */}
+
+        <Route
+          path="/dainese"
+          element={<><Header /><Navbar /><Dainese /></>}
         />
 
         {/* ================= ABOUT ================= */}

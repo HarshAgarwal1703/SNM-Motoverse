@@ -1,0 +1,530 @@
+/* =========================================================
+   JACKETS FRONT PAGE
+========================================================= */
+
+.jackets-page{
+  width:100%;
+  min-height:100vh;
+  background:#070b11;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+/* ---------- Hero ---------- */
+
+.jackets-hero{
+  position:relative;
+  padding:110px 20px 80px;
+  text-align:center;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,90,31,.14), transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(255,90,31,.08), transparent 35%),
+    linear-gradient(180deg,#111722 0%, #090d14 100%);
+}
+
+.jackets-tag{
+  display:inline-block;
+  padding:8px 18px;
+  border:1px solid rgba(255,90,31,.45);
+  border-radius:30px;
+  color:#ff5a1f;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:24px;
+}
+
+.jackets-hero h1{
+  font-size:clamp(38px,7vw,72px);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:2px;
+  margin-bottom:22px;
+}
+
+.jackets-line{
+  width:110px;
+  height:4px;
+  margin:0 auto 24px;
+  border-radius:20px;
+  background:linear-gradient(90deg,#ff5a1f,#ff8b50);
+}
+
+.jackets-hero p{
+  max-width:760px;
+  margin:auto;
+  color:#c2ccd7;
+  font-size:17px;
+  line-height:1.8;
+}
+
+/* Brand jump links */
+
+.jackets-jump{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:36px;
+}
+
+.jackets-jump a{
+  padding:9px 18px;
+  border:1px solid #2a3948;
+  border-radius:30px;
+  color:#d3dbe4;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-decoration:none;
+  transition:.25s;
+}
+
+.jackets-jump a:hover{
+  border-color:#ff5a1f;
+  color:#ff5a1f;
+}
+
+/* ---------- Brand sections ---------- */
+
+.jackets-section{
+  padding:80px 5% 40px;
+  scroll-margin-top:20px;
+}
+
+.jackets-section + .jackets-section{
+  border-top:1px solid #141e29;
+}
+
+.jackets-heading{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.jackets-heading span{
+  color:#ff5a1f;
+  letter-spacing:4px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.jackets-heading h2{
+  font-size:56px;
+  margin:12px 0;
+  font-weight:900;
+}
+
+.jackets-heading p{
+  color:#c3ccd6;
+  font-size:20px;
+}
+
+/* ---------- Cards ---------- */
+
+.jackets-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));
+  gap:28px;
+}
+
+/* Keep 1–2 product brands from stretching across the full row */
+.jackets-grid:has(> :nth-child(2):last-child){
+  grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),420px));
+  justify-content:center;
+}
+
+.jackets-grid:has(> :only-child){
+  grid-template-columns:minmax(min(290px,100%),420px);
+  justify-content:center;
+}
+
+.jackets-card{
+  background:#0b1118;
+  border:1px solid #1f2d3c;
+  border-radius:14px;
+  overflow:hidden;
+  transition:.35s;
+}
+
+.jackets-card:hover{
+  transform:translateY(-8px);
+  border-color:#ff5a1f;
+}
+
+.jackets-img{
+  position:relative;
+  aspect-ratio:1/1;
+  overflow:hidden;
+}
+
+.jackets-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+
+.jackets-card:hover img{
+  transform:scale(1.08);
+}
+
+.jackets-card.sold .jackets-img img{
+  filter:grayscale(.8) brightness(.6);
+}
+
+.jackets-sold-badge{
+  position:absolute;
+  top:16px;
+  right:16px;
+  background:#d81b1b;
+  padding:8px 12px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.jackets-content{
+  padding:22px;
+}
+
+.jackets-content > span{
+  color:#ff5a1f;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.jackets-content h3{
+  margin:10px 0 6px;
+  font-size:22px;
+}
+
+.jackets-content p{
+  color:#aab5c0;
+  margin-bottom:18px;
+  font-size:14px;
+}
+
+.jackets-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.jackets-bottom strong{
+  font-size:22px;
+}
+
+.jackets-view{
+  color:#ff5a1f;
+  text-decoration:none;
+  font-weight:800;
+}
+
+.jackets-view.off{
+  color:#7b8794;
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:768px){
+  .jackets-hero{
+    padding:80px 16px 55px;
+  }
+
+  .jackets-tag{
+    font-size:10px;
+    letter-spacing:2px;
+  }
+
+  .jackets-hero p{
+    font-size:15px;
+  }
+
+  .jackets-section{
+    padding:60px 5% 30px;
+  }
+
+  .jackets-heading h2{
+    font-size:34px;
+  }
+
+  .jackets-heading p{
+    font-size:16px;
+  }
+}
+
+/* ---------- Spec chips on cards ---------- */
+
+.jackets-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:-6px 0 18px;
+}
+
+.jackets-chips i{
+  padding:5px 9px;
+  border:1px solid #243445;
+  border-radius:20px;
+  color:#9fb0c1;
+  font-size:9px;
+  font-style:normal;
+  font-weight:800;
+  letter-spacing:.8px;
+}
+
+/* =========================================================
+   SNM MOTOVERSE — JACKETS PAGE THEME SUPPORT
+   Add at the VERY END of Jackets.css
+========================================================= */
+
+/* ---------- THEME TRANSITIONS ---------- */
+
+.jackets-page,
+.jackets-hero,
+.jackets-jump a,
+.jackets-section,
+.jackets-card,
+.jackets-content,
+.jackets-chips i {
+  transition:
+    background-color .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+/* ---------- DARK MODE ---------- */
+
+html[data-theme="dark"] .jackets-page {
+  background: #070b11;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .jackets-hero {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,90,31,.14), transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(255,90,31,.08), transparent 35%),
+    linear-gradient(180deg,#111722 0%, #090d14 100%);
+}
+
+html[data-theme="dark"] .jackets-hero h1,
+html[data-theme="dark"] .jackets-heading h2,
+html[data-theme="dark"] .jackets-content h3,
+html[data-theme="dark"] .jackets-bottom strong {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .jackets-hero p,
+html[data-theme="dark"] .jackets-heading p {
+  color: #c2ccd7;
+}
+
+html[data-theme="dark"] .jackets-jump a {
+  color: #d3dbe4;
+  border-color: #2a3948;
+}
+
+html[data-theme="dark"] .jackets-section + .jackets-section {
+  border-top-color: #141e29;
+}
+
+html[data-theme="dark"] .jackets-card {
+  background: #0b1118;
+  border-color: #1f2d3c;
+}
+
+html[data-theme="dark"] .jackets-content p {
+  color: #aab5c0;
+}
+
+html[data-theme="dark"] .jackets-chips i {
+  background: transparent;
+  border-color: #243445;
+  color: #9fb0c1;
+}
+
+/* ---------- LIGHT MODE ---------- */
+
+html[data-theme="light"] .jackets-page {
+  background: #f5f6f8;
+  color: #222222;
+}
+
+/* Hero */
+html[data-theme="light"] .jackets-hero {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,90,31,.10), transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(255,90,31,.06), transparent 35%),
+    linear-gradient(180deg,#ffffff 0%, #edf0f4 100%);
+}
+
+html[data-theme="light"] .jackets-hero h1 {
+  color: #171717;
+}
+
+html[data-theme="light"] .jackets-hero p {
+  color: #555555;
+}
+
+/* Brand navigation */
+html[data-theme="light"] .jackets-jump a {
+  color: #333333;
+  background: rgba(255,255,255,.85);
+  border-color: #d5d9df;
+}
+
+html[data-theme="light"] .jackets-jump a:hover {
+  color: #ff5a1f;
+  background: #ffffff;
+  border-color: #ff5a1f;
+}
+
+/* Brand sections */
+html[data-theme="light"] .jackets-section {
+  background: transparent;
+}
+
+html[data-theme="light"] .jackets-section + .jackets-section {
+  border-top-color: #dfe2e6;
+}
+
+/* Headings */
+html[data-theme="light"] .jackets-heading h2 {
+  color: #171717;
+}
+
+html[data-theme="light"] .jackets-heading p {
+  color: #666666;
+}
+
+html[data-theme="light"] .jackets-heading span {
+  color: #ff5a1f;
+}
+
+/* Product cards */
+html[data-theme="light"] .jackets-card {
+  background: #ffffff;
+  border: 1px solid #dfe2e6;
+  box-shadow: 0 5px 20px rgba(0,0,0,.055);
+}
+
+html[data-theme="light"] .jackets-card:hover {
+  border-color: #ff5a1f;
+  box-shadow: 0 15px 35px rgba(0,0,0,.10);
+}
+
+/* Product images */
+html[data-theme="light"] .jackets-img {
+  background: #eeeeee;
+}
+
+/* Product information */
+html[data-theme="light"] .jackets-content h3 {
+  color: #222222;
+}
+
+html[data-theme="light"] .jackets-content p {
+  color: #666666;
+}
+
+html[data-theme="light"] .jackets-bottom strong {
+  color: #171717;
+}
+
+/* Product badges */
+html[data-theme="light"] .jackets-chips i {
+  background: #f5f6f8;
+  border-color: #d9dfe5;
+  color: #555555;
+}
+
+/* Sold out badge */
+html[data-theme="light"] .jackets-sold-badge {
+  background: #d81b1b;
+  color: #ffffff;
+}
+
+/* Brand colour */
+html[data-theme="light"] .jackets-tag,
+html[data-theme="light"] .jackets-heading span,
+html[data-theme="light"] .jackets-content > span {
+  color: #ff5a1f;
+}
+
+/* View product link */
+html[data-theme="light"] .jackets-view {
+  color: #ff5a1f;
+}
+
+html[data-theme="light"] .jackets-view:hover {
+  color: #e63200;
+}
+
+html[data-theme="light"] .jackets-view.off {
+  color: #888888;
+}
+
+/* ---------- SYSTEM LIGHT MODE ---------- */
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] .jackets-page {
+    background: #f5f6f8;
+    color: #222222;
+  }
+
+  html[data-theme="system"] .jackets-hero {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,90,31,.10), transparent 35%),
+      linear-gradient(180deg,#ffffff 0%, #edf0f4 100%);
+  }
+
+  html[data-theme="system"] .jackets-hero h1,
+  html[data-theme="system"] .jackets-heading h2,
+  html[data-theme="system"] .jackets-content h3,
+  html[data-theme="system"] .jackets-bottom strong {
+    color: #171717;
+  }
+
+  html[data-theme="system"] .jackets-hero p,
+  html[data-theme="system"] .jackets-heading p,
+  html[data-theme="system"] .jackets-content p {
+    color: #555555;
+  }
+
+  html[data-theme="system"] .jackets-jump a {
+    color: #333333;
+    background: #ffffff;
+    border-color: #d5d9df;
+  }
+
+  html[data-theme="system"] .jackets-section + .jackets-section {
+    border-top-color: #dfe2e6;
+  }
+
+  html[data-theme="system"] .jackets-card {
+    background: #ffffff;
+    border-color: #dfe2e6;
+  }
+
+  html[data-theme="system"] .jackets-chips i {
+    background: #f5f6f8;
+    border-color: #d9dfe5;
+    color: #555555;
+  }
+
+  html[data-theme="system"] .jackets-view {
+    color: #ff5a1f;
+  }
+}
+
+/* portrait jacket photos + small phones */
+.jackets-img{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;color:#8d97a2}
+.jackets-bottom{gap:12px;flex-wrap:wrap}
+.jackets-section{scroll-margin-top:90px}
+@media(max-width:420px){
+  .jackets-heading h2{font-size:28px}
+  .jackets-hero h1{font-size:32px}
+}
