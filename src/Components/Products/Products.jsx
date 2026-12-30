@@ -723,7 +723,7 @@ function Products() {
         <div className="brand-showcase-container">
 
           <a
-            href="#dainese"
+            href="/dainese"
             className="brand-banner"
           >
 
