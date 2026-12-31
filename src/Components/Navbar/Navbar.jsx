@@ -1,10 +1,10 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "../../ThemeContext";
 import "./Navbar.css";
 import logo from "../../assets/snm-logo.png";
 import { products as bootProducts } from "../Riding-Gear/Boots/bootsData";
+import { products as jacketProducts } from "../Riding-Gear/Jackets/jacketsData";
 
 // AGV helmet photos
 import agvLapMatt from "../../assets/AGV-Helmets/LapMattgrey1.png";
@@ -96,6 +96,16 @@ const GLOBAL_PRODUCTS = [
   { name: "SOLACE ION AIR PANT V3", brand: "SOLACE", category: "Riding Pants", path: "/pants/solace-ion-air", keywords: "ion air" },
   { name: "SOLACE COOLPRO PANT V3", brand: "SOLACE", category: "Riding Pants", path: "/pants/solace-coolpro", keywords: "coolpro cool pro" },
   { name: "SOLACE S30 PANT V3", brand: "SOLACE", category: "Riding Pants", path: "/pants/solace-s30", keywords: "s30" },
+
+  // Jackets from jacketsData.js
+  ...Object.values(jacketProducts).map((product) => ({
+    name: product.name,
+    brand: product.brand,
+    category: "Jackets",
+    path: product.path,
+    keywords: `riding jacket ${product.type} ${product.tagline} ${product.badges.join(" ")} ${product.colors.map((c) => c.name).join(" ")}`,
+    image: product.colors.find((c) => c.images.length)?.images[0] || "",
+  })),
 
   // Boots from bootsData.js
   ...Object.values(bootProducts).map((product) => ({
@@ -238,7 +248,7 @@ function Navbar() {
           queryWords.every((word) => searchableText.includes(word))
         );
       })
-      .slice(0, 8);
+      .slice(0, 20);
 
     setSearchResults(results);
   };
@@ -278,6 +288,13 @@ function Navbar() {
     closeNavigation();
     setShowSearchResults(false);
     navigate("/boots");
+  };
+
+  const goToJackets = (e) => {
+    e?.preventDefault();
+    closeNavigation();
+    setShowSearchResults(false);
+    navigate("/jackets");
   };
 
   // HOMEPAGE SECTIONS
@@ -639,7 +656,7 @@ function Navbar() {
             <div className="snm-dropdown-column">
               <h3>RIDING GEAR</h3>
               <a href="/helmets" onClick={goToHelmets}>Helmets</a>
-              <a href="/#jackets" onClick={(e) => goToHomeSection("jackets", e)}>Jackets</a>
+              <a href="/jackets" onClick={goToJackets}>Jackets</a>
               <a href="/pants" onClick={goToPants}>Riding Pants</a>
               <a href="/boots" onClick={goToBoots}>Riding Boots</a>
               <a href="/#suits" onClick={(e) => goToHomeSection("suits", e)}>Riding Suits</a>
@@ -855,7 +872,7 @@ function Navbar() {
         </form>
 
         {showSearchResults && searchQuery.trim() && (
-          <div className="snm-search-results">
+          <div className="snm-search-results" style={{ maxHeight: "70vh", overflowY: "auto" }}>
             {searchResults.length > 0 ? (
               <>
                 <p className="snm-search-heading">PRODUCTS</p>

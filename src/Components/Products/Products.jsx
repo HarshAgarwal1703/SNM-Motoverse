@@ -1,24 +1,26 @@
 import "./Products.css";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
+import { products as jackets } from "../Riding-Gear/Jackets/jacketsData";
+import { products as boots } from "../Riding-Gear/Boots/bootsData";
 
-// =========================================================
-// PRODUCT CATEGORY IMAGES
-// =========================================================
-
-import helmetImage from "../../assets/helmet1.png";
-import jacketImage from "../../assets/jacket1.png";
-import pantsImage from "../../assets/pant1.png";
-import glovesImage from "../../assets/gloves1.png";
-import bootsImage from "../../assets/boots1.png";
-import Acc from "../../assets/Accessories.png";
-
-// =========================================================
-// BRAND BANNER IMAGES
-// =========================================================
-
+// Banners
 import dainese2 from "../../assets/Dainese2.png";
 import agv1 from "../../assets/agv1.png";
+
+// AGV helmet photos
+import agvLapMatt from "../../assets/AGV-Helmets/LapMattgrey1.png";
+import agvLion from "../../assets/AGV-Helmets/Lion1.jpg";
+import agvGladiator from "../../assets/AGV-Helmets/Gladiator1.jpg";
+import agvBezzecchi from "../../assets/AGV-Helmets/Bezzecchi1.jpg";
+import agvSoleluna from "../../assets/AGV-Helmets/Soleluna1.jpg";
+import agvRossi from "../../assets/AGV-Helmets/RossiW1.jpg";
+
+// LS2 helmet photos
+import ls2Stream from "../../assets/LS2-Helmets/StreamBY2.jpg";
+import ls2Pioneer from "../../assets/LS2-Helmets/PioneerYellow2.jpg";
+import ls2Godzilla from "../../assets/LS2-Helmets/Godzilla2.jpg";
+import ls2Advant from "../../assets/LS2-Helmets/AdvantX2.jpg";
 
 // =========================================================
 // BRAND LOGOS
@@ -107,174 +109,88 @@ const brandPhotos = [
 ];
 
 // =========================================================
-// CATEGORY DATA
+// REAL PRODUCTS
+// Jackets and boots come from their data files (name, price, photo).
+// Helmets and pants: type a price into "price" to show it on the card.
 // =========================================================
+const fromData = (p, kind, badge = "") => ({
+  name: p.name,
+  type: kind,
+  price: p.price,
+  path: p.path,
+  image: p.colors.find((c) => c.images?.length)?.images[0],
+  badge,
+});
 
-const categories = [
-  {
-    name: "HELMETS",
-    subtitle: "Full Face & More",
-    image: helmetImage,
-    link: "/Helmets",
-  },
+const helmet = (name, path, image, badge = "", price = "") => ({
+  name, path, image, badge, price, type: "Full-face helmet",
+});
 
-  {
-    name: "JACKETS",
-    subtitle: "Riding Jackets",
-    image: jacketImage,
-    link: "#jackets",
-  },
+const pant = (name, slug, file = slug, price = "") => ({
+  name,
+  price,
+  badge: "",
+  type: "Riding pants",
+  path: `/pants/${slug}`,
+  image: `/images/pants/${file}.jpg`,
+});
 
-  {
-    name: "PANTS",
-    subtitle: "Riding Pants",
-    image: pantsImage,
-    link: "/pants",
-  },
-
-  {
-    name: "GLOVES",
-    subtitle: "Riding Gloves",
-    image: glovesImage,
-    link: "#gloves",
-  },
-
-  {
-    name: "BOOTS",
-    subtitle: "Riding Boots",
-    image: bootsImage,
-    link: "/boots",
-  },
-
-  {
-    name: "ACCESSORIES",
-    subtitle: "Bags & Guards",
-    image: Acc,
-    link: "#accessories",
-  },
+const helmets = [
+  helmet("AGV K1S GLADIATOR", "/agv/k1s-gladiator", agvGladiator, "BEST SELLER"),
+  helmet("AGV K1S LION", "/agv/k1s-lion", agvLion),
+  helmet("LS2 FF901 ADVANT X", "/ls2/advant-x", ls2Advant, "NEW"),
+  helmet("LS2 STREAM II", "/ls2/stream-ii", ls2Stream),
 ];
 
-// =========================================================
-// FEATURED PRODUCTS
-// =========================================================
-
-const featuredProducts = [
-  {
-    badge: "BEST SELLER",
-    name: "AGV K6 S",
-    type: "Gloss Black",
-    image: helmetImage,
-    price: "₹29,500",
-    rating: "★★★★★",
-    reviews: "(24)",
-  },
-
-  {
-    badge: "",
-    name: "Dainese Air Frame 3",
-    type: "Riding Jacket",
-    image: jacketImage,
-    price: "₹32,900",
-    rating: "★★★★★",
-    reviews: "(18)",
-  },
-
-  {
-    badge: "",
-    name: "Rynox Storm EVO",
-    type: "Riding Gloves",
-    image: glovesImage,
-    price: "₹8,950",
-    rating: "★★★★★",
-    reviews: "(32)",
-  },
-
-  {
-    badge: "",
-    name: "Solace S30",
-    type: "Riding Boots",
-    image: bootsImage,
-    price: "₹13,500",
-    rating: "★★★★★",
-    reviews: "(16)",
-  },
+const pants = [
+  pant("DAINESE DRAKE 2 AIR TEX", "dainese-drake-2-air-tex"),
+  pant("RYNOX AIR GT PANT", "rynox-air-gt"),
+  pant("SOLACE COOLPRO V3", "solace-coolpro"),
+  pant("DSG APEX AIR FLOW", "dsg-apex-air-flow"),
 ];
 
-// =========================================================
-// NEW ARRIVALS
-// =========================================================
+const featured = {
+  Jackets: [
+    fromData(jackets.daineseAirFrame3, "Riding jacket", "BEST SELLER"),
+    fromData(jackets.rynoxDeltaGT, "Riding jacket"),
+    fromData(jackets.dsgRaceProV3, "Riding jacket"),
+    fromData(jackets.rynoxAdventoPro, "Touring jacket"),
+  ],
+  Helmets: helmets,
+  Boots: Object.values(boots).slice(0, 4).map((p) => fromData(p, "Riding boots")),
+  Pants: pants,
+};
 
 const newArrivals = [
-  {
-    badge: "NEW",
-    name: "LS2 Stream II",
-    type: "Helmet",
-    image: helmetImage,
-    price: "₹7,300",
-  },
-
-  {
-    badge: "NEW",
-    name: "Rynox Stealth Evo",
-    type: "Riding Jacket",
-    image: jacketImage,
-    price: "₹9,650",
-  },
-
-  {
-    badge: "",
-    name: "Dainese Drake 2",
-    type: "Riding Pants",
-    image: pantsImage,
-    price: "₹28,500",
-  },
-
-  {
-    badge: "NEW",
-    name: "Axor Apex",
-    type: "Full Face Helmet",
-    image: helmetImage,
-    price: "₹6,950",
-  },
+  fromData(jackets.rynoxApexEvo, "Riding jacket", "NEW"),
+  fromData(jackets.daineseHerosphere, "Riding jacket", "NEW"),
+  helmet("AGV BEZZECCHI", "/agv/bezzecchi", agvBezzecchi, "NEW"),
+  helmet("LS2 PIONEER II", "/ls2/pioneer-ii", ls2Pioneer, "NEW"),
 ];
-
-// =========================================================
-// RIDERS' FAVOURITES
-// =========================================================
 
 const favouriteProducts = [
-  {
-    badge: "BEST SELLER",
-    name: "AGV Pista GP RR",
-    type: "Racing Helmet",
-    image: helmetImage,
-    price: "₹1,25,000",
-  },
-
-  {
-    badge: "BEST SELLER",
-    name: "Dainese Super Speed",
-    type: "Riding Jacket",
-    image: jacketImage,
-    price: "₹48,900",
-  },
-
-  {
-    badge: "BEST RATED",
-    name: "Rynox Air GT",
-    type: "Riding Jacket",
-    image: jacketImage,
-    price: "₹12,950",
-  },
-
-  {
-    badge: "BEST SELLER",
-    name: "LS2 Advant X",
-    type: "Modular Helmet",
-    image: helmetImage,
-    price: "₹41,000",
-  },
+  helmet("AGV SOLELUNA 2018", "/agv/soleluna-2018", agvSoleluna, "FAVOURITE"),
+  fromData(jackets.rynoxTornadoPro4, "Touring jacket", "FAVOURITE"),
+  helmet("LS2 GODZILLA EVO", "/ls2/godzilla-evo", ls2Godzilla, "FAVOURITE"),
+  fromData(jackets.scalaBlaze, "City jacket", "FAVOURITE"),
 ];
+
+const ask = (item) =>
+  `https://wa.me/917003982332?text=${encodeURIComponent(`Hi SNM, I want to know about ${item}.`)}`;
+
+const categories = [
+  { name: "HELMETS", subtitle: "AGV, LS2 & more", image: agvLion, link: "/helmets" },
+  { name: "JACKETS", subtitle: "Mesh, touring, sport", image: featured.Jackets[0].image, link: "/jackets" },
+  { name: "PANTS", subtitle: "Riding pants", image: pants[0].image, link: "/pants" },
+  { name: "BOOTS", subtitle: "Street & touring", image: featured.Boots[0]?.image, link: "/boots" },
+  { name: "GLOVES", subtitle: "Ask us in store", id: "gloves", link: ask("riding gloves") },
+  { name: "ACCESSORIES", subtitle: "Bags & guards", id: "accessories", link: ask("riding accessories") },
+];
+
+const galleryImages = [
+  featured.Jackets[0], helmets[0], featured.Boots[0], featured.Jackets[1],
+  helmets[2], newArrivals[0], favouriteProducts[0], featured.Boots[1],
+].filter((p) => p?.image);
 
 // =========================================================
 // GOOGLE REVIEWS
@@ -306,24 +222,42 @@ const reviews = [
   },
 ];
 
-// =========================================================
-// GALLERY
-// =========================================================
+// A card for one real product
+function ProductCard({ product }) {
+  return (
+    <Link to={product.path} className="shop-card">
+      {product.badge && <span className="shop-badge">{product.badge}</span>}
+      <div className="shop-card-photo">
+        <span className="shop-card-fallback">SNM</span>
+        {product.image && (
+          <img
+            src={product.image}
+            alt={product.name}
+            loading="lazy"
+            onError={(e) => (e.currentTarget.style.display = "none")}
+          />
+        )}
+      </div>
+      <div className="shop-card-info">
+        <p>{product.type}</p>
+        <h3>{product.name}</h3>
+        <div className="shop-card-row">
+          <strong>{product.price || "SEE PRICE"}</strong>
+          <span>VIEW →</span>
+        </div>
+      </div>
+    </Link>
+  );
+}
 
-const galleryImages = [
-  helmetImage,
-  jacketImage,
-  pantsImage,
-  glovesImage,
-  bootsImage,
-  Acc,
-  dainese2,
-  agv1,
-];
-
-// =========================================================
-// PRODUCTS COMPONENT
-// =========================================================
+function Heading({ kicker, title }) {
+  return (
+    <div className="shop-heading">
+      <span>{kicker}</span>
+      <h2>{title}</h2>
+    </div>
+  );
+}
 
 function BrandMarquee() {
   const track = useRef(null);
@@ -404,6 +338,7 @@ function BrandMarquee() {
 }
 
 function Products() {
+  const [tab, setTab] = useState("Jackets");
   const [subscriberEmail, setSubscriberEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -447,240 +382,77 @@ function Products() {
   };
 
   return (
-    <section
-      className="products-page"
-      id="products"
-    >
-
-      {/* =====================================================
-          SHOP BY CATEGORY
-      ===================================================== */}
-
-      <section className="product-categories">
-
-        <div className="products-heading">
-
-          <span className="heading-line"></span>
-
-          <div className="heading-content">
-
-            <h2>
-              SHOP BY CATEGORY
-            </h2>
-
-            <p className="products-description">
-              Everything you need for your next ride
-            </p>
-
-          </div>
-
-          <span className="heading-line"></span>
-
-        </div>
-
-
-        <div className="product-category-container">
-
-          {categories.map((category) => (
-
-            category.link.startsWith("/") ? (
-
-              <Link
-                to={category.link}
-                className="product-category"
-                key={category.name}
-              >
-
-                <div className="product-image">
-
-                  <img
-                    src={category.image}
-                    alt={category.name}
-                  />
-
-                </div>
-
-
-                <div className="product-info">
-
-                  <h3>
-                    {category.name}
-                  </h3>
-
-                  <p>
-                    {category.subtitle}
-                  </p>
-
-                  <span className="shop-now">
-                    EXPLORE →
-                  </span>
-
-                </div>
-
-              </Link>
-
-            ) : (
-
-              <a
-                href={category.link}
-                className="product-category"
-                key={category.name}
-              >
-
-                <div className="product-image">
-
-                  <img
-                    src={category.image}
-                    alt={category.name}
-                  />
-
-                </div>
-
-
-                <div className="product-info">
-
-                  <h3>
-                    {category.name}
-                  </h3>
-
-                  <p>
-                    {category.subtitle}
-                  </p>
-
-                  <span className="shop-now">
-                    EXPLORE →
-                  </span>
-
-                </div>
-
-              </a>
-
-            )
-
-          ))}
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          FEATURED RIDING GEAR
-      ===================================================== */}
-
-      <section className="featured-section">
-
-        <div className="section-heading-row">
-
-          <div className="section-heading-center">
-
-            <span className="section-kicker">
-              GEAR BUILT FOR THE ROAD
+    <section className="products-page" id="products">
+      {/* MOVING STRIP */}
+      <div className="shop-ticker" aria-hidden="true">
+        <div>
+          {[0, 1].map((n) => (
+            <span key={n}>
+              AGV OFFICIAL DEALER ◆ DAINESE OFFICIAL DEALER ◆ HELMETS ◆ JACKETS ◆ BOOTS ◆ PANTS ◆ VISIT US IN LAKE GARDENS ◆&nbsp;
             </span>
-
-            <h2>
-              FEATURED RIDING GEAR
-            </h2>
-
-            <p>
-              Protection without compromising style.
-            </p>
-
-          </div>
-
-
-          <Link
-            to="/products"
-            className="view-all-button"
-          >
-            VIEW ALL PRODUCTS →
-          </Link>
-
+          ))}
         </div>
+      </div>
 
-
-        <div className="featured-products-grid">
-
-          {featuredProducts.map(
-            (product, index) => (
-
-              <div
-                className="featured-product-card"
-                key={index}
-              >
-
-                {product.badge && (
-                  <span className="product-badge">
-                    {product.badge}
-                  </span>
-                )}
-
-
-                <button
-                  className="wishlist-button"
-                  aria-label="Add to wishlist"
-                >
-                  ♡
-                </button>
-
-
-                <div className="featured-image">
-
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                  />
-
+      {/* CATEGORIES */}
+      <section className="shop-block" id="riding-gear">
+        <Heading kicker="PICK YOUR GEAR" title="SHOP BY CATEGORY" />
+        <div className="shop-categories">
+          {categories.map((c) => {
+            const inner = (
+              <>
+                {c.image && <img src={c.image} alt="" onError={(e) => (e.currentTarget.style.display = "none")} />}
+                <div>
+                  <h3>{c.name}</h3>
+                  <p>{c.subtitle}</p>
                 </div>
-
-
-                <div className="featured-product-info">
-
-                  <h3>
-                    {product.name}
-                  </h3>
-
-                  <p>
-                    {product.type}
-                  </p>
-
-
-                  <div className="rating-row">
-
-                    <span>
-                      {product.rating}
-                    </span>
-
-                    <small>
-                      {product.reviews}
-                    </small>
-
-                  </div>
-
-
-                  <div className="product-bottom-row">
-
-                    <strong>
-                      {product.price}
-                    </strong>
-
-                    <button>
-                      VIEW PRODUCT →
-                    </button>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-            )
-          )}
-
+              </>
+            );
+            return c.link.startsWith("/") ? (
+              <Link key={c.name} to={c.link} className="shop-category">{inner}</Link>
+            ) : (
+              <a key={c.name} id={c.id} href={c.link} target="_blank" rel="noreferrer" className="shop-category plain">{inner}</a>
+            );
+          })}
         </div>
-
       </section>
 
+      {/* OFFICIAL DEALERS */}
+      <section className="shop-block">
+        <Heading kicker="SNM MOTOVERSE IS AN OFFICIAL DEALER" title="DAINESE × AGV" />
+        <div className="dealer-grid">
+          {[
+            { to: "/dainese", img: dainese2, name: "DAINESE", text: "Riding jackets and pants", cta: "EXPLORE DAINESE" },
+            { to: "/agv", img: agv1, name: "AGV", text: "Racing and road helmets", cta: "VIEW HELMETS" },
+          ].map((d) => (
+            <Link key={d.name} to={d.to} className="dealer-banner">
+              <img src={d.img} alt={d.name} />
+              <div>
+                <span className="dealer-tag">✓ OFFICIAL DEALER · SNM MOTOVERSE</span>
+                <h3>{d.name}</h3>
+                <p>{d.text}</p>
+                <b>{d.cta} →</b>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* FEATURED */}
+      <section className="shop-block" id="premium-gear">
+        <Heading kicker="GEAR BUILT FOR THE ROAD" title="FEATURED RIDING GEAR" />
+        <div className="shop-tabs">
+          {Object.keys(featured).map((name) => (
+            <button key={name} type="button" className={tab === name ? "active" : ""} aria-pressed={tab === name} onClick={() => setTab(name)}>
+              {name}
+            </button>
+          ))}
+        </div>
+        <div className="shop-grid">
+          {featured[tab].map((p) => <ProductCard key={p.path} product={p} />)}
+        </div>
+        <Link to={`/${tab.toLowerCase()}`} className="shop-button">VIEW ALL {tab.toUpperCase()} →</Link>
+      </section>
 
       {/* =====================================================
           SHOP BY BRAND
@@ -710,94 +482,6 @@ function Products() {
 
 
         <BrandMarquee />
-
-      </section>
-
-
-      {/* =====================================================
-          DAINESE + AGV
-      ===================================================== */}
-
-      <section className="brand-showcase">
-
-        <div className="brand-showcase-container">
-
-          <a
-            href="/dainese"
-            className="brand-banner"
-          >
-
-            <img
-              src={dainese2}
-              alt="Dainese"
-            />
-
-
-            <div className="brand-banner-overlay">
-
-              <div className="brand-content">
-
-                <span className="brand-label">
-                  PREMIUM RIDING GEAR
-                </span>
-
-                <h2>
-                  DAINESE
-                </h2>
-
-                <p>
-                  Explore Dainese Products
-                </p>
-
-                <span className="brand-button">
-                  EXPLORE COLLECTION →
-                </span>
-
-              </div>
-
-            </div>
-
-          </a>
-
-
-          <Link
-            to="/agv"
-            className="brand-banner"
-          >
-
-            <img
-              src={agv1}
-              alt="AGV Helmets"
-            />
-
-
-            <div className="brand-banner-overlay">
-
-              <div className="brand-content">
-
-                <span className="brand-label">
-                  RACING & PERFORMANCE
-                </span>
-
-                <h2>
-                  AGV
-                </h2>
-
-                <p>
-                  Explore AGV Helmet Collection
-                </p>
-
-                <span className="brand-button">
-                  VIEW HELMETS →
-                </span>
-
-              </div>
-
-            </div>
-
-          </Link>
-
-        </div>
 
       </section>
 
@@ -919,197 +603,21 @@ function Products() {
       </section>
 
 
-      {/* =====================================================
-          NEW ARRIVALS
-      ===================================================== */}
-
-      <section className="product-list-section">
-
-        <div className="product-list-heading">
-
-          <div>
-
-            <span className="list-kicker">
-              JUST LANDED
-            </span>
-
-            <h2>
-              NEW ARRIVALS
-            </h2>
-
-          </div>
-
-
-          <Link
-            to="/products"
-            className="small-view-all"
-          >
-            VIEW ALL →
-          </Link>
-
+      {/* NEW ARRIVALS */}
+      <section className="shop-block" id="new-arrivals">
+        <Heading kicker="JUST LANDED" title="NEW ARRIVALS" />
+        <div className="shop-grid">
+          {newArrivals.map((p) => <ProductCard key={p.path} product={p} />)}
         </div>
-
-
-        <div className="small-products-grid">
-
-          {newArrivals.map(
-            (product, index) => (
-
-              <div
-                className="small-product-card"
-                key={index}
-              >
-
-                {product.badge && (
-
-                  <span className="small-product-badge">
-                    {product.badge}
-                  </span>
-
-                )}
-
-
-                <button
-                  className="small-heart"
-                  aria-label="Add to wishlist"
-                >
-                  ♡
-                </button>
-
-
-                <div className="small-product-image">
-
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                  />
-
-                </div>
-
-
-                <div className="small-product-info">
-
-                  <h3>
-                    {product.name}
-                  </h3>
-
-                  <p>
-                    {product.type}
-                  </p>
-
-                  <strong>
-                    {product.price}
-                  </strong>
-
-                  <button className="small-view-product">
-                    VIEW PRODUCT →
-                  </button>
-
-                </div>
-
-              </div>
-
-            )
-          )}
-
-        </div>
-
       </section>
 
-
-      {/* =====================================================
-          RIDERS' FAVOURITES
-      ===================================================== */}
-
-      <section className="product-list-section favourites-section">
-
-        <div className="product-list-heading">
-
-          <div>
-
-            <span className="list-kicker">
-              MOST LOVED BY RIDERS
-            </span>
-
-            <h2>
-              RIDERS' FAVOURITES
-            </h2>
-
-          </div>
-
-
-          <Link
-            to="/products"
-            className="small-view-all"
-          >
-            VIEW ALL →
-          </Link>
-
+      {/* FAVOURITES */}
+      <section className="shop-block" id="best-sellers">
+        <Heading kicker="MOST LOVED BY RIDERS" title="RIDERS' FAVOURITES" />
+        <div className="shop-grid">
+          {favouriteProducts.map((p) => <ProductCard key={p.path} product={p} />)}
         </div>
-
-
-        <div className="small-products-grid">
-
-          {favouriteProducts.map(
-            (product, index) => (
-
-              <div
-                className="small-product-card"
-                key={index}
-              >
-
-                <span className="small-product-badge">
-                  {product.badge}
-                </span>
-
-
-                <button
-                  className="small-heart"
-                  aria-label="Add to wishlist"
-                >
-                  ♡
-                </button>
-
-
-                <div className="small-product-image">
-
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                  />
-
-                </div>
-
-
-                <div className="small-product-info">
-
-                  <h3>
-                    {product.name}
-                  </h3>
-
-                  <p>
-                    {product.type}
-                  </p>
-
-                  <strong>
-                    {product.price}
-                  </strong>
-
-                  <button className="small-view-product">
-                    VIEW PRODUCT →
-                  </button>
-
-                </div>
-
-              </div>
-
-            )
-          )}
-
-        </div>
-
       </section>
-
 
       {/* =====================================================
           ROAD IS WAITING CTA
@@ -1286,7 +794,9 @@ function Products() {
 
 
           <a
-            href="#instagram"
+            href="https://instagram.com/snm_motoverse"
+            target="_blank"
+            rel="noreferrer"
             className="instagram-button"
           >
             FOLLOW US ON INSTAGRAM →
@@ -1296,29 +806,12 @@ function Products() {
 
 
         <div className="ride-gallery">
-
-          {galleryImages.map(
-            (image, index) => (
-
-              <div
-                className="gallery-photo"
-                key={index}
-              >
-
-                <img
-                  src={image}
-                  alt={`SNM Motoverse rider ${index + 1}`}
-                />
-
-                <div className="gallery-photo-overlay">
-                  VIEW →
-                </div>
-
-              </div>
-
-            )
-          )}
-
+          {galleryImages.map((p) => (
+            <Link to={p.path} className="gallery-photo" key={p.path}>
+              <img src={p.image} alt={p.name} loading="lazy" />
+              <div className="gallery-photo-overlay">{p.name} →</div>
+            </Link>
+          ))}
         </div>
 
       </section>
@@ -1328,7 +821,7 @@ function Products() {
           VISIT STORE + GOOGLE MAP
       ===================================================== */}
 
-      <section className="visit-store-section">
+      <section className="visit-store-section" id="contact">
 
         {/* ===================================================
             STORE INFORMATION
@@ -1596,7 +1089,7 @@ function Products() {
 
             <div className="footer-socials">
 
-              <a href="#instagram">
+              <a href="https://instagram.com/snm_motoverse" aria-label="Instagram">
                 ◎
               </a>
 
@@ -1621,27 +1114,27 @@ function Products() {
               SHOP
             </h3>
 
-            <Link to="/Helmets">
+            <Link to="/helmets">
               Helmets
             </Link>
 
-            <a href="#jackets">
+            <Link to="/jackets">
               Jackets
-            </a>
+            </Link>
 
             <Link to="/pants">
               Pants
             </Link>
 
-            <a href="#gloves">
+            <a href={ask("riding gloves")} target="_blank" rel="noreferrer">
               Gloves
             </a>
 
-            <a href="#boots">
+            <Link to="/boots">
               Boots
-            </a>
+            </Link>
 
-            <a href="#accessories">
+            <a href={ask("riding accessories")} target="_blank" rel="noreferrer">
               Accessories
             </a>
 
@@ -1660,23 +1153,23 @@ function Products() {
               AGV
             </Link>
 
-            <a href="#dainese">
+            <Link to="/dainese">
               Dainese
-            </a>
+            </Link>
 
-            <a href="#rynox">
+            <a href={ask("Rynox gear")} target="_blank" rel="noreferrer">
               Rynox
             </a>
 
-            <a href="#solace">
+            <a href={ask("Solace gear")} target="_blank" rel="noreferrer">
               Solace
             </a>
 
-            <a href="#ls2">
+            <a href={ask("LS2 helmets")} target="_blank" rel="noreferrer">
               LS2
             </a>
 
-            <a href="#axor">
+            <a href={ask("Axor helmets")} target="_blank" rel="noreferrer">
               Axor
             </a>
 
