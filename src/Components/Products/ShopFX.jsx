@@ -150,7 +150,7 @@ export function ScrollStrips({ items }) {
           <div className="strip-row" ref={(el) => (rows.current[r] = el)}>
             {list.map((p) => (
               <Link key={p.path} to={p.path} className="strip-card">
-                <img src={p.image} alt={p.name} loading="lazy" />
+                {p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : <span className="strip-none">SNM</span>}
                 <div>
                   <small>{p.name.split(" ")[0]}</small>
                   <b>{p.name}</b>

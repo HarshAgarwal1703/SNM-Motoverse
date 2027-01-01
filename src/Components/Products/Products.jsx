@@ -1,4 +1,5 @@
 import "./Products.css";
+import { nhkRoutes } from "../Riding-Gear/NHK/nhkRoutes";
 import { ScrollExtras, ScrollOrbit, ScrollStrips } from "./ShopFX";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
@@ -13,13 +14,20 @@ import agv1 from "../../assets/agv1.png";
 import agvLapMatt from "../../assets/AGV-Helmets/LapMattgrey1.png";
 import agvLion from "../../assets/AGV-Helmets/Lion1.jpg";
 import agvGladiator from "../../assets/AGV-Helmets/Gladiator1.jpg";
-import agvBezzecchi from "../../assets/AGV-Helmets/Bezzecchi1.jpg";
+import agvLyzard from "../../assets/AGV-Helmets/Lyzard1.png";
 import agvSoleluna from "../../assets/AGV-Helmets/Soleluna1.jpg";
+import agvBezzecchi from "../../assets/AGV-Helmets/Bezzecchi1.jpg";
+import agvFastlapBlack from "../../assets/AGV-Helmets/FastlapBlack1.jpg";
+import agvFastlapBlue from "../../assets/AGV-Helmets/FastlapBlue1.jpg";
 import agvRossi from "../../assets/AGV-Helmets/RossiW1.jpg";
 
 // LS2 helmet photos
 import ls2Stream from "../../assets/LS2-Helmets/StreamBY2.jpg";
 import ls2Pioneer from "../../assets/LS2-Helmets/PioneerYellow2.jpg";
+import ls2StormSilver from "../../assets/LS2-Helmets/StormSilver2.jpg";
+import ls2StormBlack from "../../assets/LS2-Helmets/StormBlack2.jpg";
+import ls2Vector from "../../assets/LS2-Helmets/VectorWhite2.jpg";
+import ls2StormGreen from "../../assets/LS2-Helmets/StormGreen2.jpg";
 import ls2Godzilla from "../../assets/LS2-Helmets/Godzilla2.jpg";
 import ls2Advant from "../../assets/LS2-Helmets/AdvantX2.jpg";
 
@@ -137,10 +145,23 @@ const pant = (name, slug, file = slug, price = "") => ({
 });
 
 const helmets = [
-  helmet("AGV K1S GLADIATOR", "/agv/k1s-gladiator", agvGladiator, "BEST SELLER"),
+  helmet("AGV K1S GLADIATOR", "/agv/k1s-gladiator", agvGladiator),
   helmet("AGV K1S LION", "/agv/k1s-lion", agvLion),
-  helmet("LS2 FF901 ADVANT X", "/ls2/advant-x", ls2Advant, "NEW"),
+  helmet("LS2 FF901 ADVANT X", "/ls2/advant-x", ls2Advant),
   helmet("LS2 STREAM II", "/ls2/stream-ii", ls2Stream),
+  helmet("AGV SOLELUNA 2018", "/agv/soleluna-2018", agvSoleluna),
+  helmet("LS2 GODZILLA EVO", "/ls2/godzilla-evo", ls2Godzilla),
+  helmet("AGV BEZZECCHI", "/agv/bezzecchi", agvBezzecchi),
+  helmet("LS2 PIONEER II", "/ls2/pioneer-ii", ls2Pioneer),
+  helmet("AGV K1S LAP MATTE GREY", "/agv/k1s-lap-matte-grey", agvLapMatt),
+  helmet("LS2 STORM II SILVER", "/ls2/storm-ii-silver", ls2StormSilver),
+  helmet("AGV K1S LYZARD", "/agv/k1s-lyzard", agvLyzard),
+  helmet("LS2 STORM II BLACK", "/ls2/storm-ii-black", ls2StormBlack),
+  helmet("AGV FASTLAP BLACK", "/agv/fastlap-black", agvFastlapBlack),
+  helmet("LS2 VECTOR II", "/ls2/vector-ii", ls2Vector),
+  helmet("AGV FASTLAP BLUE", "/agv/fastlap-blue", agvFastlapBlue),
+  helmet("LS2 STORM II GREEN", "/ls2/storm-ii-green", ls2StormGreen),
+  helmet("AGV ROSSI WINTER TEST", "/agv/rossi-winter-test", agvRossi),
 ];
 
 const pants = [
@@ -148,50 +169,94 @@ const pants = [
   pant("RYNOX AIR GT PANT", "rynox-air-gt"),
   pant("SOLACE COOLPRO V3", "solace-coolpro"),
   pant("DSG APEX AIR FLOW", "dsg-apex-air-flow"),
+  pant("RYNOX RACE PRO V2", "dsg-race-pro-v2", "rynox-race-pro-v2"),
+  pant("RYNOX TORNADO PRO 4 PANT", "rynox-tornado-pro"),
+  pant("SOLACE ION AIR V3", "solace-ion-air"),
+  pant("SOLACE S30 V3", "solace-s30"),
 ];
 
-const featured = {
-  Jackets: [
-    fromData(jackets.daineseAirFrame3, "Riding jacket", "BEST SELLER"),
-    fromData(jackets.rynoxDeltaGT, "Riding jacket"),
-    fromData(jackets.dsgRaceProV3, "Riding jacket"),
-    fromData(jackets.rynoxAdventoPro, "Touring jacket"),
-  ],
-  Helmets: helmets,
-  Boots: Object.values(boots).slice(0, 4).map((p) => fromData(p, "Riding boots")),
-  Pants: pants,
+// ---------------- NHK helmets (built from your NHK routes) ----------------
+// If a card shows "NHK" instead of a photo, add its photo here:
+//   "route-name": "FileName.jpg"
+const NHK_PHOTOS = {};
+
+const nhkFiles = import.meta.glob(
+  ["../../assets/*{NHK,Nhk,nhk}*/**/*.{jpg,JPG,jpeg,png,webp}", "../../assets/{NHK,Nhk,nhk}*.{jpg,JPG,jpeg,png,webp}"],
+  { eager: true, import: "default" }
+);
+
+const plain = (text) =>
+  text.toLowerCase().replace(/\.[a-z]+$/, "").replace(/nhk|helmet|\d+$/g, "").replace(/[^a-z0-9]/g, "");
+
+const nhkPhoto = (slug) => {
+  const files = Object.keys(nhkFiles).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const name = (path) => path.split("/").pop();
+  const hit = NHK_PHOTOS[slug]
+    ? files.find((f) => name(f) === NHK_PHOTOS[slug])
+    : files.find((f) => plain(name(f)) === plain(slug)); // exact names only, so no wrong photos
+  return nhkFiles[hit];
 };
 
-const newArrivals = [
-  fromData(jackets.rynoxApexEvo, "Riding jacket", "NEW"),
-  fromData(jackets.daineseHerosphere, "Riding jacket", "NEW"),
-  helmet("AGV BEZZECCHI", "/agv/bezzecchi", agvBezzecchi, "NEW"),
-  helmet("LS2 PIONEER II", "/ls2/pioneer-ii", ls2Pioneer, "NEW"),
-];
+const nhkHelmets = nhkRoutes
+  .filter((r) => r.path.split("/").filter(Boolean).length > 1)
+  .map((r) => {
+    const slug = r.path.split("/").filter(Boolean).pop();
+    const title = slug.replace(/-/g, " ").toUpperCase().replace(/^NHK /, "");
+    return helmet(`NHK ${title}`, r.path, nhkPhoto(slug));
+  });
 
+// ---------------- Every product is shown only ONCE ----------------
+const allJackets = Object.values(jackets).map((p) => fromData(p, "Riding jacket"));
+const allBoots = Object.values(boots).map((p) => fromData(p, "Riding boots"));
+
+const used = new Set();
+const take = (list, count, badge = "") =>
+  list
+    .filter((p) => !used.has(p.path))
+    .slice(0, count)
+    .map((p) => {
+      used.add(p.path);
+      return { ...p, badge };
+    });
+
+const [helmetTile] = take(helmets.slice(-1), 1);
+const [jacketTile] = take(allJackets.slice(-1), 1);
+const [pantTile] = take(pants.slice(-1), 1);
+const [bootTile] = take(allBoots.slice(-1), 1);
+
+const featured = {
+  Jackets: take(allJackets, 4),
+  Helmets: take(helmets, 4),
+  Boots: take(allBoots, 4),
+  Pants: take(pants, 4),
+};
+
+const orbitItems = [...take(allJackets, 3), ...take(helmets, 3), ...take(allBoots, 2)];
+const newArrivals = [...take(allJackets, 2, "NEW"), ...take(helmets, 2, "NEW")];
 const favouriteProducts = [
-  helmet("AGV SOLELUNA 2018", "/agv/soleluna-2018", agvSoleluna, "FAVOURITE"),
-  fromData(jackets.rynoxTornadoPro4, "Touring jacket", "FAVOURITE"),
-  helmet("LS2 GODZILLA EVO", "/ls2/godzilla-evo", ls2Godzilla, "FAVOURITE"),
-  fromData(jackets.scalaBlaze, "City jacket", "FAVOURITE"),
+  ...take(helmets, 2, "FAVOURITE"),
+  ...take(allJackets, 1, "FAVOURITE"),
+  ...take(allBoots, 1, "FAVOURITE"),
 ];
+const stripItems = take([...allJackets, ...helmets, ...allBoots, ...pants], 99);
 
 const ask = (item) =>
   `https://wa.me/917003982332?text=${encodeURIComponent(`Hi SNM, I want to know about ${item}.`)}`;
 
 const categories = [
-  { name: "HELMETS", subtitle: "AGV, LS2 & more", image: agvLion, link: "/helmets" },
-  { name: "JACKETS", subtitle: "Mesh, touring, sport", image: featured.Jackets[0].image, link: "/jackets" },
-  { name: "PANTS", subtitle: "Riding pants", image: pants[0].image, link: "/pants" },
-  { name: "BOOTS", subtitle: "Street & touring", image: featured.Boots[0]?.image, link: "/boots" },
+  { name: "HELMETS", subtitle: "AGV, LS2, NHK", image: helmetTile.image, link: "/helmets" },
+  { name: "JACKETS", subtitle: "Mesh, touring, sport", image: jacketTile.image, link: "/jackets" },
+  { name: "PANTS", subtitle: "Riding pants", image: pantTile.image, link: "/pants" },
+  { name: "BOOTS", subtitle: "Street & touring", image: bootTile.image, link: "/boots" },
   { name: "GLOVES", subtitle: "Ask us in store", id: "gloves", link: ask("riding gloves") },
   { name: "ACCESSORIES", subtitle: "Bags & guards", id: "accessories", link: ask("riding accessories") },
 ];
 
-const galleryImages = [
-  featured.Jackets[0], helmets[0], featured.Boots[0], featured.Jackets[1],
-  helmets[2], newArrivals[0], favouriteProducts[0], featured.Boots[1],
-].filter((p) => p?.image);
+// Quick jump buttons under the strip
+const jumps = [
+  ["Categories", "riding-gear"], ["Featured", "premium-gear"], ["NHK", "nhk"],
+  ["New", "new-arrivals"], ["Favourites", "best-sellers"], ["Visit us", "contact"],
+];
 
 // =========================================================
 // GOOGLE REVIEWS
@@ -222,18 +287,6 @@ const reviews = [
       "Amazing variety of helmets and jackets. Best riding store in Kolkata with great service.",
   },
 ];
-
-// Products for the scrolling sections
-const orbitItems = [
-  featured.Jackets[0], helmets[0], featured.Boots[0], featured.Jackets[1],
-  helmets[2], newArrivals[0], favouriteProducts[0], featured.Boots[1],
-].filter((p) => p?.image);
-
-const stripItems = [
-  ...Object.values(jackets).map((p) => fromData(p, "Riding jacket")),
-  ...helmets,
-  ...Object.values(boots).map((p) => fromData(p, "Riding boots")),
-].filter((p) => p.image);
 
 // A card for one real product
 function ProductCard({ product }) {
@@ -408,6 +461,15 @@ function Products() {
           ))}
         </div>
       </div>
+
+      {/* QUICK JUMP */}
+      <nav className="shop-jump" aria-label="Jump to section">
+        {jumps.map(([label, id]) => (
+          <button key={id} type="button" onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })}>
+            {label}
+          </button>
+        ))}
+      </nav>
 
       {/* CATEGORIES */}
       <section className="shop-block" id="riding-gear">
@@ -620,6 +682,14 @@ function Products() {
       </section>
 
 
+      {/* NHK */}
+      <section className="shop-block" id="nhk">
+        <Heading kicker={`${nhkHelmets.length} HELMETS`} title="NHK COLLECTION" />
+        <div className="shop-grid nhk-grid">
+          {nhkHelmets.map((p) => <ProductCard key={p.path} product={p} />)}
+        </div>
+      </section>
+
       <ScrollStrips items={stripItems} />
 
       {/* NEW ARRIVALS */}
@@ -823,15 +893,6 @@ function Products() {
 
         </div>
 
-
-        <div className="ride-gallery">
-          {galleryImages.map((p) => (
-            <Link to={p.path} className="gallery-photo" key={p.path}>
-              <img src={p.image} alt={p.name} loading="lazy" />
-              <div className="gallery-photo-overlay">{p.name} →</div>
-            </Link>
-          ))}
-        </div>
 
       </section>
 

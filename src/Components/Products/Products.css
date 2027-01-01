@@ -261,3 +261,23 @@ html[data-theme="light"] .products-page::before{opacity:.07}
   .strip-window{overflow-x:auto;transform:none}
   .strip-row{transform:none!important}
 }
+
+/* =========================================================
+   MODERN TOUCHES
+========================================================= */
+.shop-jump{display:flex;gap:10px;justify-content:safe center;overflow-x:auto;padding:26px 4% 0;scrollbar-width:none}
+.shop-jump button{flex:0 0 auto;min-height:44px;padding:0 20px;border-radius:40px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 70%,transparent);backdrop-filter:blur(10px);color:var(--text);font-weight:800;font-size:12px;cursor:pointer;transition:.25s}
+.shop-jump button:hover{background:var(--hot);border-color:var(--hot);color:#fff;transform:translateY(-3px)}
+.shop-card{border-radius:16px;overflow:hidden;background:linear-gradient(160deg,var(--panel),color-mix(in srgb,var(--panel) 85%,var(--hot)))}
+.shop-card:hover{box-shadow:0 22px 45px rgba(255,59,0,.28)}
+.shop-badge{left:10px}
+.shop-card-row span{padding:7px 12px;border-radius:30px;border:1px solid var(--hot);transition:.25s}
+.shop-card:hover .shop-card-row span{background:var(--hot);color:#fff}
+.nhk-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.orbit-card,.why-card,.review-card{border-radius:14px;overflow:hidden}
+.strip-none{position:absolute;inset:0;display:grid;place-items:center;color:#566070;font-size:32px;font-weight:900;font-style:italic}
+.products-page button:focus-visible,.products-page a:focus-visible{outline:3px solid #d7ff2f;outline-offset:2px}
+@media(max-width:600px){
+  .shop-jump{justify-content:flex-start}
+  .nhk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
