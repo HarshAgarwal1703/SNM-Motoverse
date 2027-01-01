@@ -1,4 +1,5 @@
 import "./Products.css";
+import { ScrollExtras, ScrollOrbit, ScrollStrips } from "./ShopFX";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { products as jackets } from "../Riding-Gear/Jackets/jacketsData";
@@ -222,6 +223,18 @@ const reviews = [
   },
 ];
 
+// Products for the scrolling sections
+const orbitItems = [
+  featured.Jackets[0], helmets[0], featured.Boots[0], featured.Jackets[1],
+  helmets[2], newArrivals[0], favouriteProducts[0], featured.Boots[1],
+].filter((p) => p?.image);
+
+const stripItems = [
+  ...Object.values(jackets).map((p) => fromData(p, "Riding jacket")),
+  ...helmets,
+  ...Object.values(boots).map((p) => fromData(p, "Riding boots")),
+].filter((p) => p.image);
+
 // A card for one real product
 function ProductCard({ product }) {
   return (
@@ -383,6 +396,8 @@ function Products() {
 
   return (
     <section className="products-page" id="products">
+      <ScrollExtras />
+
       {/* MOVING STRIP */}
       <div className="shop-ticker" aria-hidden="true">
         <div>
@@ -416,6 +431,8 @@ function Products() {
           })}
         </div>
       </section>
+
+      <ScrollOrbit items={orbitItems} />
 
       {/* OFFICIAL DEALERS */}
       <section className="shop-block">
@@ -602,6 +619,8 @@ function Products() {
 
       </section>
 
+
+      <ScrollStrips items={stripItems} />
 
       {/* NEW ARRIVALS */}
       <section className="shop-block" id="new-arrivals">
